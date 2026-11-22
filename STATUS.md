@@ -45,11 +45,13 @@ Digital Production, CIM M13, Prof. Marco Kuhn.
 - 2026-11-22, Sarp: agreed the blue rule (pulses, focus states, max one highlighted word per screen; never buttons or big areas).
 - 2026-11-22, Sarp: Sam and Derimak are framed openly as "I decide and review; my AI agent implements" (whoDidWhat field).
 - 2026-11-22, Sarp: Minecraft server name stays off the site.
+- 2026-11-22, Sarp: approved all project texts and the hero copy as drafted by Sam.
+- 2026-11-22, Sarp: CV v6 gets the corrected Auahi line (co-owner, bought at ~25k, sold at 27k+).
 
 ## Open questions for Sarp
 - Research done 2026-11-22: /root/career/cv/project-dossier.md (cv-facts corrected from it). Moodboard done: /root/university/digital-production/moodboard/ (board.png, cards/, miro-pack.zip, sources.md); Sarp pastes into Miro.
-- Project copy drafted 2026-11-22 in src/content/projects.ts + site.ts (DRAFT, waiting for Sarp's approval). Auahi/Santoro/Minecraft conflicts resolved by Sarp (see cv-facts.md).
-- Still open (2026-11-22): approve the project copy; photo upload; Derimak family OK before going public (Sarp: "I think so"); ~5k Minecraft Discord stays off the site unless provable.
+- Project + hero copy APPROVED by Sarp 2026-11-22 (src/content/projects.ts + site.ts). Auahi/Santoro/Minecraft conflicts resolved by Sarp (see cv-facts.md).
+- Still open (2026-11-22): photo upload; Derimak family OK before going public (Sarp: "I think so"); ~5k Minecraft Discord stays off the site unless provable.
 - Vercel: which account; he connects the GitHub repo once in the Vercel dashboard (or reconnects Vercel for Sam).
 - Domain: sarpturker.com is taken until 2029. Free on 2026-11-10: sarpturker.de, .dev, .design, .net, .co, .me, .io. Buying needs his yes. Optional for the course.
 - Submission: repo link (the prof needs access: add him as collaborator = Sarp's yes) or a zip.

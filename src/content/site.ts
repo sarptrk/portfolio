@@ -1,5 +1,5 @@
 // Site-wide copy. Every claim traces to /root/career/cv/cv-facts.md.
-// DRAFT 2026-11-22: waiting for Sarp's approval.
+// APPROVED by Sarp 2026-11-22. Change wording only with his OK.
 
 export const site = {
   name: "Sarp Türker",

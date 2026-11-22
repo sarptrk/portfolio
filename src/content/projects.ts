@@ -1,6 +1,6 @@
 // Project copy. Every claim traces to /root/career/cv/cv-facts.md
 // (details and sources: /root/career/cv/project-dossier.md).
-// DRAFT 2026-11-22: waiting for Sarp's approval.
+// APPROVED by Sarp 2026-11-22. Change wording only with his OK.
 
 export type Project = {
   slug: string;
