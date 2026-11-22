@@ -7,6 +7,16 @@ Last updated: 2026-11-22
 2. Check "State" against reality: `git status`, `git log`, `gh repo view sarptrk/portfolio`. On a mismatch, stop and ask.
 3. Continue at "Next steps". Nothing under "Open questions" is decided.
 
+## The assignment (full brief: `/root/university/digital-production/brief.md`)
+Digital Production, CIM M13, Prof. Marco Kuhn.
+- **Deadline: submit repo link or zip + URL on the evening of 15 Dec; 5-min presentation with live demo on 16 Dec** (1 min story, 3 min demo, 1 min process & AI; 30-s backup screen recording).
+- Mentoring with individual feedback: 25 Nov, 2 Dec.
+- Graded on: technical (desktop + phone), usability, complexity & scope (pages, features, interactions), aesthetics that match his moodboard, demo + README.
+- The README is graded: concept & audience, site structure, where AI helped and what Sarp decided himself, plus an AI declaration.
+- Sarp must be able to explain every line ("understood line by line"). Keep the code readable; walk him through it before 16 Dec.
+- Public site needs an Impressum (postal address) + privacy policy; fonts self-hosted; only own or licensed images.
+- Homework due 11 Nov (Miro moodboard with 10–20 references + 3 adjectives; content inventory): status unknown, ask Sarp.
+
 ## State
 - Fresh start on 2026-11-22: a clean `create-next-app` 16.4.6 scaffold (`--empty`, TypeScript, Tailwind, ESLint, App Router, `src/`). The page says "Hello world!".
 - three.js packages are not installed yet; they get added with the scene.
@@ -16,21 +26,26 @@ Last updated: 2026-11-22
 ## Decisions
 - 2026-11-22, Sarp: start from 0; stack Next.js + React + Tailwind + three.js; host on Vercel; no backend; private GitHub repo; Autonomy 3.
 - 2026-11-22, Sarp: class materials get skimmed for requirements only (he rates them as basic); the design and vibe come from him and Sam.
+- Log every design decision Sarp makes here with a date: the graded README must say what he decided himself.
 
 ## Open questions for Sarp
-- The class brief: course name, hard requirements, deadline, how it's graded. Materials incoming.
+- Homework of 11 Nov: is there a Miro moodboard and a content inventory already? (The moodboard is graded.)
+- Public or local on 16 Dec: public means an Impressum with a postal address; local avoids it.
 - Vibe: references (games, films, sites), colours, type, what the 3D part is.
 - Vercel: which account; he connects the GitHub repo once in the Vercel dashboard (or reconnects Vercel for Sam).
-- Domain: sarpturker.com is taken until 2029. Free on 2026-11-10: sarpturker.de, .dev, .design, .net, .co, .me, .io. Buying needs his yes.
+- Domain: sarpturker.com is taken until 2029. Free on 2026-11-10: sarpturker.de, .dev, .design, .net, .co, .me, .io. Buying needs his yes. Optional for the course.
+- Submission: repo link (the prof needs access: add him as collaborator = Sarp's yes) or a zip.
 
 ## Next steps
-1. Skim the class materials when Sarp sends them; extract the hard requirements and deadline into this file.
-2. Vibe talk with Sarp, then one design direction: type, colour, layout, and the 3D concept.
+1. Vibe talk with Sarp, then one design direction: type, colour, layout, the 3D concept. Moodboard (10–20 refs + 3 adjectives) comes out of it.
+2. Site map for scope: home, project case-study pages, about/CV, Impressum, privacy, 404.
 3. Content: write the copy in `src/content/` from `/root/career/cv/cv-facts.md`; Sarp approves.
-4. Build: layout, 3D scene, motion. Lint, build, browser check at 1440 and 390 px.
-5. Deploy to Vercel only after Sarp's yes.
+4. Build: layout, 3D scene, motion. Lint, build, browser check at 1440 and 390 px. Show progress at mentoring on 25 Nov.
+5. README (graded) + AI declaration; code walkthrough with Sarp; 30-s backup recording.
+6. Deploy to Vercel only after Sarp's yes. Submit on 15 Dec.
 
 ## Log
+- 2026-11-22: class materials read; brief extracted to `/root/university/digital-production/brief.md`.
 - 2026-11-22: restarted from 0 (old base archived as bundle); new scaffold; Autonomy 3; private repo created; AGENTS/STATUS rewritten.
 - 2026-11-12: first base built (wireframe 3D hero, placeholder content). Archived 2026-11-22.
 
