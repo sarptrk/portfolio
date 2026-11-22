@@ -31,9 +31,13 @@ Digital Production, CIM M13, Prof. Marco Kuhn.
 - 2026-11-22, Sarp: 3D direction = B + C mix: a living node network of agents "talking" to each other (server room / patch cables as a possible flavour), executed with Apple-level restraint (apple-design skill fully applied, premium).
 - 2026-11-22, Sarp: goal is a public site with Impressum on his own domain; build and demo locally first.
 - 2026-11-22: the 11 Nov moodboard homework was not done (Sarp skipped it); to be built now, before the 25 Nov mentoring.
+- 2026-11-22, Sarp: dark mode.
+- 2026-11-22, Sarp: projects = Sam, Santoro (incl. dashboard), Auahi, Derimak, Discord bots (5).
+- 2026-11-22, Sarp: Sam builds the moodboard; Sarp pastes it into Miro and shares the link. Output: /root/university/digital-production/moodboard/.
+- 2026-11-22, Sam (Sarp delegated the motion design, "keep it grounded, I have ADHD"): one network, three states. Hero: idle, slow breathing, a light pulse runs along a cable every few seconds (agents talking). Work: on scroll the network regroups into one cluster per project; the active cluster is lit, the rest dims. About/contact: it settles and goes quiet. Grounding rules: only one thing moves at a time; motion follows the scroll and never loops for attention; no motion behind body text; reduced motion = a still render; phones get fewer nodes, same idea.
 
 ## Open questions for Sarp
-- Grilling round 1 (2026-11-22) is out: headline, adjectives, 3D metaphor, colour mode, projects, game-server facts, moodboard workflow. Answers go under Decisions.
+- Grilling round 2 (2026-11-22) is out: role label, adjectives, Minecraft+Discord as one "Origins" project, site map, photo on About, old files from the Mac, Minecraft facts. Accent colour comes from the moodboard.
 - Vibe: references (games, films, sites), colours, type, what the 3D part is.
 - Vercel: which account; he connects the GitHub repo once in the Vercel dashboard (or reconnects Vercel for Sam).
 - Domain: sarpturker.com is taken until 2029. Free on 2026-11-10: sarpturker.de, .dev, .design, .net, .co, .me, .io. Buying needs his yes. Optional for the course.
