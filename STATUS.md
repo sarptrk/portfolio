@@ -43,6 +43,8 @@ Digital Production, CIM M13, Prof. Marco Kuhn.
 - 2026-11-22, Sarp: accent = A signal blue #3D8BFF ("my fav colour"). Rule (Sam): blue is the default tech accent, so it stays scarce: light pulses, focus states and one key word per screen; never whole buttons or backgrounds.
 
 ## Open questions for Sarp
+- Research done 2026-11-22: /root/career/cv/project-dossier.md (cv-facts corrected from it). Moodboard done: /root/university/digital-production/moodboard/ (board.png, cards/, miro-pack.zip, sources.md); Sarp pastes into Miro.
+- Blocking the project copy: Auahi (public game dates from 2023, café roleplay, 26,178 members vs 28,000+), Santoro (public record 2024, tiny numbers; code is the story), who-did-what for Sam/Derimak (README needs the human/AI split).
 - Still open (2026-11-22): Minecraft server name + own/co-owned vs staff; is ~5k Discord provable (screenshot)?; photo upload. Role label "Developer & creative technologist · Games & AI" taken as OK unless Sarp objects.
 - Vibe: references (games, films, sites), colours, type, what the 3D part is.
 - Vercel: which account; he connects the GitHub repo once in the Vercel dashboard (or reconnects Vercel for Sam).
