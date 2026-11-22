@@ -1,7 +1,32 @@
-export default function Home() {
+import { NetworkStage } from "@/components/network/network-stage";
+import { HeroSection } from "@/components/home/hero-section";
+import { WorkSection } from "@/components/home/work-section";
+import { AboutTeaser } from "@/components/home/about-teaser";
+import { ContactBlock } from "@/components/contact-block";
+
+// Home: hero -> work (5 projects) -> about teaser -> contact.
+// The 3D network stays fixed behind the page; the sections scroll over it and steer it.
+export default function HomePage() {
   return (
     <main>
-      <div>Hello world!</div>
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
+        <NetworkStage />
+      </div>
+
+      <div className="relative z-10">
+        <HeroSection />
+        <WorkSection />
+        <AboutTeaser />
+        <section
+          id="contact"
+          aria-labelledby="contact-heading"
+          className="relative scroll-mt-14 bg-graphite py-28 md:bg-transparent md:bg-linear-to-b md:from-graphite/60 md:to-graphite md:py-40"
+        >
+          <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
+            <ContactBlock />
+          </div>
+        </section>
+      </div>
     </main>
   );
 }
