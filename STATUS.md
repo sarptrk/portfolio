@@ -40,9 +40,10 @@ Digital Production, CIM M13, Prof. Marco Kuhn.
 - 2026-11-22, Sarp: project 5 = "Origins (2017–2022)": Discord bots + Minecraft servers in one story, "self-taught from 13".
 - 2026-11-22, Sarp: Impressum, privacy page and 404 are built now, not at go-live (Impressum address stays a placeholder until the site goes public).
 - 2026-11-22, Sarp: his photo goes on About; placeholder until he uploads it.
+- 2026-11-22, Sarp: accent = A signal blue #3D8BFF ("my fav colour"). Rule (Sam): blue is the default tech accent, so it stays scarce: light pulses, focus states and one key word per screen; never whole buttons or backgrounds.
 
 ## Open questions for Sarp
-- Round 2 answered (2026-11-22). Still open: 13 or 14 as start age; Minecraft facts (own server or staff, names, Java or Skript, sure numbers); photo upload; accent colour (from the moodboard).
+- Round 2 answered (2026-11-22). Still open: 13 or 14 as start age; Minecraft facts (own server or staff, names, Java or Skript, sure numbers); photo upload; role label OK ("Developer & creative technologist · Games & AI").
 - Vibe: references (games, films, sites), colours, type, what the 3D part is.
 - Vercel: which account; he connects the GitHub repo once in the Vercel dashboard (or reconnects Vercel for Sam).
 - Domain: sarpturker.com is taken until 2029. Free on 2026-11-10: sarpturker.de, .dev, .design, .net, .co, .me, .io. Buying needs his yes. Optional for the course.
