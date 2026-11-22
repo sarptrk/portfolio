@@ -1,0 +1,101 @@
+// DRAFT: waiting for Sarp's approval
+// About copy. Every claim traces to /root/career/cv/cv-facts.md
+// (sections: Coding history, Ventures, Projects, Education and languages)
+// or to the approved src/content/projects.ts.
+
+export const aboutTeaser = {
+  heading: "From Discord bots to AI agents.",
+  text: "I taught myself to code at 13. Since then I have written bots, helped run a Minecraft network, bought, rebuilt and sold a Roblox game, and now I build AI agents. I study Creative Industries Management at SRH Berlin.",
+  link: "More about me",
+};
+
+export const aboutPage = {
+  label: "About",
+  heading: "Self-taught, one project at a time.",
+  intro:
+    "I'm Sarp, a developer and creative technologist in Berlin. I wrote my first Discord bot at 13 and kept going: game servers, Roblox games, dashboards and now AI agents. I like the part where an idea turns into something people can actually use.",
+  photoPlaceholder: "Photo coming soon",
+  photoAlt: "Portrait of Sarp Türker",
+  timelineHeading: "Origin",
+  educationHeading: "Education",
+  languagesHeading: "Languages",
+  cvButton: "Download CV",
+  cvNote: "The CV download is coming soon.",
+};
+
+export type TimelineEntry = {
+  period: string;
+  title: string;
+  text: string;
+  projectSlug?: string; // links the entry to its project page
+};
+
+export const timeline: TimelineEntry[] = [
+  {
+    period: "2017",
+    title: "First Discord bots",
+    text: "Taught myself JavaScript at 13 by writing Discord bots. The first ones are still on my GitHub.",
+    projectSlug: "origins",
+  },
+  {
+    period: "2019 – 2022",
+    title: "A Minecraft network",
+    text: "A BungeeCord proxy linking a lobby to game servers, custom Java plugins and a builder team. Joined as staff, left as co-owner.",
+    projectSlug: "origins",
+  },
+  {
+    period: "2023",
+    title: "High school diploma",
+    text: "Graduated from ALEV Schools in Istanbul.",
+  },
+  {
+    period: "2024",
+    title: "Digital fashion on Roblox",
+    text: "Ran two digital fashion ventures, Voriana and V6, and sold both.",
+  },
+  {
+    period: "2024",
+    title: "Santoro starts",
+    text: "Started a pizza-restaurant roleplay group on Roblox with a team of four.",
+    projectSlug: "santoro",
+  },
+  {
+    period: "2025",
+    title: "Auahi",
+    text: "Bought a Roblox café game with a partner at about 25,000 members, rebuilt it and sold it at 27,000+.",
+    projectSlug: "auahi",
+  },
+  {
+    period: "2025",
+    title: "SRH Berlin",
+    text: "Started a B.A. in Creative Industries Management.",
+  },
+  {
+    period: "2025 – 2026",
+    title: "Santoro's staff platform",
+    text: "Built the dashboard and the backend for Santoro's relaunch on my own.",
+    projectSlug: "santoro",
+  },
+  {
+    period: "2026",
+    title: "Sam and Derimak",
+    text: "Set up Sam, my own AI agent, and brought my family company's website up to date with it.",
+    projectSlug: "sam",
+  },
+  {
+    period: "Now",
+    title: "Games, AI & automation",
+    text: "Studying in Berlin and building AI agents.",
+  },
+];
+
+export const education = [
+  { period: "2025 – 2029", title: "B.A. Creative Industries Management", place: "SRH Berlin" },
+  { period: "2023", title: "High school diploma", place: "ALEV Schools, Istanbul" },
+];
+
+export const languages = [
+  { name: "Turkish", level: "Native" },
+  { name: "English", level: "C1" },
+  { name: "German", level: "B1" },
+];

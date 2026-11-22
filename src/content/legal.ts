@@ -1,0 +1,105 @@
+// DRAFT: waiting for Sarp's approval
+// Legal copy for /impressum and /privacy.
+// DRAFT, NOT LEGAL ADVICE: written by an AI agent from the usual German structure
+// (Impressum per § 5 DDG and § 18 (2) MStV; privacy notice per Art. 13 GDPR).
+// Have it checked before the site goes public.
+// Name and email: /root/career/cv/cv-facts.md. The postal address is still missing.
+//
+// Open points for Sarp (not shown on the page):
+// - § 5 DDG asks for a way to reach you quickly and directly. Email alone may not be
+//   enough; a contact form or a second channel is the usual answer. Decide before go-live.
+// - Check Vercel's current address, its legal basis for US transfers and its log retention.
+
+// A paragraph is either plain text or a visible placeholder for a missing fact.
+export type LegalParagraph = string | { placeholder: string };
+
+export type LegalSection = {
+  heading: string;
+  paragraphs: LegalParagraph[];
+};
+
+export const impressum = {
+  label: "Legal notice",
+  heading: "Impressum",
+  sections: [
+    {
+      heading: "Information according to § 5 DDG",
+      paragraphs: [
+        "Sarp Türker",
+        { placeholder: "Postal address: street, number, postcode and city are added before the site goes public." },
+      ],
+    },
+    {
+      heading: "Contact",
+      paragraphs: ["Email: sarp.turker@hotmail.com"],
+    },
+    {
+      heading: "Responsible for the content according to § 18 (2) MStV",
+      paragraphs: ["Sarp Türker, address as above."],
+    },
+    {
+      heading: "Links to other websites",
+      paragraphs: [
+        "This site links to other websites, such as GitHub and LinkedIn. I have no influence on their content, and their operators are responsible for it.",
+      ],
+    },
+  ] satisfies LegalSection[],
+};
+
+export const privacy = {
+  label: "Privacy",
+  heading: "Privacy notice",
+  intro:
+    "This is a small personal website. It has no user accounts, no contact form, no cookies and no analytics. This notice explains the little personal data that is processed anyway.",
+  sections: [
+    {
+      heading: "Who is responsible",
+      paragraphs: [
+        "Sarp Türker",
+        { placeholder: "Postal address: added before the site goes public." },
+        "Email: sarp.turker@hotmail.com",
+      ],
+    },
+    {
+      heading: "Hosting and server logs",
+      paragraphs: [
+        "This website is a static site hosted by Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA.",
+        "When you open a page, your browser sends technical data that the host processes to deliver the page and keep the service secure: your IP address, the date and time, the page requested, the referring page, and your browser and operating system. The legal basis is Art. 6 (1) (f) GDPR: my legitimate interest in running a secure, working website.",
+        "Vercel may process this data in the USA.",
+        { placeholder: "Legal basis for the US transfer and how long Vercel keeps the logs: checked and added before the site goes public." },
+      ],
+    },
+    {
+      heading: "No cookies, no tracking",
+      paragraphs: [
+        "This website sets no cookies and uses no analytics, tracking pixels or advertising tools.",
+      ],
+    },
+    {
+      heading: "Fonts",
+      paragraphs: [
+        "The fonts (Geist and Geist Mono) are served from this website itself. Your browser does not contact any font provider.",
+      ],
+    },
+    {
+      heading: "Email",
+      paragraphs: [
+        "If you write to me by email, I use your address and your message only to answer you. The legal basis is Art. 6 (1) (b) GDPR if your message is about a possible collaboration, and Art. 6 (1) (f) GDPR otherwise. I delete the emails when they are no longer needed.",
+      ],
+    },
+    {
+      heading: "Links to other websites",
+      paragraphs: [
+        "Links to GitHub and LinkedIn only open those sites when you click them. From then on, their own privacy notices apply.",
+      ],
+    },
+    {
+      heading: "Your rights",
+      paragraphs: [
+        "You have the right to access, rectification, erasure and restriction of processing of your data, to data portability, and to object to processing (Art. 15 to 21 GDPR). You can also complain to a data protection authority, for example the Berlin Commissioner for Data Protection and Freedom of Information.",
+        "For any data request, email sarp.turker@hotmail.com.",
+      ],
+    },
+  ] satisfies LegalSection[],
+  updated: { placeholder: "Date of this notice: set when the site goes public." },
+};
