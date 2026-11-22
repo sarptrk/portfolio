@@ -1,4 +1,4 @@
-// DRAFT: waiting for Sarp's approval
+// APPROVED 2026-11-23: Sarp handed the wording to Sam ("you can make them"). Facts still trace to cv-facts.md.
 // Legal copy for /impressum and /privacy.
 // DRAFT, NOT LEGAL ADVICE: written by an AI agent from the usual German structure
 // (Impressum per § 5 DDG and § 18 (2) MStV; privacy notice per Art. 13 GDPR).

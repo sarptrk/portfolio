@@ -1,6 +1,7 @@
 // Project copy. Every claim traces to /root/career/cv/cv-facts.md
 // (details and sources: /root/career/cv/project-dossier.md).
-// APPROVED by Sarp 2026-11-22. Change wording only with his OK.
+// APPROVED by Sarp 2026-11-22. Santoro corrected 2026-11-23 from his own answer (30% hand-written, 70% Claude Code under his direction).
+// Change wording only with his OK.
 
 export type Project = {
   slug: string;
@@ -28,13 +29,13 @@ export const projects: Project[] = [
   {
     slug: "santoro",
     title: "Santoro",
-    tagline: "A Roblox restaurant game with a staff platform I built alone.",
+    tagline: "A Roblox restaurant game and the staff platform I built for it.",
     role: "Owner & full-stack developer",
     period: "2024 – 2026",
     summary:
-      "Santoro is a pizza-restaurant roleplay group on Roblox that I started in August 2024 with a team of four. We paused it while we ran Auahi and restarted it after that sale. For the relaunch I built the whole staff platform myself, 175 commits across two repos: a Next.js dashboard with 29 pages for sessions, applications, promotions, bans and analytics, and an Express and MongoDB backend with 47 data models and 20 background workers that syncs with the live game through Roblox's APIs.",
+      "Santoro is a pizza-restaurant roleplay group on Roblox that I started in August 2024 with a team of four. We paused it while we ran Auahi and restarted it after that sale. For the relaunch I was the only developer on its staff platform, 175 commits across two repos: a Next.js dashboard with 29 pages for sessions, applications, promotions, bans and analytics, and an Express and MongoDB backend with 47 data models and 20 background workers that syncs with the live game through Roblox's APIs. About a third of the code I wrote by hand; for the rest I directed Claude Code step by step.",
     stack: ["Next.js", "React", "TypeScript", "Tailwind", "three.js", "Express", "MongoDB", "BullMQ", "Socket.IO", "Roblox Open Cloud", "Docker"],
-    whoDidWhat: "Built solo: design, frontend, backend and the game connection.",
+    whoDidWhat: "No other developers. I designed the platform, wrote about 30% of the code myself and directed Claude Code for the rest: I set the plan and the rules, and it never worked on its own.",
   },
   {
     slug: "auahi",

@@ -23,7 +23,7 @@ Digital Production, CIM M13, Prof. Marco Kuhn.
 - Dependencies (pinned exactly): three 0.187.0, @react-three/fiber 9.8.2, @react-three/drei 10.7.9, geist 1.9.2, @types/three 0.187.0 (dev).
 - Checks passed 2026-11-23: `npm run lint`, `npm run build`; browser at 1440×900 and 390×844 (all pages, home states, reduced motion, no-WebGL fallback). Captures: `/root/.hermes/cache/scratch/portfolio-v1/` (scratch, pruned after 24h idle).
 - Draft copy waiting for Sarp's approval: `src/content/ui.ts`, `about.ts`, `contact.ts`, `legal.ts`. Impressum/privacy postal address is a visible placeholder.
-- Private repo: github.com/sarptrk/portfolio. Not deployed. No Vercel project. No domain.
+- Private repo: github.com/sarptrk/portfolio. Vercel project `portfolio` in team sarps-projects00 (Hobby), Git-linked, previews only (see Decisions 2026-11-23). No production deploy. No domain.
 - The old base (2026-11-12, wireframe hero + placeholder sections) is archived as a git bundle: `/root/archive/2026-11-22-portfolio-old-base.bundle` (`git clone` it to look).
 
 ## Decisions
@@ -50,6 +50,10 @@ Digital Production, CIM M13, Prof. Marco Kuhn.
 - 2026-11-22, Sarp: Minecraft server name stays off the site.
 - 2026-11-22, Sarp: approved all project texts and the hero copy as drafted by Sam.
 - 2026-11-22, Sarp: CV v6 gets the corrected Auahi line (co-owner, bought at ~25k, sold at 27k+).
+- 2026-11-23, Sarp: handed the remaining copy (nav, about, contact, legal, 404) to Sam: "you can make them".
+- 2026-11-23, Sarp: Santoro platform = ~30% written by him, ~70% by Claude Code under his direction; site and CV say so openly.
+- 2026-11-23, Sarp: Impressum uses his dorm postal address (street, number, postcode, city; no apartment number). Address itself still to come from him.
+- 2026-11-23, Sarp: Vercel reconnected (local MCP); a preview deploy is fine. Production stays his call: `vercel.json` `ignoreCommand` skips every production build until he says go live (then delete that line). Previews: push to branch `preview` (or any non-main branch).
 - 2026-11-22, Sam (builder): agents are small rounded metal modules with a glass top and a status LED; cables are dark rubber tubes (cubic curves) that leave and enter through the modules' side ports, with plugs, and sag more the longer they are.
 - 2026-11-22, Sam (builder): lighting is a studio setup built from drei Lightformers (no HDR file to download); no postprocessing (no bloom), the pulse glow is a sprite + small point light.
 - 2026-11-22, Sam (builder): the canvas renders on demand only (frameloop "demand"): frames are drawn while something moves and stop when the scene is still; paused when off screen. DPR capped at 1.5 (1.25 on phones).
@@ -66,7 +70,6 @@ Digital Production, CIM M13, Prof. Marco Kuhn.
 - Research done 2026-11-22: /root/career/cv/project-dossier.md (cv-facts corrected from it). Moodboard done: /root/university/digital-production/moodboard/ (board.png, cards/, miro-pack.zip, sources.md); Sarp pastes into Miro.
 - Project + hero copy APPROVED by Sarp 2026-11-22 (src/content/projects.ts + site.ts). Auahi/Santoro/Minecraft conflicts resolved by Sarp (see cv-facts.md).
 - Still open (2026-11-22): photo upload; Derimak family OK before going public (Sarp: "I think so"); ~5k Minecraft Discord stays off the site unless provable.
-- Vercel: which account; he connects the GitHub repo once in the Vercel dashboard (or reconnects Vercel for Sam).
 - Domain: sarpturker.com is taken until 2029. Free on 2026-11-10: sarpturker.de, .dev, .design, .net, .co, .me, .io. Buying needs his yes. Optional for the course.
 - Submission: repo link (the prof needs access: add him as collaborator = Sarp's yes) or a zip.
 
@@ -75,7 +78,7 @@ Digital Production, CIM M13, Prof. Marco Kuhn.
 2. Hero polish from his feedback (module look, pulse colour/strength, framing). Real screenshots per project replace the placeholders; his photo on About.
 3. Before going public: postal address in legal.ts, check Vercel's address / US transfer basis / log retention, CV PDF without phone number (or keep the button disabled).
 4. README (graded) + AI declaration; code walkthrough with Sarp; 30-s backup recording.
-5. Deploy to Vercel only after Sarp's yes. Submit on 15 Dec.
+5. Production deploy only after Sarp's yes (remove the ignoreCommand guard in vercel.json). Submit on 15 Dec.
 
 ## Log
 - 2026-11-23: v1 built and pushed (pages, 3D network hero, fallback, legal drafts); lint + build + browser checks at 1440/390 passed.

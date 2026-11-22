@@ -1,4 +1,4 @@
-// DRAFT: waiting for Sarp's approval
+// APPROVED 2026-11-23: Sarp handed the wording to Sam ("you can make them"). Facts still trace to cv-facts.md.
 // Interface copy: navigation, section labels, page labels, metadata, 404.
 // Facts trace to /root/career/cv/cv-facts.md and src/content/projects.ts.
 

@@ -1,4 +1,4 @@
-// DRAFT: waiting for Sarp's approval
+// APPROVED 2026-11-23: Sarp handed the wording to Sam ("you can make them"). Facts still trace to cv-facts.md.
 // About copy. Every claim traces to /root/career/cv/cv-facts.md
 // (sections: Coding history, Ventures, Projects, Education and languages)
 // or to the approved src/content/projects.ts.
@@ -73,7 +73,7 @@ export const timeline: TimelineEntry[] = [
   {
     period: "2025 – 2026",
     title: "Santoro's staff platform",
-    text: "Built the dashboard and the backend for Santoro's relaunch on my own.",
+    text: "Built the dashboard and the backend for Santoro's relaunch as the only developer, partly by hand and partly by directing Claude Code.",
     projectSlug: "santoro",
   },
   {
