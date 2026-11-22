@@ -1,0 +1,104 @@
+"use client";
+
+// Decides what sits behind the home page: the live 3D network or its still picture.
+//
+// - The still SVG (NetworkFallback) is rendered on the server, so something is there at once.
+// - The 3D scene is lazy-loaded in the browser only (next/dynamic with ssr: false).
+//   Its code is not even downloaded when WebGL is missing.
+// - Once the first 3D frame exists, the canvas fades in over the still picture.
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import dynamic from "next/dynamic";
+import { NetworkFallback } from "./network-fallback";
+
+const NetworkScene = dynamic(() => import("./network-scene"), { ssr: false });
+
+// Live answer to a CSS media query, e.g. "(prefers-reduced-motion: reduce)".
+// On the server there is no window, so the server snapshot says false.
+function useMediaQuery(query: string) {
+  return useSyncExternalStore(
+    (onChange) => {
+      const list = window.matchMedia(query);
+      list.addEventListener("change", onChange);
+      return () => list.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia(query).matches,
+    () => false,
+  );
+}
+
+let webGLSupport: boolean | null = null;
+
+// Asks the browser once whether it can create a WebGL context at all.
+function hasWebGL() {
+  if (webGLSupport === null) {
+    try {
+      const canvas = document.createElement("canvas");
+      webGLSupport = Boolean(canvas.getContext("webgl2") ?? canvas.getContext("webgl"));
+    } catch {
+      webGLSupport = false;
+    }
+  }
+  return webGLSupport;
+}
+
+function useWebGLSupport() {
+  return useSyncExternalStore(
+    () => () => {},
+    hasWebGL,
+    () => false,
+  );
+}
+
+export function NetworkStage() {
+  const supportsWebGL = useWebGLSupport();
+  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const isPhone = useMediaQuery("(max-width: 767px)");
+  const [sceneReady, setSceneReady] = useState(false);
+  const [onScreen, setOnScreen] = useState(true);
+  const stageRef = useRef<HTMLDivElement>(null);
+
+  // Pause the 3D rendering while the stage is off screen (for example when the footer covers it).
+  // A hidden browser tab pauses by itself: the browser stops animation frames.
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const observer = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting));
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={stageRef} className="absolute inset-0">
+      {/* Still picture: desktop and phone versions, CSS shows the right one. */}
+      <div
+        className={`absolute inset-0 transition-opacity duration-700 motion-reduce:transition-none ${
+          sceneReady ? "opacity-0" : "opacity-100"
+        }`}
+      >
+        <div className="absolute inset-y-0 right-0 hidden w-[66%] md:block">
+          <NetworkFallback />
+        </div>
+        <div className="absolute inset-x-0 top-[6%] h-[58%] md:hidden">
+          <NetworkFallback isPhone />
+        </div>
+      </div>
+
+      {supportsWebGL && (
+        <div
+          className={`absolute inset-0 transition-opacity duration-700 motion-reduce:transition-none ${
+            sceneReady ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          <NetworkScene
+            // A new key rebuilds the scene when the phone/desktop tier changes (e.g. rotating a tablet).
+            key={isPhone ? "phone" : "desktop"}
+            isPhone={isPhone}
+            reducedMotion={reducedMotion}
+            paused={!onScreen}
+            onReady={() => setSceneReady(true)}
+          />
+        </div>
+      )}
+    </div>
+  );
+}
