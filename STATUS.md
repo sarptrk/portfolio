@@ -35,9 +35,14 @@ Digital Production, CIM M13, Prof. Marco Kuhn.
 - 2026-11-22, Sarp: projects = Sam, Santoro (incl. dashboard), Auahi, Derimak, Discord bots (5).
 - 2026-11-22, Sarp: Sam builds the moodboard; Sarp pastes it into Miro and shares the link. Output: /root/university/digital-production/moodboard/.
 - 2026-11-22, Sam (Sarp delegated the motion design, "keep it grounded, I have ADHD"): one network, three states. Hero: idle, slow breathing, a light pulse runs along a cable every few seconds (agents talking). Work: on scroll the network regroups into one cluster per project; the active cluster is lit, the rest dims. About/contact: it settles and goes quiet. Grounding rules: only one thing moves at a time; motion follows the scroll and never loops for attention; no motion behind body text; reduced motion = a still render; phones get fewer nodes, same idea.
+- 2026-11-22, Sarp: role label keeps "developer" next to "creative technologist" (Sam's draft: "Developer & creative technologist · Games & AI"). Not "Creative Director" (reads inflated).
+- 2026-11-22, Sarp: adjectives = alive · precise · cinematic.
+- 2026-11-22, Sarp: project 5 = "Origins (2017–2022)": Discord bots + Minecraft servers in one story, "self-taught from 13".
+- 2026-11-22, Sarp: Impressum, privacy page and 404 are built now, not at go-live (Impressum address stays a placeholder until the site goes public).
+- 2026-11-22, Sarp: his photo goes on About; placeholder until he uploads it.
 
 ## Open questions for Sarp
-- Grilling round 2 (2026-11-22) is out: role label, adjectives, Minecraft+Discord as one "Origins" project, site map, photo on About, old files from the Mac, Minecraft facts. Accent colour comes from the moodboard.
+- Round 2 answered (2026-11-22). Still open: 13 or 14 as start age; Minecraft facts (own server or staff, names, Java or Skript, sure numbers); photo upload; accent colour (from the moodboard).
 - Vibe: references (games, films, sites), colours, type, what the 3D part is.
 - Vercel: which account; he connects the GitHub repo once in the Vercel dashboard (or reconnects Vercel for Sam).
 - Domain: sarpturker.com is taken until 2029. Free on 2026-11-10: sarpturker.de, .dev, .design, .net, .co, .me, .io. Buying needs his yes. Optional for the course.
