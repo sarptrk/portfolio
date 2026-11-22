@@ -15,7 +15,7 @@ Digital Production, CIM M13, Prof. Marco Kuhn.
 - The README is graded: concept & audience, site structure, where AI helped and what Sarp decided himself, plus an AI declaration.
 - Sarp must be able to explain every line ("understood line by line"). Keep the code readable; walk him through it before 16 Dec.
 - Public site needs an Impressum (postal address) + privacy policy; fonts self-hosted; only own or licensed images.
-- Homework due 11 Nov (Miro moodboard with 10–20 references + 3 adjectives; content inventory): status unknown, ask Sarp.
+- Homework due 11 Nov (Miro moodboard + content inventory): not done on time; moodboard built 2026-11-22 (/root/university/digital-production/moodboard/), content inventory = src/content/ + /root/career/cv/project-dossier.md.
 
 ## State
 - Fresh start on 2026-11-22: a clean `create-next-app` 16.4.6 scaffold (`--empty`, TypeScript, Tailwind, ESLint, App Router, `src/`). The page says "Hello world!".
@@ -41,11 +41,15 @@ Digital Production, CIM M13, Prof. Marco Kuhn.
 - 2026-11-22, Sarp: Impressum, privacy page and 404 are built now, not at go-live (Impressum address stays a placeholder until the site goes public).
 - 2026-11-22, Sarp: his photo goes on About; placeholder until he uploads it.
 - 2026-11-22, Sarp: accent = A signal blue #3D8BFF ("my fav colour"). Rule (Sam): blue is the default tech accent, so it stays scarce: light pulses, focus states and one key word per screen; never whole buttons or backgrounds.
+- 2026-11-22, Sarp: role label = "Developer & creative technologist · Games, AI & automation".
+- 2026-11-22, Sarp: agreed the blue rule (pulses, focus states, max one highlighted word per screen; never buttons or big areas).
+- 2026-11-22, Sarp: Sam and Derimak are framed openly as "I decide and review; my AI agent implements" (whoDidWhat field).
+- 2026-11-22, Sarp: Minecraft server name stays off the site.
 
 ## Open questions for Sarp
 - Research done 2026-11-22: /root/career/cv/project-dossier.md (cv-facts corrected from it). Moodboard done: /root/university/digital-production/moodboard/ (board.png, cards/, miro-pack.zip, sources.md); Sarp pastes into Miro.
-- Blocking the project copy: Auahi (public game dates from 2023, café roleplay, 26,178 members vs 28,000+), Santoro (public record 2024, tiny numbers; code is the story), who-did-what for Sam/Derimak (README needs the human/AI split).
-- Still open (2026-11-22): Minecraft server name + own/co-owned vs staff; is ~5k Discord provable (screenshot)?; photo upload. Role label "Developer & creative technologist · Games & AI" taken as OK unless Sarp objects.
+- Project copy drafted 2026-11-22 in src/content/projects.ts + site.ts (DRAFT, waiting for Sarp's approval). Auahi/Santoro/Minecraft conflicts resolved by Sarp (see cv-facts.md).
+- Still open (2026-11-22): approve the project copy; photo upload; Derimak family OK before going public (Sarp: "I think so"); ~5k Minecraft Discord stays off the site unless provable.
 - Vercel: which account; he connects the GitHub repo once in the Vercel dashboard (or reconnects Vercel for Sam).
 - Domain: sarpturker.com is taken until 2029. Free on 2026-11-10: sarpturker.de, .dev, .design, .net, .co, .me, .io. Buying needs his yes. Optional for the course.
 - Submission: repo link (the prof needs access: add him as collaborator = Sarp's yes) or a zip.
