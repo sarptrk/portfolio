@@ -1,6 +1,6 @@
 # portfolio STATUS (read AGENTS.md first, then this)
 
-Last updated: 2026-11-22
+Last updated: 2026-11-23
 
 ## RESUME PROTOCOL
 1. Read `/root/AGENTS.md`, then `AGENTS.md` here (incl. the Next.js note), then this file top to bottom.
@@ -18,8 +18,11 @@ Digital Production, CIM M13, Prof. Marco Kuhn.
 - Homework due 11 Nov (Miro moodboard + content inventory): not done on time; moodboard built 2026-11-22 (/root/university/digital-production/moodboard/), content inventory = src/content/ + /root/career/cv/project-dossier.md.
 
 ## State
-- Fresh start on 2026-11-22: a clean `create-next-app` 16.4.6 scaffold (`--empty`, TypeScript, Tailwind, ESLint, App Router, `src/`). The page says "Hello world!".
-- three.js packages are not installed yet; they get added with the scene.
+- v1 built 2026-11-22/23 on `main` (pushed): home (hero → work with 5 project chapters → about teaser → contact), `/work/[slug]` ×5 (static via generateStaticParams), `/about` (origin timeline, photo + CV placeholders), `/contact`, `/impressum`, `/privacy`, 404 (`not-found.tsx`).
+- 3D hero: `src/components/network/` (R3F scene lazy-loaded with `next/dynamic` ssr:false; SVG fallback from the same data). Scroll drives the state via `data-project-chapter` / `data-scene-quiet` attributes.
+- Dependencies (pinned exactly): three 0.187.0, @react-three/fiber 9.8.2, @react-three/drei 10.7.9, geist 1.9.2, @types/three 0.187.0 (dev).
+- Checks passed 2026-11-23: `npm run lint`, `npm run build`; browser at 1440×900 and 390×844 (all pages, home states, reduced motion, no-WebGL fallback). Captures: `/root/.hermes/cache/scratch/portfolio-v1/` (scratch, pruned after 24h idle).
+- Draft copy waiting for Sarp's approval: `src/content/ui.ts`, `about.ts`, `contact.ts`, `legal.ts`. Impressum/privacy postal address is a visible placeholder.
 - Private repo: github.com/sarptrk/portfolio. Not deployed. No Vercel project. No domain.
 - The old base (2026-11-12, wireframe hero + placeholder sections) is archived as a git bundle: `/root/archive/2026-11-22-portfolio-old-base.bundle` (`git clone` it to look).
 
@@ -47,6 +50,17 @@ Digital Production, CIM M13, Prof. Marco Kuhn.
 - 2026-11-22, Sarp: Minecraft server name stays off the site.
 - 2026-11-22, Sarp: approved all project texts and the hero copy as drafted by Sam.
 - 2026-11-22, Sarp: CV v6 gets the corrected Auahi line (co-owner, bought at ~25k, sold at 27k+).
+- 2026-11-22, Sam (builder): agents are small rounded metal modules with a glass top and a status LED; cables are dark rubber tubes (cubic curves) that leave and enter through the modules' side ports, with plugs, and sag more the longer they are.
+- 2026-11-22, Sam (builder): lighting is a studio setup built from drei Lightformers (no HDR file to download); no postprocessing (no bloom), the pulse glow is a sprite + small point light.
+- 2026-11-22, Sam (builder): the canvas renders on demand only (frameloop "demand"): frames are drawn while something moves and stop when the scene is still; paused when off screen. DPR capped at 1.5 (1.25 on phones).
+- 2026-11-22, Sam (builder): hero pulse every ~3.2 s, one cable at a time; the pulse is cancelled while scrolling (one motion at a time). In the work section each newly focused cluster gets one single pulse, no loop. Breathing (slow bob, ~9 s) only in the hero.
+- 2026-11-22, Sam (builder): one project per screen ("chapter"); the chapter closest to the screen centre sets the lit cluster; cables between clusters fade out during the work section; the quiet state dims everything to ~20% from the about teaser on.
+- 2026-11-22, Sam (builder): desktop puts the network right of the text with a left-side gradient scrim; phones put it in the top part of the screen with the text card below. Phones: 3 modules per cluster instead of 4, fewer cable segments.
+- 2026-11-22, Sam (builder): reduced motion = the scene jumps straight to each state and stays still (no breathing, no pulses, no easing); smooth scroll off.
+- 2026-11-22, Sam (builder): project pages show a small 2D "cluster map" with the project's cluster lit, dashed screenshot placeholders (no fake images), and prev/next that wraps around.
+- 2026-11-22, Sam (builder): About timeline drawn as one vertical "cable" with a node per step; only the last node ("now") is blue. The Download CV button is visibly disabled with a note.
+- 2026-11-22, Sam (builder): 404 = an unplugged patch cable with the last bit of blue light, pure SVG, no motion.
+- 2026-11-22, Sam (builder): Tailwind colour token for the background is `graphite` (not `base`: `text-base` would clash with the font-size utility).
 
 ## Open questions for Sarp
 - Research done 2026-11-22: /root/career/cv/project-dossier.md (cv-facts corrected from it). Moodboard done: /root/university/digital-production/moodboard/ (board.png, cards/, miro-pack.zip, sources.md); Sarp pastes into Miro.
@@ -57,14 +71,14 @@ Digital Production, CIM M13, Prof. Marco Kuhn.
 - Submission: repo link (the prof needs access: add him as collaborator = Sarp's yes) or a zip.
 
 ## Next steps
-1. Vibe talk with Sarp, then one design direction: type, colour, layout, the 3D concept. Moodboard (10–20 refs + 3 adjectives) comes out of it.
-2. Site map for scope: home, project case-study pages, about/CV, Impressum, privacy, 404.
-3. Content: write the copy in `src/content/` from `/root/career/cv/cv-facts.md`; Sarp approves.
-4. Build: layout, 3D scene, motion. Lint, build, browser check at 1440 and 390 px. Show progress at mentoring on 25 Nov.
-5. README (graded) + AI declaration; code walkthrough with Sarp; 30-s backup recording.
-6. Deploy to Vercel only after Sarp's yes. Submit on 15 Dec.
+1. Sarp reviews v1 locally (`npm run build && npm run start`) and the draft copy files (ui, about, contact, legal); show at mentoring on 25 Nov.
+2. Hero polish from his feedback (module look, pulse colour/strength, framing). Real screenshots per project replace the placeholders; his photo on About.
+3. Before going public: postal address in legal.ts, check Vercel's address / US transfer basis / log retention, CV PDF without phone number (or keep the button disabled).
+4. README (graded) + AI declaration; code walkthrough with Sarp; 30-s backup recording.
+5. Deploy to Vercel only after Sarp's yes. Submit on 15 Dec.
 
 ## Log
+- 2026-11-23: v1 built and pushed (pages, 3D network hero, fallback, legal drafts); lint + build + browser checks at 1440/390 passed.
 - 2026-11-22: class materials read; brief extracted to `/root/university/digital-production/brief.md`.
 - 2026-11-22: restarted from 0 (old base archived as bundle); new scaffold; Autonomy 3; private repo created; AGENTS/STATUS rewritten.
 - 2026-11-12: first base built (wireframe 3D hero, placeholder content). Archived 2026-11-22.
