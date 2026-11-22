@@ -46,7 +46,6 @@ Digital Production, CIM M13, Prof. Marco Kuhn.
 - Research done 2026-11-22: /root/career/cv/project-dossier.md (cv-facts corrected from it). Moodboard done: /root/university/digital-production/moodboard/ (board.png, cards/, miro-pack.zip, sources.md); Sarp pastes into Miro.
 - Blocking the project copy: Auahi (public game dates from 2023, café roleplay, 26,178 members vs 28,000+), Santoro (public record 2024, tiny numbers; code is the story), who-did-what for Sam/Derimak (README needs the human/AI split).
 - Still open (2026-11-22): Minecraft server name + own/co-owned vs staff; is ~5k Discord provable (screenshot)?; photo upload. Role label "Developer & creative technologist · Games & AI" taken as OK unless Sarp objects.
-- Vibe: references (games, films, sites), colours, type, what the 3D part is.
 - Vercel: which account; he connects the GitHub repo once in the Vercel dashboard (or reconnects Vercel for Sam).
 - Domain: sarpturker.com is taken until 2029. Free on 2026-11-10: sarpturker.de, .dev, .design, .net, .co, .me, .io. Buying needs his yes. Optional for the course.
 - Submission: repo link (the prof needs access: add him as collaborator = Sarp's yes) or a zip.
