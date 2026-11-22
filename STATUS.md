@@ -30,7 +30,7 @@ Digital Production, CIM M13, Prof. Marco Kuhn.
 - 2026-11-22, Sarp: start from 0; stack Next.js + React + Tailwind + three.js; host on Vercel; no backend; private GitHub repo; Autonomy 3.
 - 2026-11-22, Sarp: class materials get skimmed for requirements only (he rates them as basic); the design and vibe come from him and Sam.
 - Log every design decision Sarp makes here with a date: the graded README must say what he decided himself.
-- 2026-11-22, Sarp: positioning is tech-first: games + AI (exact wording open). Story: coding since 14, Discord bots → online game servers → Roblox → dashboards (→ AI agents).
+- 2026-11-22, Sarp: positioning is tech-first: games + AI (exact wording open). Story: coding since 13 (Sarp corrected 14 → 13), Discord bots → online game servers → Roblox → dashboards (→ AI agents).
 - 2026-11-22, Sarp: 3D direction = B + C mix: a living node network of agents "talking" to each other (server room / patch cables as a possible flavour), executed with Apple-level restraint (apple-design skill fully applied, premium).
 - 2026-11-22, Sarp: goal is a public site with Impressum on his own domain; build and demo locally first.
 - 2026-11-22: the 11 Nov moodboard homework was not done (Sarp skipped it); to be built now, before the 25 Nov mentoring.

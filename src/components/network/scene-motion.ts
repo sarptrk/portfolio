@@ -57,7 +57,8 @@ export type CameraFraming = {
 export function cameraFraming(state: SceneTargets, isPhone: boolean): CameraFraming {
   const focusY = -state.focus * CLUSTER_SPACING; // same spacing as clusterCenter()
 
-  const hero = { target: [0, 0, 0] as Vec3, distance: isPhone ? 19 : 13.5, offset: isPhone ? 0.2 : 0.25 };
+  // Hero: pulled back and pushed right/up far enough that no module touches the headline or the nav.
+  const hero = { target: [0, 0, 0] as Vec3, distance: isPhone ? 22 : 14.5, offset: isPhone ? 0.17 : 0.27 };
   const work = { target: [0, focusY, 0] as Vec3, distance: isPhone ? 9 : 6.6, offset: isPhone ? 0.24 : 0.22 };
   const quiet = { target: QUIET_CENTER, distance: isPhone ? 20 : 12, offset: isPhone ? 0.2 : 0.22 };
 
