@@ -81,7 +81,10 @@ Done today: copy approved (all of src/content), CV v7 = current CV, portrait on 
 Sarp's feedback on v1: likes the dark theme, the Apple-level restraint and one page per project. Problems he named: (1) the home Work scroll feels repetitive (same network 5x, only the lit cluster changes); (2) "it's all black now" — wants some white / other colours; (3) "pages seem less", unsure what to add.
 Decided:
 - 2026-11-23, Sarp: YES to the hero polish pass: edge/rim light on the cables, a faint reflective floor, a stronger blue pulse (pulse is a sanctioned blue use).
-Proposed by Sam, waiting for Sarp's go (ask first thing tomorrow, one question):
+- 2026-11-23 (later), Sarp: AGREES with points 1-5 below, BUT wants to KEEP the current Work scroll: one project per screen, text left + its lit network cluster right (his screenshot = the Sam chapter). He liked it and feared losing it. Nothing was removed (home unchanged since ccc5439).
+  => Point 2 is NOT "replace the network with a pinned screen". Merge instead: keep one chapter per project with the cluster; add the project's real visual INTO that chapter (e.g. the lit cluster plugs into a small glass screen showing the image, or the image sits beside/under the cluster), plus the per-project colour wash (point 3), so chapters stop looking identical. Show Sarp a mock of ONE chapter before building all five.
+  He also showed the /about Origin timeline: keep it as it is.
+Points 1-5 (Sarp agreed 2026-11-23; point 2 amended as above):
 1. Hero stays dark with the network (signature, first screen only).
 2. Work = pinned "stage" (Apple sticky-media pattern): text left, one big glass screen right; a cable from the network plugs into it and the network goes quiet; each project shows its own REAL visual, scroll-scrubbed crossfade + slight scale between projects.
 3. Per-project muted colour wash that shifts with scroll, never blue: Derimak warm leather tan, Auahi rainforest green, Santoro tomato red, Origins terminal amber, Sam = the light/white chapter.
