@@ -54,6 +54,7 @@ Digital Production, CIM M13, Prof. Marco Kuhn.
 - 2026-11-23, Sarp: Santoro platform = ~30% written by him, ~70% by Claude Code under his direction; site and CV say so openly.
 - 2026-11-23, Sarp: Impressum uses his dorm postal address (street, number, postcode, city; no apartment number). Address itself still to come from him.
 - 2026-11-23, Sarp: Vercel reconnected (local MCP); a preview deploy is fine. Production stays his call: `vercel.json` `ignoreCommand` skips every production build until he says go live (then delete that line). Previews: push to branch `preview` (or any non-main branch).
+- 2026-11-23, Sarp: use his CV photo on the site, B&W or colour up to Sam. Sam chose B&W with the background removed (colour skin tones fought the graphite palette and the one-blue rule); transparent webp so the page sets the background.
 - 2026-11-23, Sam: first preview READY (dpl_GjMEvtEd1HNPuTLB8AhChLfsPtVY) at https://portfolio-git-preview-sarps-projects00.vercel.app (Vercel Authentication on: Sarp logs in, or Sam makes a 23 h share link with the Vercel MCP `get_access_to_vercel_url`). The MCP's `create_git_project` claimed a preview but started a PRODUCTION build; the guard cancelled it. If a push to `preview` creates no deployment, create one with MCP `create_deployment` (gitSource github sarptrk/portfolio ref preview, no target).
 - 2026-11-22, Sam (builder): agents are small rounded metal modules with a glass top and a status LED; cables are dark rubber tubes (cubic curves) that leave and enter through the modules' side ports, with plugs, and sag more the longer they are.
 - 2026-11-22, Sam (builder): lighting is a studio setup built from drei Lightformers (no HDR file to download); no postprocessing (no bloom), the pulse glow is a sprite + small point light.
@@ -70,7 +71,7 @@ Digital Production, CIM M13, Prof. Marco Kuhn.
 ## Open questions for Sarp
 - Research done 2026-11-22: /root/career/cv/project-dossier.md (cv-facts corrected from it). Moodboard done: /root/university/digital-production/moodboard/ (board.png, cards/, miro-pack.zip, sources.md); Sarp pastes into Miro.
 - Project + hero copy APPROVED by Sarp 2026-11-22 (src/content/projects.ts + site.ts). Auahi/Santoro/Minecraft conflicts resolved by Sarp (see cv-facts.md).
-- Still open (2026-11-22): photo upload; Derimak family OK before going public (Sarp: "I think so"); ~5k Minecraft Discord stays off the site unless provable.
+- Still open (2026-11-22): Derimak family OK before going public (Sarp: "I think so"); ~5k Minecraft Discord stays off the site unless provable.
 - Domain: sarpturker.com is taken until 2029. Free on 2026-11-10: sarpturker.de, .dev, .design, .net, .co, .me, .io. Buying needs his yes. Optional for the course.
 - Submission: repo link (the prof needs access: add him as collaborator = Sarp's yes) or a zip.
 
