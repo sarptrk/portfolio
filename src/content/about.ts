@@ -1,4 +1,5 @@
 // APPROVED 2026-11-23: Sarp handed the wording to Sam ("you can make them"). Facts still trace to cv-facts.md.
+// The portrait (media/sarp-portrait.webp) is Sarp's CV photo, background removed and turned black and white locally (Sarp asked for it, 2026-11-23).
 // About copy. Every claim traces to /root/career/cv/cv-facts.md
 // (sections: Coding history, Ventures, Projects, Education and languages)
 // or to the approved src/content/projects.ts.
@@ -14,8 +15,7 @@ export const aboutPage = {
   heading: "Self-taught, one project at a time.",
   intro:
     "I'm Sarp, a developer and creative technologist in Berlin. I wrote my first Discord bot at 13 and kept going: game servers, Roblox games, dashboards and now AI agents. I like the part where an idea turns into something people can actually use.",
-  photoPlaceholder: "Photo coming soon",
-  photoAlt: "Portrait of Sarp Türker",
+  photoAlt: "Black-and-white portrait of Sarp Türker: curly dark hair, small hoop earrings, white T-shirt.",
   timelineHeading: "Origin",
   educationHeading: "Education",
   languagesHeading: "Languages",

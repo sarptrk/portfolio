@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { aboutPage, education, languages, timeline } from "@/content/about";
 import { metadataCopy } from "@/content/ui";
 import { projects } from "@/content/projects";
+import portrait from "@/content/media/sarp-portrait.webp";
 
 export const metadata: Metadata = {
   title: metadataCopy.aboutTitle,
@@ -37,9 +39,15 @@ export default function AboutPage() {
             </div>
           </header>
 
-          {/* Photo placeholder: Sarp uploads his photo later. */}
-          <figure className="flex aspect-[4/5] w-full max-w-[24rem] items-center justify-center rounded-2xl border border-dashed border-white/15 bg-surface md:justify-self-end">
-            <figcaption className="type-label text-muted">{aboutPage.photoPlaceholder}</figcaption>
+          {/* The portrait has a transparent background; the soft light behind the head comes from CSS. */}
+          <figure className="relative w-full max-w-[24rem] overflow-hidden rounded-2xl border border-white/[0.08] bg-[radial-gradient(ellipse_80%_60%_at_50%_32%,#2e2e34_0%,#141416_70%)] md:justify-self-end">
+            <Image
+              src={portrait}
+              alt={aboutPage.photoAlt}
+              sizes="(min-width: 768px) 24rem, 100vw"
+              loading="eager"
+              className="h-auto w-full"
+            />
           </figure>
         </div>
 
