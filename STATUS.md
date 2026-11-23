@@ -76,6 +76,22 @@ Digital Production, CIM M13, Prof. Marco Kuhn.
 - Submission: repo link (the prof needs access: add him as collaborator = Sarp's yes) or a zip.
 
 ## Next steps
+### RESUME HERE (written 2026-11-23 ~01:00, Sarp hit his Claude limit)
+Done today: copy approved (all of src/content), CV v7 = current CV, portrait on /about (B&W cut-out), Vercel project + protected preview (push `main:preview`; production builds auto-cancelled by vercel.json).
+Sarp's feedback on v1: likes the dark theme, the Apple-level restraint and one page per project. Problems he named: (1) the home Work scroll feels repetitive (same network 5x, only the lit cluster changes); (2) "it's all black now" — wants some white / other colours; (3) "pages seem less", unsure what to add.
+Decided:
+- 2026-11-23, Sarp: YES to the hero polish pass: edge/rim light on the cables, a faint reflective floor, a stronger blue pulse (pulse is a sanctioned blue use).
+Proposed by Sam, waiting for Sarp's go (ask first thing tomorrow, one question):
+1. Hero stays dark with the network (signature, first screen only).
+2. Work = pinned "stage" (Apple sticky-media pattern): text left, one big glass screen right; a cable from the network plugs into it and the network goes quiet; each project shows its own REAL visual, scroll-scrubbed crossfade + slight scale between projects.
+3. Per-project muted colour wash that shifts with scroll, never blue: Derimak warm leather tan, Auahi rainforest green, Santoro tomato red, Origins terminal amber, Sam = the light/white chapter.
+4. About teaser + Contact (and maybe /about) go light: #F5F5F7 background, graphite text. Portrait is transparent webp, works on light too.
+5. One new page: /process (making-of: moodboard, Sarp's vs AI's dated decisions, how the 3D works) — maps to the grading (process + README). No other pages (would be padding).
+6. Grounding rules unchanged: one motion at a time, scroll-driven, reduced motion = instant swaps.
+Visuals: Sam can capture Derimak live site, Sam's dashboard/Kanban (sanitised), Origins 2017 bot code. NEED FROM SARP: Santoro dashboard screenshots, Auahi in-game screenshots (placeholders until then).
+Also waiting on Sarp: Impressum postal address (street + number + postcode + city, no apartment no.; he agreed to the dorm address).
+Build plan once he says go: hero polish + stage/colour/light sections + /process via one `builder` subagent (brief like the v1 build: read AGENTS/STATUS/Next docs, apple-design + scrollcraft + popular-web-designs skills, verify 1440/390 + reduced motion, commit on main, push main:preview). Sam checks screenshots himself before showing Sarp.
+
 1. Sarp reviews v1 locally (`npm run build && npm run start`) and the draft copy files (ui, about, contact, legal); show at mentoring on 25 Nov.
 2. Hero polish from his feedback (module look, pulse colour/strength, framing). Real screenshots per project replace the placeholders; his photo on About.
 3. Before going public: postal address in legal.ts, check Vercel's address / US transfer basis / log retention, CV PDF without phone number (or keep the button disabled).
