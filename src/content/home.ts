@@ -17,6 +17,7 @@ export type Lane = {
 // The three kinds of work in the headline "I build games, tools and AI agents."
 export const lanes = {
   heading: "What I build",
+  projectsLabel: "Projects", // read out by screen readers for each card's row of project links
   items: [
     {
       name: "Games",

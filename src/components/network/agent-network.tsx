@@ -53,7 +53,7 @@ export function AgentNetwork({ isPhone, reducedMotion }: AgentNetworkProps) {
   );
   const glowTexture = useMemo(() => createGlowTexture(), []);
   const curves = useMemo(
-    () => network.cables.map((cable) => makeCableCurve(network.nodes[cable.from].idle, network.nodes[cable.to].idle)),
+    () => network.cables.map((cable) => makeCableCurve(network.nodes[cable.from].position, network.nodes[cable.to].position)),
     [network],
   );
 
@@ -85,8 +85,13 @@ export function AgentNetwork({ isPhone, reducedMotion }: AgentNetworkProps) {
     };
   }, [invalidate]);
 
-  // Free GPU memory when the scene goes away.
+  // Free GPU memory when the scene goes away (or is rebuilt for a phone/desktop switch).
   useEffect(() => () => glowTexture.dispose(), [glowTexture]);
+  useEffect(
+    () => () => Object.values(materials).forEach((material) => material.dispose()),
+    [materials],
+  );
+  useEffect(() => () => ledMaterials.forEach((material) => material.dispose()), [ledMaterials]);
 
   useFrame((state, frameDelta) => {
     const now = state.clock.elapsedTime;

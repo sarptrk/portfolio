@@ -2,7 +2,7 @@
 
 /*
   Design tokens (decided by Sarp, see STATUS.md):
-  dark only, graphite surfaces, one accent (signal blue) used scarcely.
+  dark graphite surfaces, one light band (about + contact), one accent (signal blue) used scarcely.
   Tailwind turns every --color-* into utilities like bg-graphite or text-muted.
 */
 @theme {
@@ -53,11 +53,14 @@ body {
   background: rgb(61 139 255 / 0.35);
 }
 
-/* Visible keyboard focus everywhere: the blue ring is one of the few places the accent appears. */
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 4px;
-  border-radius: 4px;
+/* Visible keyboard focus everywhere: the blue ring is one of the few places the accent appears.
+   In the base layer, so a rounded-full button keeps its pill shape when focused. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
 }
 
 /* Big display type gets tighter tracking and leading (see the apple-design skill). */
@@ -202,6 +205,12 @@ body {
 [data-cable-armed] [data-cable-stop]:not([data-reached]) .cable-card {
   opacity: 0.18;
   transform: translateY(2rem) scale(0.985);
+}
+
+/* Keyboard users: a card with focus inside it is always fully visible, reached or not. */
+[data-cable-armed] [data-cable-stop]:focus-within .cable-card {
+  opacity: 1;
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

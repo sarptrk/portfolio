@@ -36,12 +36,14 @@ export function AboutTeaser() {
                 {toolkit.groups.map((group) => (
                   <div key={group.name}>
                     <dt className="text-[15px] font-semibold">{group.name}</dt>
-                    <dd className="mt-2 flex flex-wrap gap-1.5">
-                      {group.items.map((item) => (
-                        <span key={item} className="rounded-full border border-black/10 bg-white px-2.5 py-1 text-[13px]">
-                          {item}
-                        </span>
-                      ))}
+                    <dd className="mt-2">
+                      <ul className="flex flex-wrap gap-1.5">
+                        {group.items.map((item) => (
+                          <li key={item} className="rounded-full border border-black/10 bg-white px-2.5 py-1 text-[13px]">
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
                     </dd>
                   </div>
                 ))}

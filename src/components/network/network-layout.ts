@@ -7,7 +7,7 @@ export type Vec3 = [number, number, number];
 export type AgentNode = {
   id: number;
   cluster: number; // which project this node belongs to (0 to 4)
-  idle: Vec3; // position in the 3D scene: one loose network
+  position: Vec3; // where the module sits in the 3D scene: one loose network
   ring: Vec3; // position inside its project's cluster, relative to the cluster's centre (drawn by cluster-mark.tsx)
   turn: number; // small rotation so the modules don't look copy-pasted
 };
@@ -63,14 +63,14 @@ export function buildNetwork(isPhone: boolean): Network {
 
     for (let slot = 0; slot < nodesPerCluster; slot++) {
       // Idle: a random spot near the group's centre, retrying if it is too close to another node.
-      let idle: Vec3 = groupCenter;
+      let position: Vec3 = groupCenter;
       for (let attempt = 0; attempt < 80; attempt++) {
-        idle = [
+        position = [
           groupCenter[0] + (random() * 2 - 1) * scatter,
           groupCenter[1] + (random() * 2 - 1) * scatter * 0.8,
           groupCenter[2] + (random() * 2 - 1) * scatter,
         ];
-        if (nodes.every((other) => distance(other.idle, idle) > 0.85)) break;
+        if (nodes.every((other) => distance(other.position, position) > 0.85)) break;
       }
 
       // Ring: inside its cluster, each node sits on a small tilted ring (used by the cluster mark).
@@ -85,7 +85,7 @@ export function buildNetwork(isPhone: boolean): Network {
       nodes.push({
         id: nodes.length,
         cluster,
-        idle,
+        position,
         ring,
         turn: (random() * 2 - 1) * 0.5,
       });

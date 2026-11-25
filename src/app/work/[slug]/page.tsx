@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/content/projects";
@@ -56,7 +57,17 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
         </header>
 
         <div className="mt-14">
-          <ScreenshotPlaceholder projectTitle={project.title} />
+          {project.visual ? (
+            <Image
+              src={project.visual.src}
+              alt={project.visual.alt}
+              sizes="(min-width: 80rem) 76rem, 100vw"
+              className="h-auto w-full rounded-3xl border border-white/[0.08]"
+              loading="eager"
+            />
+          ) : (
+            <ScreenshotPlaceholder projectTitle={project.title} />
+          )}
         </div>
 
         <div className="mt-16 grid gap-14 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:gap-20">

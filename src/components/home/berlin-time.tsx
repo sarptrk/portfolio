@@ -30,7 +30,7 @@ export function BerlinTime({ place }: { place: string }) {
   return (
     <span className="type-label text-muted tabular-nums">
       {place}
-      {time && <> · <time>{time}</time></>}
+      {time && <> · <time dateTime={time}>{time}</time></>}
     </span>
   );
 }

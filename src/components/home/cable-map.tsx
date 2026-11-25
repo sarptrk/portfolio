@@ -85,7 +85,7 @@ export function CableMap({ projects }: Props) {
     // Measure the cards, draw the path, and sample it every few pixels. Runs again on every resize.
     const measure = () => {
       const box = map.getBoundingClientRect();
-      const isPhone = box.width < 700;
+      const isPhone = !window.matchMedia("(min-width: 48rem)").matches; // the same switch as Tailwind's md:
       const x = isPhone ? NODE_X.phone : NODE_X.desktop;
       const cards = stops.map((stop) => {
         const rect = stop.getBoundingClientRect();
@@ -183,7 +183,7 @@ export function CableMap({ projects }: Props) {
 
 function CableStop({ project, index }: { project: Project; index: number }) {
   const light = project.light === true;
-  const muted = light ? "text-[#6e6e73]" : "text-muted";
+  const muted = light ? "text-muted-dark" : "text-muted";
 
   return (
     <li data-cable-stop className="relative pl-8 md:pl-24" style={{ "--tone": project.tone } as CSSProperties}>
@@ -200,7 +200,7 @@ function CableStop({ project, index }: { project: Project; index: number }) {
         <div
           className={`grid overflow-hidden rounded-3xl border md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] ${
             light
-              ? "border-black/5 bg-[#f5f5f7] text-[#1d1d1f]"
+              ? "border-black/5 bg-paper text-ink-dark"
               : "border-white/[0.08] bg-surface bg-[radial-gradient(120%_90%_at_100%_0%,color-mix(in_oklab,var(--tone)_20%,transparent),transparent_65%)]"
           }`}
         >

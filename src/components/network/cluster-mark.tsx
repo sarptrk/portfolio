@@ -49,9 +49,9 @@ export function ClusterMark({ active, className, led = true }: { active: number;
       {/* One blue LED on the lit cluster: the only accent on the page header. Off where blue is already used nearby. */}
       {led && (
         <circle
-        cx={points[active * (nodes.length / CLUSTER_COUNT)].x + 0.15}
-        cy={points[active * (nodes.length / CLUSTER_COUNT)].y - 0.02}
-        r={0.035}
+          cx={points[active * (nodes.length / CLUSTER_COUNT)].x + 0.15}
+          cy={points[active * (nodes.length / CLUSTER_COUNT)].y - 0.02}
+          r={0.035}
           fill="#3d8bff"
         />
       )}

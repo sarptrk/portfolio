@@ -69,7 +69,8 @@ export function NetworkStage() {
 
   return (
     <div ref={stageRef} className="absolute inset-0">
-      {/* Still picture: desktop and phone versions, CSS shows the right one. */}
+      {/* Still picture: desktop and phone versions, CSS shows the right one.
+          On phones it stays in the top third, above the hero text. */}
       <div
         className={`absolute inset-0 transition-opacity duration-700 motion-reduce:transition-none ${
           sceneReady ? "opacity-0" : "opacity-100"
@@ -78,7 +79,7 @@ export function NetworkStage() {
         <div className="absolute inset-y-0 right-0 hidden w-[66%] md:block">
           <NetworkFallback />
         </div>
-        <div className="absolute inset-x-0 top-[6%] h-[58%] md:hidden">
+        <div className="absolute inset-x-0 top-[7%] h-[31%] md:hidden">
           <NetworkFallback isPhone />
         </div>
       </div>

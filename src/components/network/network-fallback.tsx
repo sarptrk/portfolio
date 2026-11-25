@@ -34,7 +34,7 @@ export function NetworkFallback({ isPhone = false }: { isPhone?: boolean }) {
       </defs>
 
       {cables.map((cable, i) => {
-        const [start, handleA, handleB, end] = cablePoints(nodes[cable.from].idle, nodes[cable.to].idle).map(project);
+        const [start, handleA, handleB, end] = cablePoints(nodes[cable.from].position, nodes[cable.to].position).map(project);
         const path = `M ${start.x} ${start.y} C ${handleA.x} ${handleA.y} ${handleB.x} ${handleB.y} ${end.x} ${end.y}`;
         return (
           <g key={cable.id}>
@@ -56,7 +56,7 @@ export function NetworkFallback({ isPhone = false }: { isPhone?: boolean }) {
       })}
 
       {nodes.map((node) => {
-        const point = project(node.idle);
+        const point = project(node.position);
         const width = 0.62 * point.scale;
         const height = 0.26 * point.scale;
         return (

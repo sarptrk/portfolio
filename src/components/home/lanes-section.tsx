@@ -21,10 +21,11 @@ export function LanesSection() {
             <li key={lane.name} className="flex flex-col rounded-3xl border border-white/[0.08] bg-surface p-6 md:p-8">
               <h3 className="text-2xl font-semibold tracking-[-0.02em]">{lane.name}</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-muted">{lane.text}</p>
-              <ul className="mt-auto flex flex-wrap gap-2 pt-6" aria-label={`${lane.name} projects`}>
+              <ul className="mt-auto flex flex-wrap gap-2 pt-6" aria-label={lanes.projectsLabel}>
                 {lane.projects.map((slug) => {
                   const project = projects.find((p) => p.slug === slug);
-                  if (!project) return null;
+                  // A typo in home.ts should stop the build, not quietly drop a chip.
+                  if (!project) throw new Error(`home.ts lanes: no project with the slug "${slug}"`);
                   return (
                     <li key={slug}>
                       <a
