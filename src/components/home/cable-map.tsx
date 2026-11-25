@@ -208,7 +208,7 @@ function CableStop({ project, index }: { project: Project; index: number }) {
             <p className={`type-label ${light ? muted : "text-(--tone)"}`}>
               {project.period} · {project.role}
             </p>
-            <h3 id={`project-${project.slug}`} className="type-heading mt-4">
+            <h3 id={`project-${project.slug}`} className="type-heading mt-4 scroll-mt-[38svh]">
               {project.title}
             </h3>
             <p className="mt-3 text-lg leading-snug tracking-[-0.01em] md:text-xl">{project.tagline}</p>
