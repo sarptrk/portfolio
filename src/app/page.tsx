@@ -4,8 +4,9 @@ import { WorkSection } from "@/components/home/work-section";
 import { AboutTeaser } from "@/components/home/about-teaser";
 import { ContactBlock } from "@/components/contact-block";
 
-// Home: hero -> work (5 projects) -> about teaser -> contact.
-// The 3D network stays fixed behind the page; the sections scroll over it and steer it.
+// Home: hero -> work (the cable map) -> about teaser -> contact.
+// The 3D network stays fixed behind the page but only plays in the hero: from the work section on
+// it settles, and the sections' own backgrounds cover it.
 export default function HomePage() {
   return (
     <main>

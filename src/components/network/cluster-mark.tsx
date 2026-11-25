@@ -1,6 +1,6 @@
 // A small map of the five project clusters with one of them lit: "you are here".
 // Drawn from the same network data as the 3D scene, laid out in a row.
-import { CLUSTER_COUNT, buildNetwork, clusterCenter } from "./network-layout";
+import { CLUSTER_COUNT, buildNetwork } from "./network-layout";
 
 const ROW_GAP = 2.4; // horizontal distance between clusters in the drawing
 
@@ -8,13 +8,10 @@ export function ClusterMark({ active, className, led = true }: { active: number;
   const { nodes, cables } = buildNetwork(false);
 
   // Each node keeps its shape inside the cluster, but clusters sit side by side.
-  const points = nodes.map((node) => {
-    const center = clusterCenter(node.cluster);
-    return {
-      x: (node.cluster - (CLUSTER_COUNT - 1) / 2) * ROW_GAP + (node.grouped[0] - center[0]),
-      y: -(node.grouped[1] - center[1]) - (node.grouped[2] - center[2]) * 0.25,
-    };
-  });
+  const points = nodes.map((node) => ({
+    x: (node.cluster - (CLUSTER_COUNT - 1) / 2) * ROW_GAP + node.ring[0],
+    y: -node.ring[1] - node.ring[2] * 0.25,
+  }));
 
   return (
     <svg viewBox="-6.2 -1.1 12.4 2.2" className={className} aria-hidden="true" focusable="false">

@@ -1,7 +1,8 @@
 "use client";
 
 // A patch cable: a rubber tube hanging between two modules, with a plug at each end.
-import type { Ref } from "react";
+// The modules never move, so each cable is built once.
+import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { cablePoints, type Vec3 } from "./network-layout";
 
@@ -19,37 +20,34 @@ export function makeCableCurve(from: Vec3, to: Vec3) {
   );
 }
 
-// The tube around that path. Rebuilt only while the network is regrouping.
-export function makeCableGeometry(curve: THREE.Curve<THREE.Vector3>, segments: number) {
-  return new THREE.TubeGeometry(curve, segments, CABLE_RADIUS, 8, false);
-}
-
-// Puts a plug on one end of the cable, pointing along the cable.
-export function placePlug(plug: THREE.Object3D, curve: THREE.Curve<THREE.Vector3>, atStart: boolean) {
+// Where a plug sits on one end of the cable, pointing along the cable.
+function plugPlacement(curve: THREE.Curve<THREE.Vector3>, atStart: boolean) {
   const t = atStart ? 0 : 1;
   const tangent = curve.getTangent(t);
   if (!atStart) tangent.negate();
-  plug.position.copy(curve.getPoint(t));
-  plug.quaternion.setFromUnitVectors(UP, tangent);
+  return { position: curve.getPoint(t), quaternion: new THREE.Quaternion().setFromUnitVectors(UP, tangent) };
 }
 
 type PatchCableProps = {
-  geometry: THREE.BufferGeometry;
+  curve: THREE.Curve<THREE.Vector3>;
+  segments: number; // how smooth the tube is (fewer on phones)
   material: THREE.Material;
   plugMaterial: THREE.Material;
-  ref: Ref<THREE.Mesh>;
-  startPlugRef: Ref<THREE.Mesh>;
-  endPlugRef: Ref<THREE.Mesh>;
 };
 
-export function PatchCable({ geometry, material, plugMaterial, ref, startPlugRef, endPlugRef }: PatchCableProps) {
+export function PatchCable({ curve, segments, material, plugMaterial }: PatchCableProps) {
+  const geometry = useMemo(() => new THREE.TubeGeometry(curve, segments, CABLE_RADIUS, 8, false), [curve, segments]);
+  useEffect(() => () => geometry.dispose(), [geometry]); // free GPU memory when the cable goes away
+  const start = plugPlacement(curve, true);
+  const end = plugPlacement(curve, false);
+
   return (
     <>
-      <mesh ref={ref} geometry={geometry} material={material} />
-      <mesh ref={startPlugRef} material={plugMaterial}>
+      <mesh geometry={geometry} material={material} />
+      <mesh position={start.position} quaternion={start.quaternion} material={plugMaterial}>
         <cylinderGeometry args={[0.032, 0.032, 0.11, 12]} />
       </mesh>
-      <mesh ref={endPlugRef} material={plugMaterial}>
+      <mesh position={end.position} quaternion={end.quaternion} material={plugMaterial}>
         <cylinderGeometry args={[0.032, 0.032, 0.11, 12]} />
       </mesh>
     </>

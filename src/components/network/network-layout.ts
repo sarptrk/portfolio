@@ -7,8 +7,8 @@ export type Vec3 = [number, number, number];
 export type AgentNode = {
   id: number;
   cluster: number; // which project this node belongs to (0 to 4)
-  idle: Vec3; // position in the hero: one loose network
-  grouped: Vec3; // position in the work section: packed into its project's cluster
+  idle: Vec3; // position in the 3D scene: one loose network
+  ring: Vec3; // position inside its project's cluster, relative to the cluster's centre (drawn by cluster-mark.tsx)
   turn: number; // small rotation so the modules don't look copy-pasted
 };
 
@@ -25,13 +25,6 @@ export type Network = {
 };
 
 export const CLUSTER_COUNT = 5; // one per project in projects.ts
-export const CLUSTER_SPACING = 3.4; // vertical gap between clusters in the work section
-
-// The centre of a project's cluster in the work section. Clusters stack downwards,
-// so scrolling down the page moves the camera down the stack.
-export function clusterCenter(index: number): Vec3 {
-  return [0, -index * CLUSTER_SPACING, 0];
-}
 
 // A tiny seeded random generator (mulberry32). Same seed = same network on every load,
 // which keeps the server-rendered SVG fallback and the 3D scene identical.
@@ -80,21 +73,20 @@ export function buildNetwork(isPhone: boolean): Network {
         if (nodes.every((other) => distance(other.idle, idle) > 0.85)) break;
       }
 
-      // Grouped: nodes sit on a small tilted ring around their cluster's centre.
+      // Ring: inside its cluster, each node sits on a small tilted ring (used by the cluster mark).
       const angle = (slot / nodesPerCluster) * Math.PI * 2 + cluster * 0.9;
       const ringRadius = isPhone ? 0.62 : 0.8;
-      const center = clusterCenter(cluster);
-      const grouped: Vec3 = [
-        center[0] + Math.cos(angle) * ringRadius,
-        center[1] + Math.sin(angle) * ringRadius * 0.55,
-        center[2] + Math.sin(angle + 1.2) * ringRadius * 0.6,
+      const ring: Vec3 = [
+        Math.cos(angle) * ringRadius,
+        Math.sin(angle) * ringRadius * 0.55,
+        Math.sin(angle + 1.2) * ringRadius * 0.6,
       ];
 
       nodes.push({
         id: nodes.length,
         cluster,
         idle,
-        grouped,
+        ring,
         turn: (random() * 2 - 1) * 0.5,
       });
     }
