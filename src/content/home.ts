@@ -35,3 +35,17 @@ export const lanes = {
     },
   ] satisfies Lane[],
 };
+
+// From the CV's Skills section (v7), trimmed to what the projects on this site show. Shown in the about band.
+export const toolkit = {
+  heading: "Toolkit",
+  groups: [
+    { name: "AI", items: ["LLM agents", "Multi-model workflows", "Local LLMs", "Automation"] },
+    {
+      name: "Development",
+      items: ["TypeScript", "JavaScript", "Java", "React", "Next.js", "Node.js", "MongoDB", "Docker", "Linux"],
+    },
+    { name: "Games", items: ["Roblox Studio", "Lua/Luau", "Game economy design", "Live events"] },
+    { name: "Product", items: ["Product ownership", "Roadmapping", "Figma"] },
+  ],
+};

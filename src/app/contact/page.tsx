@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <main className="flex min-h-[80svh] items-center pt-28 pb-24 md:pt-36">
+    <main className="flex min-h-[80svh] items-center bg-paper pt-28 pb-24 text-ink-dark md:pt-36">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
         <ContactBlock headingLevel="h1" />
       </div>
