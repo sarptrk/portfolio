@@ -18,7 +18,7 @@ _Avoid_: category, skill, service
 
 **Toolkit**:
 The languages, tools and methods Sarp works with, taken from his CV's Skills section.
-_Avoid_: tech stack, skills grid
+_Avoid_: skills grid (a project's own list of tools is its **stack**)
 
 ## Visual language
 
@@ -35,7 +35,7 @@ A project's place on the cable map: its node and its card.
 _Avoid_: chapter, step
 
 **Origin timeline**:
-The dated list of Sarp's path on the About page. Kept plain so it doesn't repeat the cable map.
+The dated list of Sarp's path on the About page: a straight line with a node per step and the latest node lit. Simpler than the cable map (no swing, no scroll animation).
 _Avoid_: cable map, history
 
 **Tone**:

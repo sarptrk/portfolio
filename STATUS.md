@@ -1,6 +1,6 @@
 # portfolio STATUS (read AGENTS.md first, then this)
 
-Last updated: 2026-11-23
+Last updated: 2026-11-26
 
 ## RESUME PROTOCOL
 1. Read `/root/AGENTS.md`, then `AGENTS.md` here (incl. the Next.js note), then this file top to bottom.
