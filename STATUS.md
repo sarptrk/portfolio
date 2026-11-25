@@ -19,7 +19,8 @@ Digital Production, CIM M13, Prof. Marco Kuhn.
 
 ## State
 - v1 built 2026-11-22/23 on `main` (pushed): home (hero → work with 5 project chapters → about teaser → contact), `/work/[slug]` ×5 (static via generateStaticParams), `/about` (origin timeline, photo + CV placeholders), `/contact`, `/impressum`, `/privacy`, 404 (`not-found.tsx`).
-- 3D hero: `src/components/network/` (R3F scene lazy-loaded with `next/dynamic` ssr:false; SVG fallback from the same data). Scroll drives the state via `data-project-chapter` / `data-scene-quiet` attributes.
+- 3D hero: `src/components/network/` (R3F scene lazy-loaded with `next/dynamic` ssr:false; SVG fallback from the same data). One scroll value drives it: `quiet` (0 in the hero, 1 once the Lanes section, marked `data-scene-quiet`, arrives). Regroup/focus logic removed 2026-11-26 (ADR 0003).
+- Branch `work-cable-map` (not merged, 2026-11-26): home v2 = hero (buttons + Berlin time) → Lanes → cable map → light band (about + toolkit + languages + contact). `/contact` is light too.
 - Dependencies (pinned exactly): three 0.187.0, @react-three/fiber 9.8.2, @react-three/drei 10.7.9, geist 1.9.2, @types/three 0.187.0 (dev).
 - Checks passed 2026-11-23: `npm run lint`, `npm run build`; browser at 1440×900 and 390×844 (all pages, home states, reduced motion, no-WebGL fallback). Captures: `/root/.hermes/cache/scratch/portfolio-v1/` (scratch, pruned after 24h idle).
 - Draft copy waiting for Sarp's approval: `src/content/ui.ts`, `about.ts`, `contact.ts`, `legal.ts`. Impressum/privacy postal address is a visible placeholder.
@@ -67,6 +68,13 @@ Digital Production, CIM M13, Prof. Marco Kuhn.
 - 2026-11-22, Sam (builder): About timeline drawn as one vertical "cable" with a node per step; only the last node ("now") is blue. The Download CV button is visibly disabled with a note.
 - 2026-11-22, Sam (builder): 404 = an unplugged patch cable with the last bit of blue light, pure SVG, no motion.
 - 2026-11-22, Sam (builder): Tailwind colour token for the background is `graphite` (not `base`: `text-base` would clash with the font-size utility).
+- 2026-11-26, Sam: the reflective floor (drei MeshReflectorMaterial) was tried four times and dropped: it either read as a grey haze or showed nothing, and it costs a second render pass. Replaced by a faint pool of light under the network (one textured plane, desktop only, dims with `quiet`). Deviates from Sarp's 2026-11-23 "faint reflective floor": needs his OK.
+- 2026-11-26, Sam: cables got a clearcoat (thin bright edge from the studio lights) and the pulse is bigger and brighter (glow sprite 0.55 -> 0.8, light 1.2 -> 2.4). frameloop stays "demand", no postprocessing.
+- 2026-11-26, Sam: phone camera pulled back (distance 22 -> 27) so the network sits fully above the hero text; the phone still picture shrinks to the top third for the same reason.
+- 2026-11-26, Sam: Lanes list project slugs (never titles); a wrong slug stops the build. The scene goes quiet when the Lanes arrive (ADR 0003: 3D only in the hero).
+- 2026-11-26, Sam: light tokens `paper` #f5f5f7, `ink-dark` #1d1d1f, `muted-dark` #6e6e73 (contrast 4.66:1 for muted on paper). The focus ring stays blue on light (3.04:1).
+- 2026-11-26, Sam: the Derimak screenshot is cropped below the site's top bar, so the company phone number and email are not on Sarp's site.
+- 2026-11-26, Sam: project pages now show the real screenshot when there is one (Derimak), the dashed placeholder otherwise.
 
 ## Open questions for Sarp
 - Research done 2026-11-22: /root/career/cv/project-dossier.md (cv-facts corrected from it). Moodboard done: /root/university/digital-production/moodboard/ (board.png, cards/, miro-pack.zip, sources.md); Sarp pastes into Miro.
@@ -76,7 +84,14 @@ Digital Production, CIM M13, Prof. Marco Kuhn.
 - Submission: repo link (the prof needs access: add him as collaborator = Sarp's yes) or a zip.
 
 ## Next steps
-### RESUME HERE (written 2026-11-23 ~01:00, Sarp hit his Claude limit)
+### RESUME HERE (written 2026-11-26 ~01:00, home v2 built)
+Home v2 steps 1-5 of `docs/plan-home-v2.md` are built on `work-cable-map`, one commit per step, each with a READY Vercel preview, plus a review-fix commit (reviewer subagent, GPT route). NOT merged.
+Commits: 8e9d360 (1: quiet-only scene), 1e35fe6 (2: hero buttons, Berlin time, polish), b75b619 (3: Lanes), 34e8a0a (4: light about + contact), eb0eb37 (5: tighter cable map), 6377d90 (review fixes).
+Home height at 1440: 7,359 px before -> 7,315 px after (Lanes + toolkit added, cable gaps 36 -> 26svh). 390: 8,214 -> 9,432 px (Lanes and the light band stack on phones).
+Needs Sarp's OK: (1) draft copy in src/content/home.ts (button labels, Lanes texts, toolkit; "Agents that do real work" is plural while he runs one main agent); (2) merge to main; (3) Santoro + Auahi screenshots; (4) Impressum address; (5) the floor: a faint light pool instead of the reflective floor he approved on 2026-11-23 (see Decisions); (6) toolkit traces to CV v7 Skills, not cv-facts.md: add a Skills line to cv-facts.md (outside this repo, Sam did not touch it); (7) the Derimak screenshot was cropped to drop the company's phone/email bar.
+Next after his OK: remove the DRAFT header in home.ts, merge to main, then /process page, README, real screenshots.
+
+### Older resume note (2026-11-23 ~01:00, Sarp hit his Claude limit)
 Done today: copy approved (all of src/content), CV v7 = current CV, portrait on /about (B&W cut-out), Vercel project + protected preview (push `main:preview`; production builds auto-cancelled by vercel.json).
 Sarp's feedback on v1: likes the dark theme, the Apple-level restraint and one page per project. Problems he named: (1) the home Work scroll feels repetitive (same network 5x, only the lit cluster changes); (2) "it's all black now" — wants some white / other colours; (3) "pages seem less", unsure what to add.
 Decided:
@@ -88,7 +103,7 @@ Decided:
   Sam's take (to confirm with him): cards alternate left/right on desktop for rhythm; the cable is a 2D SVG path that draws itself with the scroll (blue pulse = the drawing head, a sanctioned blue use); a node lights and its card rises in when the cable reaches it; one motion at a time; reduced motion = cable fully drawn, cards static; phones = one column with the cable on the left edge (like the timeline). Cards carry the real project visual + the project's colour wash (point 3) instead of five more 3D clusters, so the 3D network stays the hero's (point 1). Nice-to-have: one cable leaves the hero network at the bottom and becomes the snaking cable. Risk: /about's timeline then repeats the same idea; keep /about's version plain and the home one rich.
   BUILT 2026-11-26 on branch `work-cable-map` (not merged; waiting for Sarp's look): all five as real code, not a static mock, since the cable only makes sense in motion. As in his sketch: node left, card right, one column (no left/right alternation: that broke the "one cable" read), the cable swings out right in each gap between cards. Order = chronological (Origins 2017 -> Sam 2026). Each project has a `tone` in projects.ts (Origins amber, Auahi green, Santoro tomato, Derimak tan, Sam light): card tint + glow + node colour. Blue = only the travelling tip of the cable. Sam is the one light card. Derimak card has a real screenshot (from the local clone :8083; the live site 403s this server's IP, same theme). The other four say "Screenshot coming". Code: `src/components/home/cable-map.tsx` (SVG path measured from the cards, lit with stroke-dashoffset down to 60% of the screen), CSS states in globals.css. Removed `project-chapter.tsx`.
 - 2026-11-26, Sarp: also likes palmdevs.me (first page = who/what/where + work, about, contact on one page). Inspiration, not a copy. Plan: `docs/plan-home-v2.md` (hero buttons + Berlin time, Lanes = the headline's games/tools/AI agents, cable map, Toolkit chips, light about + contact; draft copy needs his OK). Domain model started: `GLOSSARY.md`, `docs/adr/0001-0003`. Sarp: build mocks in the real Next.js app on the branch, not separate HTML.
-  If Sarp says go: merge to main; then cleanup = remove the now-unused regroup/focus logic from the 3D scene (scroll-targets.ts, scene-motion.ts) so every line is explainable; then hero polish, light about/contact, /process, real screenshots.
+  Done 2026-11-26 on the branch: regroup/focus logic removed, hero polish, light about/contact (see RESUME HERE). Still open: merge (his go), /process, real screenshots.
 Points 1-5 (Sarp agreed 2026-11-23; point 2 amended as above):
 1. Hero stays dark with the network (signature, first screen only).
 2. Work = pinned "stage" (Apple sticky-media pattern): text left, one big glass screen right; a cable from the network plugs into it and the network goes quiet; each project shows its own REAL visual, scroll-scrubbed crossfade + slight scale between projects.
@@ -107,6 +122,7 @@ Build plan once he says go: hero polish + stage/colour/light sections + /process
 5. Production deploy only after Sarp's yes (remove the ignoreCommand guard in vercel.json). Submit on 15 Dec.
 
 ## Log
+- 2026-11-26: home v2 steps 1-5 + review fixes on `work-cable-map` (8e9d360..6377d90), each pushed with a READY preview; lint + build passed every step; checked at 1440x900 and 390x844, with reduced motion and with WebGL off. Reviewer (GPT route) findings fixed except the two that need Sarp (draft copy, cv-facts Skills line).
 - 2026-11-26: Work section rebuilt as Sarp's cable map on branch `work-cable-map`; lint + build passed; checked at 1440 and 390 and with reduced motion.
 - 2026-11-23: v1 built and pushed (pages, 3D network hero, fallback, legal drafts); lint + build + browser checks at 1440/390 passed.
 - 2026-11-22: class materials read; brief extracted to `/root/university/digital-production/brief.md`.
