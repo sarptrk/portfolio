@@ -27,8 +27,14 @@ export function createNetworkMaterials() {
       transparent: true,
       opacity: 0.85,
     }),
-    // matte rubber cable
-    cable: new THREE.MeshStandardMaterial({ color: "#222226", metalness: 0.3, roughness: 0.32 }),
+    // rubber cable with a glossy coat: the coat catches the studio lights as a thin bright edge
+    cable: new THREE.MeshPhysicalMaterial({
+      color: "#222226",
+      metalness: 0.3,
+      roughness: 0.4,
+      clearcoat: 0.9,
+      clearcoatRoughness: 0.12,
+    }),
     plug: new THREE.MeshPhysicalMaterial({ color: "#8d9097", metalness: 1, roughness: 0.3 }),
   };
 }
@@ -41,7 +47,7 @@ export function setNetworkGlow(materials: NetworkMaterials, glow: number) {
   materials.body.color.copy(BODY_COLOR).multiplyScalar(0.3 + glow * 0.7);
   materials.body.envMapIntensity = 0.08 + glow * 1.1;
   materials.glass.envMapIntensity = 0.08 + glow * 1.3;
-  materials.cable.envMapIntensity = 0.05 + glow * 0.9;
+  materials.cable.envMapIntensity = 0.05 + glow * 1.2;
   materials.plug.envMapIntensity = 0.1 + glow * 0.9;
 }
 

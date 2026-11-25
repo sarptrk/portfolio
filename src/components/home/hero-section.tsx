@@ -1,8 +1,10 @@
 import { site } from "@/content/site";
 import { hero } from "@/content/ui";
+import { heroActions } from "@/content/home";
 import { AccentText } from "@/components/accent-text";
+import { BerlinTime } from "./berlin-time";
 
-// First screen: who Sarp is, in three lines. The network lives to the right (desktop) or above (phone).
+// First screen: who Sarp is in three lines, and where to go next. The network lives to the right (desktop) or above (phone).
 export function HeroSection() {
   return (
     <section aria-labelledby="hero-heading" className="relative flex min-h-svh items-end pb-[14svh] md:items-center md:pb-0">
@@ -25,6 +27,26 @@ export function HeroSection() {
             <AccentText text={site.headline} accent={hero.accentWord} />
           </h1>
           <p className="mt-6 max-w-[28rem] text-lg leading-relaxed text-muted md:text-xl">{site.intro}</p>
+
+          {/* Two ways on: the work, or a hello. White and outline, never blue (blue is the signal). */}
+          <div className="mt-9 flex flex-wrap items-center gap-x-3 gap-y-4">
+            <a
+              href={heroActions.primary.href}
+              className="pressable inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[15px] font-medium text-graphite hover:bg-white"
+            >
+              {heroActions.primary.label}
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a
+              href={heroActions.secondary.href}
+              className="pressable inline-flex items-center rounded-full border border-white/15 px-5 py-2.5 text-[15px] hover:border-white/40 hover:bg-white/[0.04]"
+            >
+              {heroActions.secondary.label}
+            </a>
+            <span className="basis-full sm:ml-3 sm:basis-auto">
+              <BerlinTime place={heroActions.place} />
+            </span>
+          </div>
         </div>
       </div>
     </section>

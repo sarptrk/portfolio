@@ -8,7 +8,7 @@
 // 1. Ease `quiet` towards the scroll value (0 = hero, 1 = the page has moved on).
 // 2. Place the camera: in the hero it frames the network, going quiet it steps back.
 // 3. Breathing: in the hero only, the network rises and falls very slowly.
-// 4. Dim the materials as the page goes quiet.
+// 4. Dim the materials and the floor as the page goes quiet.
 // 5. Run the light pulse if one is travelling (hero only), and fade the LEDs.
 // 6. Ask for another frame only while something is still moving. Otherwise rendering stops.
 import { useEffect, useMemo, useRef } from "react";
@@ -24,6 +24,7 @@ import { PatchCable, makeCableCurve } from "./patch-cable";
 const PULSE_GAP = 3.2; // seconds of calm between two pulses
 const PULSE_SPEED = 2.6; // world units per second along the cable
 const TRAIL_LENGTH = 0.18; // share of the cable the light streak covers
+const FLOOR_STRENGTH = 0.22; // how bright the pool of light on the floor is when the network is fully lit
 
 type Pulse = { cable: number; startedAt: number; duration: number };
 
@@ -60,6 +61,7 @@ export function AgentNetwork({ isPhone, reducedMotion }: AgentNetworkProps) {
   const pulseHeadRef = useRef<THREE.Group>(null);
   const pulseLightRef = useRef<THREE.PointLight>(null);
   const trailRef = useRef<THREE.Mesh>(null);
+  const floorRef = useRef<THREE.MeshBasicMaterial>(null);
 
   const live = useRef<LiveState | null>(null);
   if (live.current === null) {
@@ -126,6 +128,7 @@ export function AgentNetwork({ isPhone, reducedMotion }: AgentNetworkProps) {
     //    that is how R3F animates without re-rendering React.)
     const glow = networkGlow(quiet);
     setNetworkGlow(materials, glow);
+    if (floorRef.current) floorRef.current.opacity = glow * FLOOR_STRENGTH;
 
     // 5. The light pulse: agents talk every few seconds, one cable at a time, in the hero only.
     if (s.ledFlash.length !== network.nodes.length) s.ledFlash = network.nodes.map(() => 0);
@@ -161,7 +164,7 @@ export function AgentNetwork({ isPhone, reducedMotion }: AgentNetworkProps) {
     const pulseVisible = s.pulse !== null;
     if (head) head.visible = pulseVisible;
     if (trail) trail.visible = pulseVisible;
-    if (light) light.intensity = pulseVisible ? 1.2 : 0;
+    if (light) light.intensity = pulseVisible ? 2.4 : 0;
 
     // LEDs: neutral and dimmed with the network, blue for a moment when their agent talks.
     network.nodes.forEach((_, i) => {
@@ -176,44 +179,63 @@ export function AgentNetwork({ isPhone, reducedMotion }: AgentNetworkProps) {
   });
 
   return (
-    <group ref={groupRef}>
-      {network.nodes.map((node, i) => (
-        <AgentNode key={node.id} node={node} materials={materials} ledMaterial={ledMaterials[i]} />
-      ))}
+    <>
+      <group ref={groupRef}>
+        {network.nodes.map((node, i) => (
+          <AgentNode key={node.id} node={node} materials={materials} ledMaterial={ledMaterials[i]} />
+        ))}
 
-      {network.cables.map((cable, i) => (
-        <PatchCable
-          key={cable.id}
-          curve={curves[i]}
-          segments={isPhone ? 24 : 40}
-          material={materials.cable}
-          plugMaterial={materials.plug}
-        />
-      ))}
-
-      {/* The pulse: a bright streak inside the cable, a soft halo and a small light. */}
-      <mesh ref={trailRef} visible={false}>
-        <bufferGeometry />
-        <meshBasicMaterial color={ACCENT} toneMapped={false} transparent opacity={0.95} />
-      </mesh>
-      <group ref={pulseHeadRef} visible={false}>
-        <mesh>
-          <sphereGeometry args={[0.03, 16, 16]} />
-          <meshBasicMaterial color="#dbe8ff" toneMapped={false} />
-        </mesh>
-        <sprite scale={0.55}>
-          <spriteMaterial
-            map={glowTexture}
-            color={ACCENT}
-            transparent
-            depthWrite={false}
-            blending={THREE.AdditiveBlending}
-            toneMapped={false}
+        {network.cables.map((cable, i) => (
+          <PatchCable
+            key={cable.id}
+            curve={curves[i]}
+            segments={isPhone ? 24 : 40}
+            material={materials.cable}
+            plugMaterial={materials.plug}
           />
-        </sprite>
+        ))}
+
+        {/* The pulse: a bright streak inside the cable, a soft halo and a small light. */}
+        <mesh ref={trailRef} visible={false}>
+          <bufferGeometry />
+          <meshBasicMaterial color={ACCENT} toneMapped={false} transparent opacity={0.95} />
+        </mesh>
+        <group ref={pulseHeadRef} visible={false}>
+          <mesh>
+            <sphereGeometry args={[0.036, 16, 16]} />
+            <meshBasicMaterial color="#dbe8ff" toneMapped={false} />
+          </mesh>
+          <sprite scale={0.8}>
+            <spriteMaterial
+              map={glowTexture}
+              color={ACCENT}
+              transparent
+              depthWrite={false}
+              blending={THREE.AdditiveBlending}
+              toneMapped={false}
+            />
+          </sprite>
+        </group>
+        <pointLight ref={pulseLightRef} color={ACCENT} intensity={0} distance={2.2} decay={2} />
       </group>
-      <pointLight ref={pulseLightRef} color={ACCENT} intensity={0} distance={1.6} decay={2} />
-    </group>
+
+      {/* The floor: a faint pool of light under the network, so it stands on something instead of
+          floating. Outside the breathing group, so it stays put. Desktop only: on phones the network
+          sits above the text and the floor would land behind the words. */}
+      {!isPhone && (
+        <mesh rotation-x={-Math.PI / 2} position={[0, -2.3, 0]} scale={[10, 6, 1]}>
+          <planeGeometry />
+          <meshBasicMaterial
+            ref={floorRef}
+            map={glowTexture}
+            color="#aab0bd"
+            transparent
+            opacity={0}
+            depthWrite={false}
+          />
+        </mesh>
+      )}
+    </>
   );
 }
 
@@ -228,5 +250,5 @@ function makeTrailGeometry(curve: THREE.Curve<THREE.Vector3>, headT: number) {
   const points: THREE.Vector3[] = [];
   for (let i = 0; i <= 8; i++) points.push(curve.getPoint(tailT + ((headT - tailT) * i) / 8));
   if (headT - tailT < 0.001) points[8] = points[8].clone().add(new THREE.Vector3(0.0001, 0, 0));
-  return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 12, 0.024, 8, false);
+  return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 12, 0.027, 8, false);
 }

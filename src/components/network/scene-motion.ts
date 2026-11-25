@@ -21,7 +21,7 @@ export type CameraFraming = {
 // above centre (the text is below). The distance keeps every module clear of the headline and the nav.
 // Going quiet, the camera steps back a little, so the network sinks into the background.
 export function cameraFraming(quiet: number, isPhone: boolean): CameraFraming {
-  const distance = isPhone ? 22 : 14.5;
+  const distance = isPhone ? 27 : 14.5;
   const stepBack = isPhone ? 4 : 3;
-  return { target: [0, 0, 0], distance: distance + quiet * stepBack, offset: isPhone ? 0.17 : 0.27 };
+  return { target: [0, 0, 0], distance: distance + quiet * stepBack, offset: 0.27 };
 }
