@@ -165,14 +165,14 @@ export function CableMap({ projects }: Props) {
         </g>
       </svg>
 
-      <div className="pl-8 pt-[22svh] pb-[18svh] md:pl-24 md:pt-[30svh] md:pb-[26svh]">
+      <div className="pl-8 pt-[14svh] pb-[16svh] md:pl-24 md:pt-[18svh] md:pb-[22svh]">
         <h2 id="work-heading" className="type-label text-muted">
           {workSection.heading}
         </h2>
         <p className="type-heading mt-4 max-w-[36rem] text-balance">{workSection.intro}</p>
       </div>
 
-      <ol className="flex flex-col gap-[30svh] pb-[24svh] md:gap-[36svh]">
+      <ol className="flex flex-col gap-[22svh] pb-[22svh] md:gap-[26svh]">
         {projects.map((project, index) => (
           <CableStop key={project.slug} project={project} index={index} />
         ))}
