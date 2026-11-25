@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { aboutTeaser } from "@/content/about";
 
-// The first section after the work section. data-scene-quiet tells the network to settle and dim.
+// The first section after the work section.
 export function AboutTeaser() {
   return (
-    <section data-scene-quiet aria-labelledby="about-teaser-heading" className="relative flex min-h-[90svh] items-center py-24">
+    <section aria-labelledby="about-teaser-heading" className="relative flex min-h-[90svh] items-center py-24">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-y-0 left-0 w-full bg-linear-to-r from-graphite via-graphite/90 to-graphite/40 md:w-[65%] md:to-transparent"

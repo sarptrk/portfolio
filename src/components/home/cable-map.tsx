@@ -1,0 +1,254 @@
+"use client";
+
+// The work section as a cable map (Sarp's own layout, sketched 2026-11-23):
+// a node on the left, the project card on the right, and one cable that runs down the page
+// from node to node. Between two cards the cable swings out to the right and back, like a loose cable.
+//
+// How it moves (only when you scroll; nothing runs on a timer):
+// - The cable is lit down to a line 60% down the screen. Scroll down and it grows, scroll up and it shrinks.
+// - A small blue light sits at the tip of the lit cable: the signal travelling down (the only blue here).
+// - When the tip reaches a project's node, the node lights up in the project's colour and the card rises into place.
+// Reduced motion: the whole cable is lit at once and every card is simply there.
+// Without JavaScript the cards are plain and readable; only the cable is missing.
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, type CSSProperties } from "react";
+import type { Project } from "@/content/projects";
+import { projectPage, workSection } from "@/content/ui";
+import { ClusterMark } from "@/components/network/cluster-mark";
+
+const DRAW_LINE = 0.6; // where the tip of the cable sits, as a share of the screen height
+const NODE_X = { phone: 7, desktop: 24 }; // the cable's x position inside the map, in px
+const SWING = 0.5; // how far right the cable swings between two cards (share of the free width)
+
+type Sample = { y: number; length: number };
+
+// Builds the cable as one SVG path: straight down beside each card, an S-curve out and back in each gap.
+function buildPath(x: number, nodes: number[], cards: { top: number; bottom: number }[], width: number) {
+  let d = `M ${x} 0 L ${x} ${nodes[0]}`;
+  const swingX = x + (width - x) * SWING;
+  for (let i = 0; i < nodes.length - 1; i++) {
+    const from = cards[i].bottom;
+    const to = cards[i + 1].top;
+    const gap = to - from;
+    const mid = from + gap / 2;
+    d += ` L ${x} ${from}`;
+    d += ` C ${x} ${from + gap * 0.3} ${swingX} ${mid - gap * 0.3} ${swingX} ${mid}`;
+    d += ` C ${swingX} ${mid + gap * 0.3} ${x} ${to - gap * 0.3} ${x} ${to}`;
+    d += ` L ${x} ${nodes[i + 1]}`;
+  }
+  return d;
+}
+
+// The path only ever goes down, so "how much cable reaches height y" is a simple lookup.
+function lengthAtY(samples: Sample[], y: number) {
+  if (y <= samples[0].y) return 0;
+  const last = samples[samples.length - 1];
+  if (y >= last.y) return last.length;
+  let low = 0;
+  let high = samples.length - 1;
+  while (high - low > 1) {
+    const middle = (low + high) >> 1;
+    if (samples[middle].y <= y) low = middle;
+    else high = middle;
+  }
+  const a = samples[low];
+  const b = samples[high];
+  const t = b.y === a.y ? 0 : (y - a.y) / (b.y - a.y);
+  return a.length + (b.length - a.length) * t;
+}
+
+type Props = { projects: Project[] };
+
+export function CableMap({ projects }: Props) {
+  const mapRef = useRef<HTMLDivElement>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
+  const routeRef = useRef<SVGPathElement>(null);
+  const litRef = useRef<SVGPathElement>(null);
+  const tipRef = useRef<SVGGElement>(null);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    const svg = svgRef.current;
+    const route = routeRef.current;
+    const lit = litRef.current;
+    const tip = tipRef.current;
+    if (!map || !svg || !route || !lit || !tip) return;
+
+    const stops = Array.from(map.querySelectorAll<HTMLElement>("[data-cable-stop]"));
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let samples: Sample[] = [];
+    let total = 0;
+    let nodeYs: number[] = [];
+    let frame = 0;
+
+    // Measure the cards, draw the path, and sample it every few pixels. Runs again on every resize.
+    const measure = () => {
+      const box = map.getBoundingClientRect();
+      const isPhone = box.width < 700;
+      const x = isPhone ? NODE_X.phone : NODE_X.desktop;
+      const cards = stops.map((stop) => {
+        const rect = stop.getBoundingClientRect();
+        return { top: rect.top - box.top, bottom: rect.bottom - box.top };
+      });
+      nodeYs = stops.map((stop) => {
+        const node = stop.querySelector<HTMLElement>("[data-cable-node]");
+        const rect = (node ?? stop).getBoundingClientRect();
+        return rect.top + rect.height / 2 - box.top;
+      });
+
+      svg.setAttribute("width", String(box.width));
+      svg.setAttribute("height", String(box.height));
+      const d = buildPath(x, nodeYs, cards, box.width);
+      route.setAttribute("d", d);
+      lit.setAttribute("d", d);
+
+      total = lit.getTotalLength();
+      lit.style.strokeDasharray = `${total}`;
+      samples = [];
+      for (let length = 0; length <= total; length += 4) {
+        samples.push({ y: lit.getPointAtLength(length).y, length });
+      }
+      samples.push({ y: lit.getPointAtLength(total).y, length: total });
+      map.setAttribute("data-cable-armed", "");
+      update();
+    };
+
+    // Light the cable down to the draw line and mark which projects it has reached.
+    const update = () => {
+      frame = 0;
+      if (samples.length === 0) return;
+      const box = map.getBoundingClientRect();
+      const lineY = window.innerHeight * DRAW_LINE - box.top;
+      const still = reducedMotion.matches;
+      const length = still ? total : lengthAtY(samples, lineY);
+
+      lit.style.strokeDashoffset = `${total - length}`;
+      const point = lit.getPointAtLength(length);
+      tip.setAttribute("transform", `translate(${point.x} ${point.y})`);
+      tip.style.opacity = !still && length > 0 && length < total ? "1" : "0";
+
+      let current = -1;
+      stops.forEach((stop, i) => {
+        const reached = still || nodeYs[i] <= lineY;
+        stop.toggleAttribute("data-reached", reached);
+        if (reached) current = i;
+      });
+      stops.forEach((stop, i) => stop.toggleAttribute("data-current", i === current));
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    const resize = new ResizeObserver(measure);
+    resize.observe(map);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    reducedMotion.addEventListener("change", update);
+    return () => {
+      resize.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      reducedMotion.removeEventListener("change", update);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return (
+    <div ref={mapRef} className="relative">
+      {/* The cable: a faint route for the whole way, the lit part on top, and the blue tip. */}
+      <svg ref={svgRef} aria-hidden="true" focusable="false" className="pointer-events-none absolute top-0 left-0 overflow-visible">
+        <path ref={routeRef} fill="none" stroke="rgb(255 255 255 / 0.07)" strokeWidth={2} />
+        <path ref={litRef} fill="none" stroke="rgb(245 245 247 / 0.5)" strokeWidth={2} strokeLinecap="round" />
+        <g ref={tipRef} style={{ opacity: 0 }}>
+          <circle r={11} fill="rgb(61 139 255 / 0.22)" />
+          <circle r={3.5} fill="#3d8bff" />
+        </g>
+      </svg>
+
+      <div className="pl-8 pt-[22svh] pb-[18svh] md:pl-24 md:pt-[30svh] md:pb-[26svh]">
+        <h2 id="work-heading" className="type-label text-muted">
+          {workSection.heading}
+        </h2>
+        <p className="type-heading mt-4 max-w-[36rem] text-balance">{workSection.intro}</p>
+      </div>
+
+      <ol className="flex flex-col gap-[30svh] pb-[24svh] md:gap-[36svh]">
+        {projects.map((project, index) => (
+          <CableStop key={project.slug} project={project} index={index} />
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+function CableStop({ project, index }: { project: Project; index: number }) {
+  const light = project.light === true;
+  const muted = light ? "text-[#6e6e73]" : "text-muted";
+
+  return (
+    <li data-cable-stop className="relative pl-8 md:pl-24" style={{ "--tone": project.tone } as CSSProperties}>
+      {/* The node on the cable, level with the card's first line. */}
+      <span data-cable-node aria-hidden="true" className="cable-node absolute top-10 left-0 md:top-14 md:left-[17px]" />
+
+      <article aria-labelledby={`project-${project.slug}`} className="cable-card relative isolate">
+        {/* A soft light in the project's colour behind the card. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-x-6 -inset-y-14 -z-10 bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--tone)_24%,transparent),transparent)] md:-inset-x-20 md:-inset-y-24"
+        />
+
+        <div
+          className={`grid overflow-hidden rounded-3xl border md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] ${
+            light
+              ? "border-black/5 bg-[#f5f5f7] text-[#1d1d1f]"
+              : "border-white/[0.08] bg-surface bg-[radial-gradient(120%_90%_at_100%_0%,color-mix(in_oklab,var(--tone)_20%,transparent),transparent_65%)]"
+          }`}
+        >
+          <div className="flex flex-col p-6 md:p-10">
+            <p className={`type-label ${light ? muted : "text-(--tone)"}`}>
+              {project.period} · {project.role}
+            </p>
+            <h3 id={`project-${project.slug}`} className="type-heading mt-4">
+              {project.title}
+            </h3>
+            <p className="mt-3 text-lg leading-snug tracking-[-0.01em] md:text-xl">{project.tagline}</p>
+            <p className={`mt-5 text-[15px] leading-relaxed ${muted}`}>{project.summary}</p>
+            <Link
+              href={`/work/${project.slug}`}
+              className={`pressable mt-8 inline-flex items-center gap-2 self-start rounded-full border px-5 py-2.5 text-[15px] ${
+                light ? "border-black/15 hover:border-black/40 hover:bg-black/[0.04]" : "border-white/15 hover:border-white/40 hover:bg-white/[0.04]"
+              }`}
+            >
+              {workSection.readMore}
+              <span className="sr-only">: {project.title}</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+
+          <div className="order-first p-3 md:order-none md:p-4 md:pl-0">
+            <figure
+              className={`relative aspect-[16/10] overflow-hidden rounded-2xl border md:aspect-auto md:h-full md:min-h-[22rem] ${
+                light ? "border-black/10" : "border-white/10"
+              } bg-graphite`}
+            >
+              {project.visual ? (
+                <Image
+                  src={project.visual.src}
+                  alt={project.visual.alt}
+                  fill
+                  sizes="(min-width: 768px) 40rem, 100vw"
+                  className="object-cover object-top"
+                />
+              ) : (
+                <div className="absolute inset-0 flex flex-col justify-between bg-[radial-gradient(120%_90%_at_50%_0%,color-mix(in_oklab,var(--tone)_26%,transparent),transparent)] p-5">
+                  <ClusterMark active={index} led={false} className="mx-auto mt-[12%] w-[82%]" />
+                  <span className="type-label text-muted">{projectPage.placeholderLabel}</span>
+                </div>
+              )}
+            </figure>
+          </div>
+        </div>
+      </article>
+    </li>
+  );
+}

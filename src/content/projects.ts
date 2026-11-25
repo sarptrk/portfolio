@@ -2,6 +2,10 @@
 // (details and sources: /root/career/cv/project-dossier.md).
 // APPROVED by Sarp 2026-11-22. Santoro corrected 2026-11-23 from his own answer (30% hand-written, 70% Claude Code under his direction).
 // Change wording only with his OK.
+// Order = the order things happened (oldest first), so the cable on the home page tells the story from 2017 to now.
+
+import type { StaticImageData } from "next/image";
+import derimakHome from "./media/derimak-home.webp";
 
 export type Project = {
   slug: string;
@@ -12,19 +16,33 @@ export type Project = {
   summary: string; // the short story, shown on the card and at the top of the project page
   stack: string[];
   whoDidWhat?: string; // honest split between Sarp and his AI agent, where it matters
+  tone: string; // the project's own colour on the home page: muted, readable on graphite, never the blue accent
+  visual?: { src: StaticImageData; alt: string }; // a real screenshot; without one the card says "Screenshot coming"
+  light?: boolean; // the one light card (Sam, the newest project)
 };
 
 export const projects: Project[] = [
   {
-    slug: "sam",
-    title: "Sam",
-    tagline: "My own AI agent, running around the clock on my server.",
-    role: "Architect & operator",
-    period: "2026 – now",
+    slug: "origins",
+    title: "Origins",
+    tagline: "Self-taught from 13: Discord bots, then a Minecraft network.",
+    role: "Developer, later co-owner",
+    period: "2017 – 2022",
     summary:
-      "Sam is a self-hosted AI agent built on Hermes Agent, an open-source framework by Nous Research. I designed how it works: which model does which job, what it remembers, and what it may do without asking me. It runs more than 20 scheduled jobs, keeps long-term memory in a self-hosted Honcho database, talks through local voice models and hands heavy tasks to subagents. Before moving its memory off the cloud, I tested four setups on the same 100 real messages. The self-hosted one answered all 10 recall questions correctly, with no wrong facts.",
-    stack: ["Hermes Agent", "Python", "Linux", "Honcho", "Claude", "Gemini", "Piper TTS", "faster-whisper", "Tailscale"],
-    whoDidWhat: "I decide, set the rules and review. Sam and its subagents write most of the code and run the tests.",
+      "I taught myself JavaScript at 13 by writing Discord bots, and the first ones from 2017 are still on my GitHub. From 2019 to 2022 I worked on a Minecraft network: a BungeeCord proxy that linked a lobby to separate game servers, custom Java plugins, and a builder team making the maps. I joined as staff, was promoted to co-owner, and left in 2022 when the project stalled and budget problems hit around COVID.",
+    stack: ["JavaScript", "discord.js", "Java", "BungeeCord", "Minecraft plugins"],
+    tone: "#e0a24a",
+  },
+  {
+    slug: "auahi",
+    title: "Auahi",
+    tagline: "We bought a Roblox game, revamped it and sold it.",
+    role: "Co-owner & lead developer",
+    period: "Jan – Aug 2025",
+    summary:
+      "Auahi is a café roleplay game on Roblox. In early 2025 a partner and I bought it when its community had about 25,000 members. I took the development side and my partner ran the community. We rebuilt the game in stages through spring 2025 and got it active again, then sold it to an investor in August 2025, when the group had passed 27,000 members.",
+    stack: ["Roblox Studio", "Luau"],
+    tone: "#66b48a",
   },
   {
     slug: "santoro",
@@ -36,16 +54,7 @@ export const projects: Project[] = [
       "Santoro is a pizza-restaurant roleplay group on Roblox that I started in August 2024 with a team of four. We paused it while we ran Auahi and restarted it after that sale. For the relaunch I was the only developer on its staff platform, 175 commits across two repos: a Next.js dashboard with 29 pages for sessions, applications, promotions, bans and analytics, and an Express and MongoDB backend with 47 data models and 20 background workers that syncs with the live game through Roblox's APIs. About a third of the code I wrote by hand; for the rest I directed Claude Code step by step.",
     stack: ["Next.js", "React", "TypeScript", "Tailwind", "three.js", "Express", "MongoDB", "BullMQ", "Socket.IO", "Roblox Open Cloud", "Docker"],
     whoDidWhat: "No other developers. I designed the platform, wrote about 30% of the code myself and directed Claude Code for the rest: I set the plan and the rules, and it never worked on its own.",
-  },
-  {
-    slug: "auahi",
-    title: "Auahi",
-    tagline: "We bought a Roblox game, revamped it and sold it.",
-    role: "Co-owner & lead developer",
-    period: "Jan – Aug 2025",
-    summary:
-      "Auahi is a café roleplay game on Roblox. In early 2025 a partner and I bought it when its community had about 25,000 members. I took the development side and my partner ran the community. We rebuilt the game in stages through spring 2025 and got it active again, then sold it to an investor in August 2025, when the group had passed 27,000 members.",
-    stack: ["Roblox Studio", "Luau"],
+    tone: "#e8705a",
   },
   {
     slug: "derimak",
@@ -57,15 +66,23 @@ export const projects: Project[] = [
       "Derimak sells materials and accessories for bag and wallet making. Its website was stuck on WordPress 4.5 and PHP 7.2, both years out of support. We started with an audit: a full backup of the database and 3,581 product images, a staging copy, and a file check that found a dormant admin-creation script, which I deleted. Then the live site moved to WordPress 7.1 on PHP 8.3, and in November 2026 a new custom theme and an SEO update went live.",
     stack: ["WordPress", "PHP 8.3", "MySQL", "Custom theme", "SEO"],
     whoDidWhat: "I made the decisions and approved every change to the live site. My AI agent Sam did most of the implementation.",
+    tone: "#c4946a",
+    visual: {
+      src: derimakHome,
+      alt: "The Derimak homepage with the new theme: a product-code search, the newest products and the 14 categories.",
+    },
   },
   {
-    slug: "origins",
-    title: "Origins",
-    tagline: "Self-taught from 13: Discord bots, then a Minecraft network.",
-    role: "Developer, later co-owner",
-    period: "2017 – 2022",
+    slug: "sam",
+    title: "Sam",
+    tagline: "My own AI agent, running around the clock on my server.",
+    role: "Architect & operator",
+    period: "2026 – now",
     summary:
-      "I taught myself JavaScript at 13 by writing Discord bots, and the first ones from 2017 are still on my GitHub. From 2019 to 2022 I worked on a Minecraft network: a BungeeCord proxy that linked a lobby to separate game servers, custom Java plugins, and a builder team making the maps. I joined as staff, was promoted to co-owner, and left in 2022 when the project stalled and budget problems hit around COVID.",
-    stack: ["JavaScript", "discord.js", "Java", "BungeeCord", "Minecraft plugins"],
+      "Sam is a self-hosted AI agent built on Hermes Agent, an open-source framework by Nous Research. I designed how it works: which model does which job, what it remembers, and what it may do without asking me. It runs more than 20 scheduled jobs, keeps long-term memory in a self-hosted Honcho database, talks through local voice models and hands heavy tasks to subagents. Before moving its memory off the cloud, I tested four setups on the same 100 real messages. The self-hosted one answered all 10 recall questions correctly, with no wrong facts.",
+    stack: ["Hermes Agent", "Python", "Linux", "Honcho", "Claude", "Gemini", "Piper TTS", "faster-whisper", "Tailscale"],
+    whoDidWhat: "I decide, set the rules and review. Sam and its subagents write most of the code and run the tests.",
+    tone: "#f5f5f7",
+    light: true,
   },
 ];

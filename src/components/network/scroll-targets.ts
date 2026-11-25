@@ -29,7 +29,6 @@ export function readScrollTargets(): SceneTargets {
   const middle = viewportHeight / 2;
 
   const chapters = Array.from(document.querySelectorAll<HTMLElement>("[data-project-chapter]"));
-  if (chapters.length === 0) return { regroup: 0, focus: 0, quiet: 0 };
 
   // Vertical centre of each project chapter, relative to the top of the screen.
   const centers = chapters.map((chapter) => {
@@ -38,7 +37,8 @@ export function readScrollTargets(): SceneTargets {
   });
 
   // Regroup runs while the first project scrolls from one screen below the middle up to the middle.
-  const regroup = smoothstep(0, 1, 1 - (centers[0] - middle) / viewportHeight);
+  // (No chapters on the page, e.g. the cable-map work section: the network keeps its hero shape.)
+  const regroup = centers.length > 0 ? smoothstep(0, 1, 1 - (centers[0] - middle) / viewportHeight) : 0;
 
   // Focus: between two projects, hold still while one is centred, then move in the gap.
   // That way the camera rests while you read and only glides between projects.

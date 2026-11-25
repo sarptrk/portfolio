@@ -4,7 +4,7 @@ import { CLUSTER_COUNT, buildNetwork, clusterCenter } from "./network-layout";
 
 const ROW_GAP = 2.4; // horizontal distance between clusters in the drawing
 
-export function ClusterMark({ active, className }: { active: number; className?: string }) {
+export function ClusterMark({ active, className, led = true }: { active: number; className?: string; led?: boolean }) {
   const { nodes, cables } = buildNetwork(false);
 
   // Each node keeps its shape inside the cluster, but clusters sit side by side.
@@ -49,13 +49,15 @@ export function ClusterMark({ active, className }: { active: number; className?:
           />
         );
       })}
-      {/* One blue LED on the lit cluster: the only accent on the page header. */}
-      <circle
+      {/* One blue LED on the lit cluster: the only accent on the page header. Off where blue is already used nearby. */}
+      {led && (
+        <circle
         cx={points[active * (nodes.length / CLUSTER_COUNT)].x + 0.15}
         cy={points[active * (nodes.length / CLUSTER_COUNT)].y - 0.02}
         r={0.035}
-        fill="#3d8bff"
-      />
+          fill="#3d8bff"
+        />
+      )}
     </svg>
   );
 }

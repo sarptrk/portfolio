@@ -149,3 +149,61 @@ body {
     -webkit-backdrop-filter: none;
   }
 }
+
+/*
+  Cable map (home, work section). The script sets two attributes on each project stop:
+  data-reached = the cable has reached this project; data-current = the last one it reached.
+  data-cable-armed is set once the cable is drawn, so without JavaScript every card simply shows.
+*/
+.cable-node {
+  height: 14px;
+  width: 14px;
+  border-radius: 9999px;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  background: var(--color-graphite);
+  transition: border-color 400ms ease-out;
+}
+
+.cable-node::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.12);
+  transition:
+    background-color 400ms ease-out,
+    box-shadow 400ms ease-out;
+}
+
+/* A reached node takes its project's colour; blue stays reserved for the signal at the cable's tip. */
+[data-reached] > .cable-node {
+  border-color: var(--tone);
+}
+
+[data-reached] > .cable-node::after {
+  background: var(--tone);
+}
+
+/* The last node the cable reached glows softly. */
+[data-current] > .cable-node::after {
+  box-shadow: 0 0 12px 2px color-mix(in oklab, var(--tone) 55%, transparent);
+}
+
+[data-cable-armed] .cable-card {
+  transition:
+    opacity 600ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-cable-armed] [data-cable-stop]:not([data-reached]) .cable-card {
+  opacity: 0.18;
+  transform: translateY(2rem) scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cable-node,
+  .cable-node::after,
+  [data-cable-armed] .cable-card {
+    transition: none;
+  }
+}
