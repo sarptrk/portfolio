@@ -1,4 +1,4 @@
-// DRAFT 2026-11-26 (plan: docs/plan-home-v2.md). Waiting for Sarp's OK on the wording.
+// Approved by Sarp 2026-11-26 (plan: docs/plan-home-v2.md).
 // Home page copy that is not about one project. Facts trace to /root/career/cv/cv-facts.md.
 // Lanes list project slugs, never titles, so names and colours come from projects.ts.
 

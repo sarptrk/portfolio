@@ -6,6 +6,7 @@
 
 import type { StaticImageData } from "next/image";
 import derimakHome from "./media/derimak-home.webp";
+import santoroHome from "./media/santoro-home.webp";
 
 export type Project = {
   slug: string;
@@ -17,7 +18,7 @@ export type Project = {
   stack: string[];
   whoDidWhat?: string; // honest split between Sarp and his AI agent, where it matters
   tone: string; // the project's own colour on the home page: muted, readable on graphite, never the blue accent
-  visual?: { src: StaticImageData; alt: string }; // a real screenshot; without one the card says "Screenshot coming"
+  visual?: { src: StaticImageData; alt: string }; // a real screenshot; without one the card shows the project's cluster drawing
   light?: boolean; // the one light card (Sam, the newest project)
 };
 
@@ -55,6 +56,10 @@ export const projects: Project[] = [
     stack: ["Next.js", "React", "TypeScript", "Tailwind", "three.js", "Express", "MongoDB", "BullMQ", "Socket.IO", "Roblox Open Cloud", "Docker"],
     whoDidWhat: "No other developers. I designed the platform, wrote about 30% of the code myself and directed Claude Code for the rest: I set the plan and the rules, and it never worked on its own.",
     tone: "#e8705a",
+    visual: {
+      src: santoroHome,
+      alt: "The Santoro website's home page: \"Your Culinary Career Starts Here.\", a 3D pizza, and buttons to start a career or join the community.",
+    },
   },
   {
     slug: "derimak",

@@ -14,7 +14,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, type CSSProperties } from "react";
 import type { Project } from "@/content/projects";
-import { projectPage, workSection } from "@/content/ui";
+import { workSection } from "@/content/ui";
 import { ClusterMark } from "@/components/network/cluster-mark";
 
 const DRAW_LINE = 0.6; // where the tip of the cable sits, as a share of the screen height
@@ -240,9 +240,9 @@ function CableStop({ project, index }: { project: Project; index: number }) {
                   className="object-cover object-top"
                 />
               ) : (
-                <div className="absolute inset-0 flex flex-col justify-between bg-[radial-gradient(120%_90%_at_50%_0%,color-mix(in_oklab,var(--tone)_26%,transparent),transparent)] p-5">
-                  <ClusterMark active={index} led={false} className="mx-auto mt-[12%] w-[82%]" />
-                  <span className="type-label text-muted">{projectPage.placeholderLabel}</span>
+                // No screenshot (and none coming for some projects): the project's cluster drawing instead.
+                <div className="absolute inset-0 flex flex-col justify-center bg-[radial-gradient(120%_90%_at_50%_0%,color-mix(in_oklab,var(--tone)_26%,transparent),transparent)] p-5">
+                  <ClusterMark active={index} led={false} zoom className="mx-auto max-h-[80%] w-[72%]" />
                 </div>
               )}
             </figure>

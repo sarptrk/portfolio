@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import { projects } from "@/content/projects";
 import { projectPage } from "@/content/ui";
 import { ClusterMark } from "@/components/network/cluster-mark";
-import { ScreenshotPlaceholder } from "@/components/screenshot-placeholder";
 import { ProjectPager } from "@/components/project-pager";
 
 // Build one static page per project in projects.ts.
@@ -56,8 +55,9 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
           <ClusterMark active={index} className="mt-12 h-14 w-full max-w-[26rem]" />
         </header>
 
-        <div className="mt-14">
-          {project.visual ? (
+        {/* The real screenshot, when the project has one. Without one, the cluster drawing above is the picture. */}
+        {project.visual && (
+          <div className="mt-14">
             <Image
               src={project.visual.src}
               alt={project.visual.alt}
@@ -65,10 +65,8 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
               className="h-auto w-full rounded-3xl border border-white/[0.08]"
               loading="eager"
             />
-          ) : (
-            <ScreenshotPlaceholder projectTitle={project.title} />
-          )}
-        </div>
+          </div>
+        )}
 
         <div className="mt-16 grid gap-14 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:gap-20">
           <div>
@@ -107,11 +105,6 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
               </dd>
             </div>
           </dl>
-        </div>
-
-        <div className="mt-16 grid gap-4 sm:grid-cols-2">
-          <ScreenshotPlaceholder projectTitle={project.title} aspect="aspect-[4/3]" />
-          <ScreenshotPlaceholder projectTitle={project.title} aspect="aspect-[4/3]" />
         </div>
 
         <div className="mt-24">

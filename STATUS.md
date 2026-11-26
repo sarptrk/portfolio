@@ -74,7 +74,8 @@ Digital Production, CIM M13, Prof. Marco Kuhn.
 - 2026-11-26, Sam: Lanes list project slugs (never titles); a wrong slug stops the build. The scene goes quiet when the Lanes arrive (ADR 0003: 3D only in the hero).
 - 2026-11-26, Sam: light tokens `paper` #f5f5f7, `ink-dark` #1d1d1f, `muted-dark` #6e6e73 (contrast 4.66:1 for muted on paper). The focus ring stays blue on light (3.04:1).
 - 2026-11-26, Sam: the Derimak screenshot is cropped below the site's top bar, so the company phone number and email are not on Sarp's site.
-- 2026-11-26, Sam: project pages now show the real screenshot when there is one (Derimak), the dashed placeholder otherwise.
+- 2026-11-26, Sam: project pages show the real screenshot when there is one (Derimak, Santoro). No placeholders anymore: Auahi will never have screenshots (Sarp), so cards without one show a zoomed drawing of the project's own cluster (`ClusterMark zoom`).
+- 2026-11-26, Sam (Sarp: "decide something else"): the light pool replaces the reflective floor for good.
 
 ## Open questions for Sarp
 - Research done 2026-11-22: /root/career/cv/project-dossier.md (cv-facts corrected from it). Moodboard done: /root/university/digital-production/moodboard/ (board.png, cards/, miro-pack.zip, sources.md); Sarp pastes into Miro.
@@ -84,12 +85,13 @@ Digital Production, CIM M13, Prof. Marco Kuhn.
 - Submission: repo link (the prof needs access: add him as collaborator = Sarp's yes) or a zip.
 
 ## Next steps
-### RESUME HERE (written 2026-11-26 ~01:00, home v2 built)
-Home v2 steps 1-5 of `docs/plan-home-v2.md` are built on `work-cable-map`, one commit per step, each with a READY Vercel preview, plus a review-fix commit (reviewer subagent, GPT route). NOT merged.
+### RESUME HERE (written 2026-11-26, home v2 merged to main)
+Home v2 steps 1-5 of `docs/plan-home-v2.md` are built, one commit per step, each with a READY Vercel preview, plus a review-fix commit (reviewer subagent, GPT route). Sarp answered the OK list on 2026-11-26 and said yes to the merge: `work-cable-map` is fast-forwarded into `main` (production builds stay cancelled by vercel.json; the live preview is still `main:preview`, not pushed by Sam).
+Sarp's answers 2026-11-26: (1) copy OK as is, including "Agents that do real work": DRAFT header removed from home.ts; (2) merge: yes; (3) Santoro screenshot taken by Sam from the public santororoblox.com hero (no cookie click, banner hidden for the shot); Auahi: no screenshots will come, so cards without a screenshot show a zoomed drawing of the project's own cluster and the dashed "Screenshot coming" placeholders are gone; (4) Impressum address: not now; (5) floor: Sam decides, the light pool stays; (6) Skills section added to /root/career/cv/cv-facts.md from CV v7.
 Commits: 8e9d360 (1: quiet-only scene), 1e35fe6 (2: hero buttons, Berlin time, polish), b75b619 (3: Lanes), 34e8a0a (4: light about + contact), eb0eb37 (5: tighter cable map), 6377d90 (review fixes).
 Home height at 1440: 7,359 px before -> 7,315 px after (Lanes + toolkit added, cable gaps 36 -> 26svh). 390: 8,214 -> 9,432 px (Lanes and the light band stack on phones).
-Needs Sarp's OK: (1) draft copy in src/content/home.ts (button labels, Lanes texts, toolkit; "Agents that do real work" is plural while he runs one main agent); (2) merge to main; (3) Santoro + Auahi screenshots; (4) Impressum address; (5) the floor: a faint light pool instead of the reflective floor he approved on 2026-11-23 (see Decisions); (6) toolkit traces to CV v7 Skills, not cv-facts.md: add a Skills line to cv-facts.md (outside this repo, Sam did not touch it); (7) the Derimak screenshot was cropped to drop the company's phone/email bar.
-Next after his OK: remove the DRAFT header in home.ts, merge to main, then /process page, README, real screenshots.
+Was waiting for Sarp's OK (all answered 2026-11-26, see above): (1) draft copy in src/content/home.ts (button labels, Lanes texts, toolkit; "Agents that do real work" is plural while he runs one main agent); (2) merge to main; (3) Santoro + Auahi screenshots; (4) Impressum address; (5) the floor: a faint light pool instead of the reflective floor he approved on 2026-11-23 (see Decisions); (6) toolkit traces to CV v7 Skills, not cv-facts.md: add a Skills line to cv-facts.md (outside this repo, Sam did not touch it); (7) the Derimak screenshot was cropped to drop the company's phone/email bar.
+Next: push `main:preview` when Sarp wants the protected preview updated; then /process page, README, Impressum address (when he has it), optional Santoro dashboard screenshots from him.
 
 ### Older resume note (2026-11-23 ~01:00, Sarp hit his Claude limit)
 Done today: copy approved (all of src/content), CV v7 = current CV, portrait on /about (B&W cut-out), Vercel project + protected preview (push `main:preview`; production builds auto-cancelled by vercel.json).
@@ -122,6 +124,7 @@ Build plan once he says go: hero polish + stage/colour/light sections + /process
 5. Production deploy only after Sarp's yes (remove the ignoreCommand guard in vercel.json). Submit on 15 Dec.
 
 ## Log
+- 2026-11-26: Sarp answered the OK list; Santoro screenshot, zoomed cluster pictures, DRAFT removed, cv-facts Skills added; work-cable-map merged (fast-forward) into main.
 - 2026-11-26: home v2 steps 1-5 + review fixes on `work-cable-map` (8e9d360..6377d90), each pushed with a READY preview; lint + build passed every step; checked at 1440x900 and 390x844, with reduced motion and with WebGL off. Reviewer (GPT route) findings fixed except the two that need Sarp (draft copy, cv-facts Skills line).
 - 2026-11-26: Work section rebuilt as Sarp's cable map on branch `work-cable-map`; lint + build passed; checked at 1440 and 390 and with reduced motion.
 - 2026-11-23: v1 built and pushed (pages, 3D network hero, fallback, legal drafts); lint + build + browser checks at 1440/390 passed.
