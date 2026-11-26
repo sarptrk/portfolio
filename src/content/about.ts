@@ -10,7 +10,7 @@
 export const aboutTeaser = {
   label: "About",
   heading: "From Discord bots to AI agents.",
-  text: "I'm Sarp. I started out writing Discord bots, helped run a Minecraft network, bought, rebuilt and sold a Roblox game with my team, and now I build AI agents. I study Creative Industries Management at SRH Berlin.",
+  text: "I'm Sarp. I started out writing Discord bots, helped run a Minecraft network, bought, rebuilt and sold a Roblox game with a partner, and now I build AI agents. I study Creative Industries Management at SRH Berlin.",
   link: "More about me",
 };
 
