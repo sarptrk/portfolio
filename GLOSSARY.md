@@ -39,7 +39,7 @@ The dated list of Sarp's path on the About page: a straight line with a node per
 _Avoid_: cable map, history
 
 **Tone**:
-A project's own muted colour (Origins amber, Auahi green, Santoro tomato, Derimak tan, Sam light). Never blue.
+A project's own muted colour (Origins amber, Auahi green, Santoro tomato, Derimak tan, Sam lavender #a394f0). Never blue.
 _Avoid_: theme, brand colour
 
 **Signal blue**:

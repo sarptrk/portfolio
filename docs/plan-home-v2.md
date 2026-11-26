@@ -1,6 +1,6 @@
 # Plan: home page v2 (draft, 2026-11-26)
 
-Status: **proposed, waiting for Sarp's yes** (also for merging the cable map, which he hasn't explicitly approved yet). Revised 2026-11-26 after a fresh-eyes check (Sonnet worker), see the end. Sections marked DRAFT COPY need his OK before they ship (content rule: every claim traces to `/root/career/cv/cv-facts.md`).
+Status: **approved and built** (Sarp's yes and merge 2026-11-26; Sam card and /contact later made dark on his feedback). Revised 2026-11-26 after a fresh-eyes check (Sonnet worker), see the end. Sections marked DRAFT COPY need his OK before they ship (content rule: every claim traces to `/root/career/cv/cv-facts.md`).
 
 ## Why
 Sarp likes palmdevs.me (2026-11-26): its first page tells you who, what, where and what to click next, and the home page carries work, about and contact as well. We take that idea, not the look. The look stays ours: graphite, one blue, project colours, the cable.
