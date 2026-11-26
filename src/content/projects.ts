@@ -6,7 +6,14 @@
 
 import type { StaticImageData } from "next/image";
 import derimakHome from "./media/derimak-home.webp";
+import originsBot from "./media/origins-bot-2017.webp";
+import santoroDashboard from "./media/santoro-dashboard.webp";
 import santoroHome from "./media/santoro-home.webp";
+import santoroLeaderboard from "./media/santoro-leaderboard.webp";
+import santoroPromotions from "./media/santoro-promotions.webp";
+
+// A picture of the work. caption = one line under it on the project page.
+export type Shot = { src: StaticImageData; alt: string; caption?: string };
 
 export type Project = {
   slug: string;
@@ -18,7 +25,9 @@ export type Project = {
   stack: string[];
   whoDidWhat?: string; // honest split between Sarp and his AI agent, where it matters
   tone: string; // the project's own colour on the home page: muted, readable on graphite, never the blue accent
-  visual?: { src: StaticImageData; alt: string }; // a real screenshot; without one the card shows the project's cluster drawing
+  visual?: Shot; // a real screenshot; without one the card shows the project's cluster drawing
+  gallery?: Shot[]; // more screens, shown under the text on the project page
+  links?: { label: string; href: string }[]; // public places to see the work
   current?: boolean; // the project running right now (Sam): its card gets a lit edge and a live dot in its colour
 };
 
@@ -33,6 +42,13 @@ export const projects: Project[] = [
       "I taught myself JavaScript by writing Discord bots, and the first ones from 2017 are still on my GitHub. From 2019 to 2022 I worked on a Minecraft network: a BungeeCord proxy that linked a lobby to separate game servers, custom Java plugins, and a builder team making the maps. I joined as staff, was promoted to co-owner, and left in 2022 when the project stalled and budget problems hit around COVID.",
     stack: ["JavaScript", "discord.js", "Java", "BungeeCord", "Minecraft plugins"],
     tone: "#e0a24a",
+    // DRAFT 2026-11-26 (visual, caption, link): the real repo, public, checked 2026-11-26.
+    visual: {
+      src: originsBot,
+      alt: "basic-bot.js on GitHub: a 28-line discord.js bot that answers ping with pong, committed by sarptrk in December 2017.",
+      caption: "My first public bot, December 2017. The bot's code hasn't changed since.",
+    },
+    links: [{ label: "The 2017 bot on GitHub", href: "https://github.com/sarptrk/Basic-discord.js-Bot" }],
   },
   {
     slug: "auahi",
@@ -56,10 +72,30 @@ export const projects: Project[] = [
     stack: ["Next.js", "React", "TypeScript", "Tailwind", "three.js", "Express", "MongoDB", "BullMQ", "Socket.IO", "Roblox Open Cloud", "Docker"],
     whoDidWhat: "No other developers. I designed the platform, wrote about 30% of the code myself and directed Claude Code for the rest: I set the plan and the rules, and it never worked on its own.",
     tone: "#e8705a",
+    // DRAFT 2026-11-26 (screens + captions): screens from a local run of Sarp's dashboard repo on its built-in
+    // demo data (staff names swapped for made-up ones). The repo is private, so there is no link.
     visual: {
-      src: santoroHome,
-      alt: "The Santoro website's home page: \"Your Culinary Career Starts Here.\", a 3D pizza, and buttons to start a career or join the community.",
+      src: santoroDashboard,
+      alt: "The Santoro staff dashboard: total staff, active sessions, active bans and weekly playtime, above an activity heatmap by day and hour.",
+      caption: "The staff dashboard, run locally with demo data. Names and numbers are made up.",
     },
+    gallery: [
+      {
+        src: santoroLeaderboard,
+        alt: "The leaderboard: staff ranked by minutes played, sessions and warnings, with filters, sorting and an export button.",
+        caption: "Leaderboard: staff ranked by minutes, sessions and warnings.",
+      },
+      {
+        src: santoroPromotions,
+        alt: "Promotions: candidates for the next rank, each with a score and a progress bar towards its requirements.",
+        caption: "Promotions: who is close to the next rank, and how close.",
+      },
+      {
+        src: santoroHome,
+        alt: "The public Santoro home page: \"Your Culinary Career Starts Here.\", a 3D pizza, and buttons to start a career or join the community.",
+        caption: "The public landing page, with a 3D pizza in three.js.",
+      },
+    ],
   },
   {
     slug: "derimak",
@@ -76,6 +112,7 @@ export const projects: Project[] = [
       src: derimakHome,
       alt: "The Derimak homepage with the new theme: a product-code search, the newest products and the 14 categories.",
     },
+    links: [{ label: "derimak.com.tr", href: "https://derimak.com.tr" }],
   },
   {
     slug: "sam",

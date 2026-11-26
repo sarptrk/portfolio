@@ -38,6 +38,8 @@ export const projectPage = {
   periodLabel: "Period",
   stackLabel: "Stack",
   whoDidWhatLabel: "Who did what",
+  linksLabel: "See it",
+  galleryLabel: "More screens",
   previousLabel: "Previous project",
   nextLabel: "Next project",
   pagerLabel: "More projects",

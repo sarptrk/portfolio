@@ -66,7 +66,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
 
         {/* The real screenshot, when the project has one. Without one, the cluster drawing above is the picture. */}
         {project.visual && (
-          <div className="mt-14">
+          <figure className="mt-14">
             <Image
               src={project.visual.src}
               alt={project.visual.alt}
@@ -74,7 +74,10 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
               className="h-auto w-full rounded-3xl border border-white/[0.08]"
               loading="eager"
             />
-          </div>
+            {project.visual.caption && (
+              <figcaption className="mt-4 text-[15px] text-muted">{project.visual.caption}</figcaption>
+            )}
+          </figure>
         )}
 
         <div className="mt-16 grid gap-14 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:gap-20">
@@ -113,8 +116,53 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
                 </ul>
               </dd>
             </div>
+            {/* Public places to see the work (opens in a new tab). Only projects that have one. */}
+            {project.links && (
+              <div>
+                <dt className="type-label text-muted">{projectPage.linksLabel}</dt>
+                <dd className="mt-2">
+                  <ul className="flex flex-col gap-2">
+                    {project.links.map((link) => (
+                      <li key={link.href}>
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-link inline-flex items-center gap-1.5 text-lg hover:text-ink"
+                        >
+                          {link.label}
+                          <span aria-hidden="true">↗</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            )}
           </dl>
         </div>
+
+        {/* More screens, two per row on wide screens. Lazy: they sit below the fold. */}
+        {project.gallery && (
+          <section aria-labelledby="gallery-heading" className="mt-24">
+            <h2 id="gallery-heading" className="type-label text-muted">
+              {projectPage.galleryLabel}
+            </h2>
+            <div className="mt-8 grid gap-10 md:grid-cols-2 md:gap-8">
+              {project.gallery.map((shot) => (
+                <figure key={shot.alt}>
+                  <Image
+                    src={shot.src}
+                    alt={shot.alt}
+                    sizes="(min-width: 80rem) 37rem, (min-width: 768px) 50vw, 100vw"
+                    className="h-auto w-full rounded-2xl border border-white/[0.08]"
+                  />
+                  {shot.caption && <figcaption className="mt-3 text-[15px] text-muted">{shot.caption}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
 
         <div className="mt-24">
           <ProjectPager previous={previous} next={next} />
