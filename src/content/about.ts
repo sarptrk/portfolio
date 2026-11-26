@@ -105,3 +105,17 @@ export const languages = [
   { name: "English", level: "C1" },
   { name: "German", level: "B1" },
 ];
+
+// From the CV's Skills section (v7), trimmed to what the projects on this site show. Shown on /about.
+export const toolkit = {
+  heading: "Toolkit",
+  groups: [
+    { name: "AI", items: ["LLM agents", "Multi-model workflows", "Local LLMs", "Automation"] },
+    {
+      name: "Development",
+      items: ["TypeScript", "JavaScript", "Java", "React", "Next.js", "Node.js", "MongoDB", "Docker", "Linux"],
+    },
+    { name: "Games", items: ["Roblox Studio", "Lua/Luau", "Game economy design", "Live events"] },
+    { name: "Product", items: ["Product ownership", "Roadmapping", "Figma"] },
+  ],
+};

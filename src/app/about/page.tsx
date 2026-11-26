@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { aboutPage, education, languages, timeline } from "@/content/about";
+import { aboutPage, education, languages, timeline, toolkit } from "@/content/about";
 import { metadataCopy } from "@/content/ui";
 import { projects } from "@/content/projects";
 import portrait from "@/content/media/sarp-portrait.webp";
@@ -57,6 +57,29 @@ export default function AboutPage() {
             {aboutPage.timelineHeading}
           </h2>
           <Timeline />
+        </section>
+
+        {/* What he works with, grouped. Lives only here (the home page links to this page). */}
+        <section aria-labelledby="toolkit-heading" className="mt-28 border-t border-white/[0.08] pt-14">
+          <h2 id="toolkit-heading" className="type-label text-muted">
+            {toolkit.heading}
+          </h2>
+          <dl className="mt-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            {toolkit.groups.map((group) => (
+              <div key={group.name}>
+                <dt className="text-lg font-semibold">{group.name}</dt>
+                <dd className="mt-3">
+                  <ul className="flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                      <li key={item} className="rounded-full border border-white/10 bg-surface px-3 py-1 text-[14px] text-ink/85">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
         <div className="mt-28 grid gap-14 border-t border-white/[0.08] pt-14 md:grid-cols-2">

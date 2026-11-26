@@ -219,7 +219,8 @@ function CableStop({ project, index }: { project: Project; index: number }) {
               {project.title}
             </h3>
             <p className="mt-3 text-lg leading-snug tracking-[-0.01em] md:text-xl">{project.tagline}</p>
-            <p className="mt-5 text-[15px] leading-relaxed text-muted">{project.summary}</p>
+            {/* One line on what came out of it. The full story is on the project page. */}
+            <p className="mt-5 text-[15px] leading-relaxed text-muted">{project.outcome}</p>
             <Link
               href={`/work/${project.slug}`}
               className="pressable mt-8 inline-flex items-center gap-2 self-start rounded-full border border-white/15 px-5 py-2.5 text-[15px] hover:border-white/40 hover:bg-white/[0.04]"

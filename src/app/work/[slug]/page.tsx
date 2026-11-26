@@ -1,4 +1,5 @@
 import type { Metadata, ResolvingMetadata } from "next";
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -46,7 +47,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
   const next = projects[(index + 1) % projects.length];
 
   return (
-    <main className="pt-28 pb-24 md:pt-36">
+    <main className="pt-28 pb-24 md:pt-36" style={{ "--tone": project.tone } as CSSProperties}>
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
         <Link href="/#work" className="pressable text-link inline-flex items-center gap-2 text-[15px] text-muted hover:text-ink">
           <span aria-hidden="true">←</span>
@@ -82,7 +83,47 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
 
         <div className="mt-16 grid gap-14 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:gap-20">
           <div>
-            <p className="text-lg leading-relaxed text-ink/90 md:text-xl md:leading-relaxed">{project.summary}</p>
+            {/* The case study when the project has one; until then the short story from projects.ts. */}
+            {project.caseStudy ? (
+              <div className="flex flex-col gap-14">
+                <section aria-labelledby="context-heading">
+                  <h2 id="context-heading" className="type-label text-muted">
+                    {projectPage.contextLabel}
+                  </h2>
+                  <p className="mt-4 text-lg leading-relaxed text-ink/90 md:text-xl md:leading-relaxed">
+                    {project.caseStudy.context}
+                  </p>
+                </section>
+
+                <section aria-labelledby="built-heading">
+                  <h2 id="built-heading" className="type-label text-muted">
+                    {projectPage.builtLabel}
+                  </h2>
+                  <ul className="mt-5 flex flex-col gap-4">
+                    {project.caseStudy.built.map((item) => (
+                      // A small dot in the project's colour in front of each point.
+                      <li
+                        key={item}
+                        className="relative pl-6 text-[17px] leading-relaxed text-ink/90 before:absolute before:top-[0.68em] before:left-0 before:size-1.5 before:rounded-full before:bg-(--tone)"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+
+                <section aria-labelledby="result-heading">
+                  <h2 id="result-heading" className="type-label text-muted">
+                    {projectPage.resultLabel}
+                  </h2>
+                  <p className="mt-4 text-lg leading-relaxed text-ink/90 md:text-xl md:leading-relaxed">
+                    {project.caseStudy.result}
+                  </p>
+                </section>
+              </div>
+            ) : (
+              <p className="text-lg leading-relaxed text-ink/90 md:text-xl md:leading-relaxed">{project.summary}</p>
+            )}
 
             {project.whoDidWhat && (
               <aside className="mt-10 rounded-2xl border border-white/[0.08] bg-surface p-6">
