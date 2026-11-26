@@ -182,8 +182,7 @@ export function CableMap({ projects }: Props) {
 }
 
 function CableStop({ project, index }: { project: Project; index: number }) {
-  const light = project.light === true;
-  const muted = light ? "text-muted-dark" : "text-muted";
+  const current = project.current === true;
 
   return (
     <li data-cable-stop className="relative pl-8 md:pl-24" style={{ "--tone": project.tone } as CSSProperties}>
@@ -197,27 +196,33 @@ function CableStop({ project, index }: { project: Project; index: number }) {
           className="pointer-events-none absolute -inset-x-6 -inset-y-14 -z-10 bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--tone)_24%,transparent),transparent)] md:-inset-x-20 md:-inset-y-24"
         />
 
+        {/* The project running right now (Sam) gets a lit edge in its colour instead of the plain one. */}
         <div
-          className={`grid overflow-hidden rounded-3xl border md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] ${
-            light
-              ? "border-black/5 bg-paper text-ink-dark"
-              : "border-white/[0.08] bg-surface bg-[radial-gradient(120%_90%_at_100%_0%,color-mix(in_oklab,var(--tone)_20%,transparent),transparent_65%)]"
+          className={`grid overflow-hidden rounded-3xl border bg-surface bg-[radial-gradient(120%_90%_at_100%_0%,color-mix(in_oklab,var(--tone)_20%,transparent),transparent_65%)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] ${
+            current
+              ? "border-[color-mix(in_oklab,var(--tone)_45%,transparent)] shadow-[0_0_80px_-24px_color-mix(in_oklab,var(--tone)_55%,transparent)]"
+              : "border-white/[0.08]"
           }`}
         >
           <div className="flex flex-col p-6 md:p-10">
-            <p className={`type-label ${light ? muted : "text-(--tone)"}`}>
+            <p className="type-label text-(--tone)">
+              {/* Live dot: this one is running right now. Static, the cable tip is the only motion here. */}
+              {current && (
+                <span
+                  aria-hidden="true"
+                  className="mr-2.5 inline-block size-1.5 rounded-full bg-(--tone) align-middle shadow-[0_0_8px_2px_color-mix(in_oklab,var(--tone)_60%,transparent)]"
+                />
+              )}
               {project.period} · {project.role}
             </p>
             <h3 id={`project-${project.slug}`} className="type-heading mt-4 scroll-mt-[38svh]">
               {project.title}
             </h3>
             <p className="mt-3 text-lg leading-snug tracking-[-0.01em] md:text-xl">{project.tagline}</p>
-            <p className={`mt-5 text-[15px] leading-relaxed ${muted}`}>{project.summary}</p>
+            <p className="mt-5 text-[15px] leading-relaxed text-muted">{project.summary}</p>
             <Link
               href={`/work/${project.slug}`}
-              className={`pressable mt-8 inline-flex items-center gap-2 self-start rounded-full border px-5 py-2.5 text-[15px] ${
-                light ? "border-black/15 hover:border-black/40 hover:bg-black/[0.04]" : "border-white/15 hover:border-white/40 hover:bg-white/[0.04]"
-              }`}
+              className="pressable mt-8 inline-flex items-center gap-2 self-start rounded-full border border-white/15 px-5 py-2.5 text-[15px] hover:border-white/40 hover:bg-white/[0.04]"
             >
               {workSection.readMore}
               <span className="sr-only">: {project.title}</span>
@@ -226,11 +231,7 @@ function CableStop({ project, index }: { project: Project; index: number }) {
           </div>
 
           <div className="order-first p-3 md:order-none md:p-4 md:pl-0">
-            <figure
-              className={`relative aspect-[16/10] overflow-hidden rounded-2xl border md:aspect-auto md:h-full md:min-h-[22rem] ${
-                light ? "border-black/10" : "border-white/10"
-              } bg-graphite`}
-            >
+            <figure className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-graphite md:aspect-auto md:h-full md:min-h-[22rem]">
               {project.visual ? (
                 <Image
                   src={project.visual.src}

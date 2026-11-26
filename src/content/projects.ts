@@ -19,7 +19,7 @@ export type Project = {
   whoDidWhat?: string; // honest split between Sarp and his AI agent, where it matters
   tone: string; // the project's own colour on the home page: muted, readable on graphite, never the blue accent
   visual?: { src: StaticImageData; alt: string }; // a real screenshot; without one the card shows the project's cluster drawing
-  light?: boolean; // the one light card (Sam, the newest project)
+  current?: boolean; // the project running right now (Sam): its card gets a lit edge and a live dot in its colour
 };
 
 export const projects: Project[] = [
@@ -87,7 +87,7 @@ export const projects: Project[] = [
       "Sam is a self-hosted AI agent built on Hermes Agent, an open-source framework by Nous Research. I designed how it works: which model does which job, what it remembers, and what it may do without asking me. It runs more than 20 scheduled jobs, keeps long-term memory in a self-hosted Honcho database, talks through local voice models and hands heavy tasks to subagents. Before moving its memory off the cloud, I tested four setups on the same 100 real messages. The self-hosted one answered all 10 recall questions correctly, with no wrong facts.",
     stack: ["Hermes Agent", "Python", "Linux", "Honcho", "Claude", "Gemini", "Piper TTS", "faster-whisper", "Tailscale"],
     whoDidWhat: "I decide, set the rules and review. Sam and its subagents write most of the code and run the tests.",
-    tone: "#f5f5f7",
-    light: true,
+    tone: "#a394f0",
+    current: true,
   },
 ];

@@ -2,10 +2,13 @@
 
 // Decides what sits behind the home page: the live 3D network or its still picture.
 //
-// - The still SVG (NetworkFallback) is rendered on the server, so something is there at once.
+// - The still SVG (NetworkFallback) is rendered on the server, but it waits 2.5 s before it fades
+//   in (.still-late in globals.css). The 3D scene is normally ready after about 1 s, so on a normal
+//   load only the 3D fades in: no swap between two different pictures. The still picture does show
+//   without WebGL, without JavaScript, or on a slow connection.
 // - The 3D scene is lazy-loaded in the browser only (next/dynamic with ssr: false).
 //   Its code is not even downloaded when WebGL is missing.
-// - Once the first 3D frame exists, the canvas fades in over the still picture.
+// - Once the 3D scene exists, the canvas fades in (over the still picture, if that is showing).
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import { NetworkFallback } from "./network-fallback";
@@ -76,10 +79,10 @@ export function NetworkStage() {
           sceneReady ? "opacity-0" : "opacity-100"
         }`}
       >
-        <div className="absolute inset-y-0 right-0 hidden w-[66%] md:block">
+        <div className="still-late absolute inset-y-0 right-0 hidden w-[66%] md:block">
           <NetworkFallback />
         </div>
-        <div className="absolute inset-x-0 top-[7%] h-[31%] md:hidden">
+        <div className="still-late absolute inset-x-0 top-[7%] h-[31%] md:hidden">
           <NetworkFallback isPhone />
         </div>
       </div>

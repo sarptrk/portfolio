@@ -2,7 +2,7 @@
 
 /*
   Design tokens (decided by Sarp, see STATUS.md):
-  dark graphite surfaces, one light band (about + contact), one accent (signal blue) used scarcely.
+  dark graphite surfaces, one light band on home (about + contact), one accent (signal blue) used scarcely.
   Tailwind turns every --color-* into utilities like bg-graphite or text-muted.
 */
 @theme {
@@ -139,6 +139,27 @@ body {
   .pressable,
   .text-link {
     transition: none;
+  }
+}
+
+/*
+  Home hero: the still picture of the network waits 2.5 s, then fades in.
+  The 3D scene is normally ready before that, so visitors don't see one picture swap for another.
+  With reduced motion it appears without the fade, after the same wait.
+*/
+.still-late {
+  animation: still-in 600ms ease-out 2.5s both;
+}
+
+@keyframes still-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .still-late {
+    animation-duration: 1ms;
   }
 }
 

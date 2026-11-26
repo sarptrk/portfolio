@@ -5,6 +5,7 @@
 export const contact = {
   label: "Contact",
   heading: "Say hello.",
+  accentWord: "hello", // the one blue word on the contact screen
   text: "Email is the fastest way to reach me. My code lives on GitHub, my experience on LinkedIn.",
   links: [
     { label: "Email", value: "sarp.turker@hotmail.com", href: "mailto:sarp.turker@hotmail.com" },

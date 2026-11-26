@@ -24,7 +24,7 @@ The real lesson from palmdevs: a visitor (a studio recruiter, Prof. Kuhn) knows 
 4. **About band** (light #f5f5f7): B&W portrait + the approved teaser + Toolkit chips + languages + "More about me". Folding the Toolkit in here saves a section that would restate the lanes.
 5. **Contact** (light): approved contact copy, email button, GitHub, LinkedIn. `AboutTeaser` and `ContactBlock` get a light variant; `/contact` decides at build time (light too, for consistency, is the default).
 
-Rhythm: dark hero → dark lanes → cable map (ends on the light Sam card) → light about + contact. Length: measure before and after (today 7,359 px at 1440); the goal is no longer than today.
+Rhythm: dark hero → dark lanes → cable map (ends on the Sam card: dark, with a lit lavender edge and a live dot; the light version was too loud, Sarp 2026-11-26) → light about + contact. /contact as its own page is dark. Length: measure before and after (today 7,359 px at 1440); the goal is no longer than today.
 
 ## DRAFT COPY (needs Sarp's OK)
 - Buttons: "See my work" · "Get in touch". Time line: "Berlin · 14:32".
