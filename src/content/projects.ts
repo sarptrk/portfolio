@@ -1,7 +1,7 @@
 // Project copy. Every claim traces to /root/career/cv/cv-facts.md
 // (details and sources: /root/career/cv/project-dossier.md).
 // APPROVED by Sarp 2026-11-22. Santoro corrected 2026-11-23 from his own answer (30% hand-written, 70% Claude Code under his direction).
-// Change wording only with his OK.
+// Change wording only with his OK. 2026-11-26: Origins dated by year instead of age (his note: "since 13" read unprofessional).
 // Order = the order things happened (oldest first), so the cable on the home page tells the story from 2017 to now.
 
 import type { StaticImageData } from "next/image";
@@ -26,11 +26,11 @@ export const projects: Project[] = [
   {
     slug: "origins",
     title: "Origins",
-    tagline: "Self-taught from 13: Discord bots, then a Minecraft network.",
+    tagline: "My first Discord bots in 2017, then co-owner of a Minecraft network.",
     role: "Developer, later co-owner",
     period: "2017 – 2022",
     summary:
-      "I taught myself JavaScript at 13 by writing Discord bots, and the first ones from 2017 are still on my GitHub. From 2019 to 2022 I worked on a Minecraft network: a BungeeCord proxy that linked a lobby to separate game servers, custom Java plugins, and a builder team making the maps. I joined as staff, was promoted to co-owner, and left in 2022 when the project stalled and budget problems hit around COVID.",
+      "I taught myself JavaScript by writing Discord bots, and the first ones from 2017 are still on my GitHub. From 2019 to 2022 I worked on a Minecraft network: a BungeeCord proxy that linked a lobby to separate game servers, custom Java plugins, and a builder team making the maps. I joined as staff, was promoted to co-owner, and left in 2022 when the project stalled and budget problems hit around COVID.",
     stack: ["JavaScript", "discord.js", "Java", "BungeeCord", "Minecraft plugins"],
     tone: "#e0a24a",
   },

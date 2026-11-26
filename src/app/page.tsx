@@ -23,6 +23,7 @@ export default function HomePage() {
         <section
           id="contact"
           aria-labelledby="contact-heading"
+          data-surface="light"
           className="relative scroll-mt-14 bg-paper pb-28 text-ink-dark md:pb-40"
         >
           <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">

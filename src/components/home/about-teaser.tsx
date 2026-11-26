@@ -8,7 +8,7 @@ import portrait from "@/content/media/sarp-portrait.webp";
 // The contact section below continues the same light background.
 export function AboutTeaser() {
   return (
-    <section aria-labelledby="about-teaser-heading" className="relative bg-paper py-24 text-ink-dark md:py-36">
+    <section aria-labelledby="about-teaser-heading" data-surface="light" className="relative bg-paper py-24 text-ink-dark md:py-36">
       <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 sm:px-8 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] md:gap-20">
         <figure className="w-full max-w-[16rem] self-start overflow-hidden rounded-2xl border border-black/5 bg-[radial-gradient(ellipse_80%_60%_at_50%_32%,#ffffff_0%,#e4e4e9_75%)] md:max-w-none">
           <Image src={portrait} alt={aboutPage.photoAlt} sizes="(min-width: 768px) 20rem, 16rem" className="h-auto w-full" />

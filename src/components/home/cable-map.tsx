@@ -238,7 +238,7 @@ function CableStop({ project, index }: { project: Project; index: number }) {
                   alt={project.visual.alt}
                   fill
                   sizes="(min-width: 768px) 40rem, 100vw"
-                  className="object-cover object-top"
+                  className="object-cover object-left-top"
                 />
               ) : (
                 // No screenshot (and none coming for some projects): the project's cluster drawing instead.

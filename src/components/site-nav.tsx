@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { site } from "@/content/site";
 import { nav } from "@/content/ui";
+import { NavFrame } from "@/components/nav-frame";
 
 // Top navigation: name on the left, three links on the right.
 // It floats as a frosted layer so the page (and the 3D scene) scroll underneath.
+// NavFrame (client) turns the layer light while the home page's light band is under it.
 export function SiteNav() {
   return (
-    <header className="nav-material fixed inset-x-0 top-0 z-50 border-b border-white/[0.06]">
+    <NavFrame>
       <a href="#content" className="skip-link">
         {nav.skipLink}
       </a>
@@ -23,7 +25,7 @@ export function SiteNav() {
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="pressable rounded-full px-3 py-2 text-[14px] text-muted hover:text-ink"
+                className="nav-link pressable rounded-full px-3 py-2 text-[14px]"
               >
                 {link.label}
               </Link>
@@ -31,6 +33,6 @@ export function SiteNav() {
           ))}
         </ul>
       </nav>
-    </header>
+    </NavFrame>
   );
 }

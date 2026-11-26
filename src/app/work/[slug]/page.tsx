@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/content/projects";
+import { site } from "@/content/site";
 import { projectPage } from "@/content/ui";
 import { ClusterMark } from "@/components/network/cluster-mark";
 import { ProjectPager } from "@/components/project-pager";
@@ -16,14 +17,22 @@ function findProject(slug: string) {
   return projects.find((project) => project.slug === slug);
 }
 
-export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: PageProps<"/work/[slug]">,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const { slug } = await params;
   const project = findProject(slug);
   if (!project) return {};
+  // Setting openGraph here replaces the parent's whole openGraph, so take the site's preview image
+  // (app/opengraph-image.jpg) over from the parent, or shared links would show no picture.
+  const parentImages = (await parent).openGraph?.images ?? [];
+  const title = `${project.title} · ${site.name}`;
   return {
     title: project.title,
     description: project.tagline,
-    openGraph: { title: project.title, description: project.tagline },
+    openGraph: { title, description: project.tagline, images: parentImages },
+    twitter: { card: "summary_large_image", title, description: project.tagline, images: parentImages },
   };
 }
 

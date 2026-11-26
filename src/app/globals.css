@@ -166,8 +166,44 @@ body {
 /* Translucent nav: a frosted layer the page scrolls under. */
 .nav-material {
   background: rgb(11 11 12 / 0.84);
+  border-color: rgb(255 255 255 / 0.06);
   backdrop-filter: blur(20px) saturate(160%);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
+  transition:
+    background-color 300ms ease,
+    border-color 300ms ease,
+    color 300ms ease;
+}
+
+.nav-link {
+  color: var(--color-muted);
+  transition: color 300ms ease;
+}
+
+.nav-link:hover {
+  color: var(--color-ink);
+}
+
+/* Over the light band (NavFrame sets data-on-light): light frost, dark text. */
+.nav-material[data-on-light="true"] {
+  background: rgb(245 245 247 / 0.86);
+  border-color: rgb(0 0 0 / 0.08);
+  color: var(--color-ink-dark);
+}
+
+.nav-material[data-on-light="true"] .nav-link {
+  color: var(--color-muted-dark);
+}
+
+.nav-material[data-on-light="true"] .nav-link:hover {
+  color: var(--color-ink-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-material,
+  .nav-link {
+    transition: none;
+  }
 }
 
 @media (prefers-reduced-transparency: reduce) {
@@ -175,6 +211,9 @@ body {
     background: var(--color-graphite);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
+  }
+  .nav-material[data-on-light="true"] {
+    background: var(--color-paper);
   }
 }
 

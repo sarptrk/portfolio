@@ -26,7 +26,7 @@ export function HeroSection() {
           <h1 id="hero-heading" className="type-display mt-5 text-balance">
             <AccentText text={site.headline} accent={hero.accentWord} />
           </h1>
-          <p className="mt-6 max-w-[28rem] text-lg leading-relaxed text-muted md:text-xl">{site.intro}</p>
+          <p className="mt-6 max-w-[28rem] text-lg leading-relaxed text-pretty text-muted md:text-xl">{site.intro}</p>
 
           {/* Two ways on: the work, or a hello. White and outline, never blue (blue is the signal). */}
           <div className="mt-9 flex flex-wrap items-center gap-x-3 gap-y-4">

@@ -1,4 +1,5 @@
 // APPROVED 2026-11-23: Sarp handed the wording to Sam ("you can make them"). Facts still trace to cv-facts.md.
+// 2026-11-26: "at 13" kept once (the /about intro); elsewhere the start is dated 2017 (Sarp: "since 13" read unprofessional).
 // The portrait (media/sarp-portrait.webp) is Sarp's CV photo, background removed and turned black and white locally (Sarp asked for it, 2026-11-23).
 // About copy. Every claim traces to /root/career/cv/cv-facts.md
 // (sections: Coding history, Ventures, Projects, Education and languages)
@@ -6,7 +7,7 @@
 
 export const aboutTeaser = {
   heading: "From Discord bots to AI agents.",
-  text: "I taught myself to code at 13. Since then I have written bots, helped run a Minecraft network, bought, rebuilt and sold a Roblox game, and now I build AI agents. I study Creative Industries Management at SRH Berlin.",
+  text: "I have been building my own projects since 2017: Discord bots, a Minecraft network, a Roblox game we bought, rebuilt and sold, and now AI agents. I study Creative Industries Management at SRH Berlin.",
   link: "More about me",
 };
 
@@ -20,7 +21,9 @@ export const aboutPage = {
   educationHeading: "Education",
   languagesHeading: "Languages",
   cvButton: "Download CV",
-  cvNote: "The CV download is coming soon.",
+  cvFile: "/sarp-turker-cv.pdf", // public/sarp-turker-cv.pdf: the approved CV without the phone number
+  cvDownloadName: "Sarp-Turker-CV.pdf",
+  cvNote: "PDF, one page",
 };
 
 export type TimelineEntry = {
@@ -34,7 +37,7 @@ export const timeline: TimelineEntry[] = [
   {
     period: "2017",
     title: "First Discord bots",
-    text: "Taught myself JavaScript at 13 by writing Discord bots. The first ones are still on my GitHub.",
+    text: "Taught myself JavaScript by writing Discord bots. The first ones, from 2017, are still on my GitHub.",
     projectSlug: "origins",
   },
   {

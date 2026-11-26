@@ -23,16 +23,17 @@ export default function AboutPage() {
               {aboutPage.intro}
             </p>
 
-            {/* The CV PDF is not in the repo (it holds a photo and a phone number), so the button is disabled for now. */}
+            {/* The approved CV without the phone number (Sarp's OK 2026-11-26), served from public/. */}
             <div className="mt-10 flex flex-wrap items-center gap-4">
-              <button
-                type="button"
-                disabled
+              <a
+                href={aboutPage.cvFile}
+                download={aboutPage.cvDownloadName}
                 aria-describedby="cv-note"
-                className="cursor-not-allowed rounded-full border border-dashed border-white/20 px-5 py-2.5 text-[15px] text-muted"
+                className="pressable inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-[15px] hover:border-white/40 hover:bg-white/[0.04]"
               >
                 {aboutPage.cvButton}
-              </button>
+                <span aria-hidden="true">↓</span>
+              </a>
               <span id="cv-note" className="text-[13px] text-muted">
                 {aboutPage.cvNote}
               </span>

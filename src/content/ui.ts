@@ -53,9 +53,9 @@ export const notFoundPage = {
 export const metadataCopy = {
   siteTitle: "Sarp Türker · Developer & creative technologist",
   siteDescription:
-    "Sarp Türker builds games, tools and AI agents. Self-taught since 13, starting with Discord bots.",
+    "Sarp Türker is a developer and creative technologist in Berlin. He builds games, tools and AI agents and has shipped his own projects since 2017.",
   aboutTitle: "About",
-  aboutDescription: "How Sarp Türker got from Discord bots at 13 to AI agents.",
+  aboutDescription: "How Sarp Türker went from his first Discord bots in 2017 to building AI agents.",
   contactTitle: "Contact",
   contactDescription: "How to reach Sarp Türker: email, GitHub and LinkedIn.",
   impressumTitle: "Impressum",

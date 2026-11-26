@@ -4,8 +4,8 @@
 //
 // - The still SVG (NetworkFallback) is rendered on the server, but it waits 2.5 s before it fades
 //   in (.still-late in globals.css). The 3D scene is normally ready after about 1 s, so on a normal
-//   load only the 3D fades in: no swap between two different pictures. The still picture does show
-//   without WebGL, without JavaScript, or on a slow connection.
+//   load only the 3D fades in: no swap between two different pictures. Without WebGL the still shows
+//   as soon as the page runs (no wait); without JavaScript or on a slow connection, after 2.5 s.
 // - The 3D scene is lazy-loaded in the browser only (next/dynamic with ssr: false).
 //   Its code is not even downloaded when WebGL is missing.
 // - Once the 3D scene exists, the canvas fades in (over the still picture, if that is showing).
@@ -44,11 +44,12 @@ function hasWebGL() {
   return webGLSupport;
 }
 
-function useWebGLSupport() {
+// true / false in the browser. null on the server, where we can't know yet.
+function useWebGLSupport(): boolean | null {
   return useSyncExternalStore(
     () => () => {},
     hasWebGL,
-    () => false,
+    () => null,
   );
 }
 
@@ -58,6 +59,8 @@ export function NetworkStage() {
   const isPhone = useMediaQuery("(max-width: 767px)");
   const [sceneReady, setSceneReady] = useState(false);
   const [onScreen, setOnScreen] = useState(true);
+  // The still picture waits (still-late) unless we know there will be no 3D: then it shows at once.
+  const stillClass = supportsWebGL === false ? "" : "still-late";
   const stageRef = useRef<HTMLDivElement>(null);
 
   // Pause the 3D rendering while the stage is off screen (for example when the footer covers it).
@@ -79,10 +82,10 @@ export function NetworkStage() {
           sceneReady ? "opacity-0" : "opacity-100"
         }`}
       >
-        <div className="still-late absolute inset-y-0 right-0 hidden w-[66%] md:block">
+        <div className={`${stillClass} absolute inset-y-0 right-0 hidden w-[66%] md:block`}>
           <NetworkFallback />
         </div>
-        <div className="still-late absolute inset-x-0 top-[7%] h-[31%] md:hidden">
+        <div className={`${stillClass} absolute inset-x-0 top-[7%] h-[31%] md:hidden`}>
           <NetworkFallback isPhone />
         </div>
       </div>
