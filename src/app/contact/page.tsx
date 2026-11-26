@@ -17,7 +17,7 @@ export default function ContactPage() {
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(55%_60%_at_22%_0%,rgb(255_255_255/0.07),transparent)]"
       />
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-        <ContactBlock headingLevel="h1" surface="dark" />
+        <ContactBlock headingLevel="h1" />
       </div>
     </main>
   );

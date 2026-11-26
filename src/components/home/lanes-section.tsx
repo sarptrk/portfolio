@@ -4,14 +4,9 @@ import { projects } from "@/content/projects";
 
 // The headline, unpacked: games, tools and AI agents, each with the projects that belong to it.
 // A project chip jumps to that project's stop on the cable map below.
-// data-scene-quiet: from here on the 3D network settles and dims, so nothing moves behind text.
 export function LanesSection() {
   return (
-    <section
-      data-scene-quiet
-      aria-labelledby="lanes-heading"
-      className="relative bg-[linear-gradient(to_bottom,transparent,var(--color-graphite)_24svh)] pt-[18svh]"
-    >
+    <section aria-labelledby="lanes-heading" className="relative bg-graphite pt-24 md:pt-28">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
         <h2 id="lanes-heading" className="type-label text-muted">
           {lanes.heading}

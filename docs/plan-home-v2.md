@@ -14,7 +14,7 @@ The real lesson from palmdevs: a visitor (a studio recruiter, Prof. Kuhn) knows 
 | "I do" cards | **Lanes**: three cards that unpack the approved headline "I build games, tools and AI agents." |
 | "I've worked on" | Already have it: the cable map (ADR 0001) |
 | Tech grid | **Toolkit**: text chips from CV v7 Skills, inside the about band (not its own section). No logo wall (colourful logos break the one-blue rule, ADR 0002) |
-| "Let's talk" at the end | Contact on a light band (point 4 of the agreed 1–5) |
+| "Let's talk" at the end | Contact at the end, dark (light band dropped 2026-11-26, Sarp preferred the dark /about design) |
 | Leave out | Starfield/purple, cartoon avatar, bullet lists on project cards (detail lives on the project pages), a separate "X years" statement (the hero intro and the Work intro already say it) |
 
 ## Home, top to bottom

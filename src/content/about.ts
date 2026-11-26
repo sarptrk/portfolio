@@ -5,9 +5,12 @@
 // (sections: Coding history, Ventures, Projects, Education and languages)
 // or to the approved src/content/projects.ts.
 
+// Home page, right after the hero (Sarp 2026-11-26: "me" first, then the projects).
+// DRAFT 2026-11-26: text reworded so it doesn't repeat the hero's "since 2017" directly below it.
 export const aboutTeaser = {
+  label: "About",
   heading: "From Discord bots to AI agents.",
-  text: "I have been building my own projects since 2017: Discord bots, a Minecraft network, a Roblox game we bought, rebuilt and sold, and now AI agents. I study Creative Industries Management at SRH Berlin.",
+  text: "I'm Sarp. I started out writing Discord bots, helped run a Minecraft network, bought, rebuilt and sold a Roblox game with my team, and now I build AI agents. I study Creative Industries Management at SRH Berlin.",
   link: "More about me",
 };
 

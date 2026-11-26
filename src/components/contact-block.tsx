@@ -2,21 +2,17 @@ import { AccentText } from "@/components/accent-text";
 import { contact } from "@/content/contact";
 
 // Email, GitHub and LinkedIn as three large rows.
-// Used on the home page (end of the light band, surface "light") and on /contact (surface "dark").
+// Used at the end of the home page and on /contact.
 // `headingLevel` keeps the outline right: h2 inside the home page, h1 on its own page.
 type ContactBlockProps = {
   headingLevel?: "h1" | "h2";
-  surface?: "light" | "dark";
 };
 
-export function ContactBlock({ headingLevel = "h2", surface = "light" }: ContactBlockProps) {
+export function ContactBlock({ headingLevel = "h2" }: ContactBlockProps) {
   const Heading = headingLevel;
-
-  // The same rows on both backgrounds: only the text and line colours change.
-  const dark = surface === "dark";
-  const muted = dark ? "text-muted" : "text-muted-dark";
-  const line = dark ? "border-white/10" : "border-black/10";
-  const value = dark ? "text-ink group-hover:text-white" : "text-ink-dark group-hover:text-black";
+  const muted = "text-muted";
+  const line = "border-white/10";
+  const value = "text-ink group-hover:text-white";
 
   return (
     <div className="max-w-3xl">
