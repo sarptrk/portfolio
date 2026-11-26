@@ -28,7 +28,7 @@ export const hero = {
 
 export const workSection = {
   heading: "Work",
-  intro: "Five projects, from my first Discord bots to the AI agent that runs on my server.",
+  intro: "Six projects, from my first Discord bots to the AI agent that runs on my server.",
   readMore: "Open project",
 };
 

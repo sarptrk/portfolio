@@ -1,7 +1,7 @@
 import { projects } from "@/content/projects";
 import { CableMap } from "./cable-map";
 
-// The five projects in the order they happened, joined by one cable running down the page.
+// The projects in the order they happened, joined by one cable running down the page.
 // The 3D network belongs to the hero; the lanes above already told it to settle, and this section's
 // background covers it. overflow-x-clip: the soft light behind each card is wider than the screen on
 // narrow windows; clip it instead of letting the page scroll sideways (clip keeps sticky working).

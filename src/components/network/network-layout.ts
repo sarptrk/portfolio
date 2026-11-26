@@ -6,7 +6,7 @@ export type Vec3 = [number, number, number];
 
 export type AgentNode = {
   id: number;
-  cluster: number; // which project this node belongs to (0 to 4)
+  cluster: number; // which project this node belongs to (0 to CLUSTER_COUNT - 1)
   position: Vec3; // where the module sits in the 3D scene: one loose network
   ring: Vec3; // position inside its project's cluster, relative to the cluster's centre (drawn by cluster-mark.tsx)
   turn: number; // small rotation so the modules don't look copy-pasted
@@ -24,7 +24,7 @@ export type Network = {
   cables: CableLink[];
 };
 
-export const CLUSTER_COUNT = 5; // one per project in projects.ts
+export const CLUSTER_COUNT = 6; // one per project in projects.ts (keep the two in step)
 
 // A tiny seeded random generator (mulberry32). Same seed = same network on every load,
 // which keeps the server-rendered SVG fallback and the 3D scene identical.
@@ -45,7 +45,7 @@ function distance(a: Vec3, b: Vec3) {
 // Phones get fewer nodes and a narrower, taller network (same idea, less work for the GPU).
 export function buildNetwork(isPhone: boolean): Network {
   const nodesPerCluster = isPhone ? 3 : 4;
-  // Hero layout: the five groups sit around an ellipse, each one loosely scattered,
+  // Hero layout: the groups sit around an ellipse, each one loosely scattered,
   // so cables stay short and the whole thing reads as one calm network.
   const ellipseX = isPhone ? 1.15 : 2.2;
   const ellipseY = isPhone ? 1.9 : 1.2;

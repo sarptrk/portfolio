@@ -1,4 +1,4 @@
-// A small map of the five project clusters with one of them lit: "you are here".
+// A small map of the project clusters with one of them lit: "you are here".
 // Drawn from the same network data as the 3D scene, laid out in a row.
 import { CLUSTER_COUNT, buildNetwork } from "./network-layout";
 
@@ -22,7 +22,9 @@ export function ClusterMark({ active, className, led = true, zoom = false }: Clu
 
   // The whole row by default. Zoomed: a box around the lit cluster's own modules, with some room
   // around them, so the neighbours only peek in at the edges.
-  let viewBox = "-6.2 -1.1 12.4 2.2";
+  // The whole row: as wide as the clusters need, plus room for their rings at both ends.
+  const half = ((CLUSTER_COUNT - 1) / 2) * ROW_GAP + 1.4;
+  let viewBox = `${-half} -1.1 ${half * 2} 2.2`;
   if (zoom) {
     const own = points.filter((_, i) => nodes[i].cluster === active);
     const left = Math.min(...own.map((p) => p.x)) - 0.7;

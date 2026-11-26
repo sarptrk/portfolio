@@ -5,7 +5,7 @@ Sarp Türker's personal portfolio: who he is, what he has built, and how to reac
 ## Content
 
 **Project**:
-One of the five pieces of Sarp's work shown on the site: Origins, Auahi, Santoro, Derimak, Sam. Each has a card on the home page and its own page.
+One of the six pieces of Sarp's work shown on the site: Origins, Minecraft network, Auahi, Santoro, Derimak, Sam. Each has a card on the home page and its own page.
 _Avoid_: case study, venture, chapter
 
 **Venture**:
