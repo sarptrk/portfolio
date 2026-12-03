@@ -1,8 +1,9 @@
 // The look of the network: materials for the modules and cables, plus the pulse's glow.
 // No "use client": only agent-network.tsx imports this, so it is already in the client bundle.
 import * as THREE from "three";
+import { ACCENT } from "@/lib/accent";
 
-export const ACCENT = new THREE.Color("#3d8bff");
+export const ACCENT_COLOR = new THREE.Color(ACCENT);
 export const LED_IDLE = new THREE.Color("#c9ccd3");
 const BODY_COLOR = new THREE.Color("#9a9ea8");
 

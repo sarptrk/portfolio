@@ -16,6 +16,7 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import type { Project } from "@/content/projects";
 import { workSection } from "@/content/ui";
 import { ClusterMark } from "@/components/network/cluster-mark";
+import { ACCENT } from "@/lib/accent";
 
 const DRAW_LINE = 0.6; // where the tip of the cable sits, as a share of the screen height
 const NODE_X = { phone: 7, desktop: 24 }; // the cable's x position inside the map, in px
@@ -211,8 +212,8 @@ export function CableMap({ projects }: Props) {
         <path ref={routeRef} fill="none" stroke="rgb(255 255 255 / 0.07)" strokeWidth={2} />
         <path ref={litRef} fill="none" stroke="rgb(245 245 247 / 0.5)" strokeWidth={2} strokeLinecap="round" />
         <g ref={tipRef} style={{ opacity: 0 }}>
-          <circle r={11} fill="rgb(61 139 255 / 0.22)" />
-          <circle r={3.5} fill="#3d8bff" />
+          <circle r={11} fill={ACCENT} fillOpacity={0.22} />
+          <circle r={3.5} fill={ACCENT} />
         </g>
       </svg>
 

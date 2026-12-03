@@ -17,7 +17,7 @@ import * as THREE from "three";
 import { buildNetwork } from "./network-layout";
 import { readQuiet } from "./scroll-targets";
 import { cameraFraming, networkGlow } from "./scene-motion";
-import { ACCENT, LED_IDLE, createGlowTexture, createNetworkMaterials, setNetworkGlow } from "./network-materials";
+import { ACCENT_COLOR, LED_IDLE, createGlowTexture, createNetworkMaterials, setNetworkGlow } from "./network-materials";
 import { AgentNode } from "./agent-node";
 import { PatchCable, makeCableCurve } from "./patch-cable";
 
@@ -204,7 +204,7 @@ export function AgentNetwork({ isPhone, reducedMotion }: AgentNetworkProps) {
       s.ledFlash[i] *= Math.exp(-delta * 2.2);
       if (s.ledFlash[i] < 0.01) s.ledFlash[i] = 0;
       else stillMoving = true;
-      ledMaterials[i].color.copy(LED_IDLE).multiplyScalar(0.25 + glow * 0.75).lerp(ACCENT, s.ledFlash[i]);
+      ledMaterials[i].color.copy(LED_IDLE).multiplyScalar(0.25 + glow * 0.75).lerp(ACCENT_COLOR, s.ledFlash[i]);
     });
 
     // 6. Keep rendering only while something moves. In demand mode a still scene costs nothing.
@@ -231,7 +231,7 @@ export function AgentNetwork({ isPhone, reducedMotion }: AgentNetworkProps) {
         {/* The pulse: a bright streak inside the cable, a soft halo and a small light. */}
         <mesh ref={trailRef} visible={false}>
           <bufferGeometry />
-          <meshBasicMaterial color={ACCENT} toneMapped={false} transparent opacity={0.95} />
+          <meshBasicMaterial color={ACCENT_COLOR} toneMapped={false} transparent opacity={0.95} />
         </mesh>
         <group ref={pulseHeadRef} visible={false}>
           <mesh>
@@ -241,7 +241,7 @@ export function AgentNetwork({ isPhone, reducedMotion }: AgentNetworkProps) {
           <sprite scale={0.8}>
             <spriteMaterial
               map={glowTexture}
-              color={ACCENT}
+              color={ACCENT_COLOR}
               transparent
               depthWrite={false}
               blending={THREE.AdditiveBlending}
@@ -249,7 +249,7 @@ export function AgentNetwork({ isPhone, reducedMotion }: AgentNetworkProps) {
             />
           </sprite>
         </group>
-        <pointLight ref={pulseLightRef} color={ACCENT} intensity={0} distance={2.2} decay={2} />
+        <pointLight ref={pulseLightRef} color={ACCENT_COLOR} intensity={0} distance={2.2} decay={2} />
       </group>
 
       {/* The floor: a faint pool of light under the network, so it stands on something instead of

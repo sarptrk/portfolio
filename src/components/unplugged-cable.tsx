@@ -1,4 +1,6 @@
 // The 404 picture: a patch cable pulled out of its module, lying loose. Pure SVG, no motion.
+import { ACCENT } from "@/lib/accent";
+
 export function UnpluggedCable({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 600 220" className={className} aria-hidden="true" focusable="false">
@@ -12,8 +14,8 @@ export function UnpluggedCable({ className }: { className?: string }) {
           <stop offset="1" stopColor="#6b6e75" />
         </linearGradient>
         <radialGradient id="unplugged-glow">
-          <stop offset="0" stopColor="#3d8bff" stopOpacity="0.85" />
-          <stop offset="1" stopColor="#3d8bff" stopOpacity="0" />
+          <stop offset="0" stopColor={ACCENT} stopOpacity="0.85" />
+          <stop offset="1" stopColor={ACCENT} stopOpacity="0" />
         </radialGradient>
       </defs>
 

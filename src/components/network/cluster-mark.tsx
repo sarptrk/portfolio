@@ -1,6 +1,7 @@
 // A small map of the project clusters with one of them lit: "you are here".
 // Drawn from the same network data as the 3D scene, laid out in a row.
 import { CLUSTER_COUNT, buildNetwork } from "./network-layout";
+import { ACCENT } from "@/lib/accent";
 
 const ROW_GAP = 2.4; // horizontal distance between clusters in the drawing
 
@@ -75,7 +76,7 @@ export function ClusterMark({ active, className, led = true, zoom = false }: Clu
           cx={points[active * (nodes.length / CLUSTER_COUNT)].x + 0.15}
           cy={points[active * (nodes.length / CLUSTER_COUNT)].y - 0.02}
           r={0.035}
-          fill="#3d8bff"
+          fill={ACCENT}
         />
       )}
     </svg>
