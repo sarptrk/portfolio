@@ -2,7 +2,7 @@
 // Legal copy for /impressum and /privacy.
 // DRAFT, NOT LEGAL ADVICE: written by an AI agent from the usual German structure
 // (Impressum per § 5 DDG and § 18 (2) MStV; privacy notice per Art. 13 GDPR).
-// Have it checked before the site goes public.
+// Privacy notice: read and approved by Sarp 2026-12-03 (not a lawyer's review). Impressum: still to be read.
 // Name and email: /root/career/cv/cv-facts.md. Postal address: given by Sarp in chat 2026-12-03 (no apartment number, his choice).
 //
 // Open points for Sarp (not shown on the page):
@@ -104,5 +104,5 @@ export const privacy = {
       ],
     },
   ] satisfies LegalSection[],
-  updated: { placeholder: "Date of this notice: set when the site goes public." },
+  updated: "Last updated: 3 December 2026.",
 };

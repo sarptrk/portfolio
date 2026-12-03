@@ -135,6 +135,7 @@ Build plan once he says go: hero polish + stage/colour/light sections + /process
 5. Production deploy only after Sarp's yes (remove the ignoreCommand guard in vercel.json). Submit on 15 Dec.
 
 ## Log
+- 2026-12-03: Sarp checked /privacy: approved. Notice date set to 3 Dec 2026. Impressum not yet read.
 - 2026-12-03: merged `cleanup` (§7 walkthrough spots: real 3D pause past the hero / hidden tab, named constants, one ACCENT constant in src/lib/accent.ts, cable-map effect split, `cacheComponents`/`partialPrefetching` removed so every route is fully static; side effect: the home 3D remounts on back-navigation) and `process-page` (/process, linked from footer + /about; copy DRAFT until Sarp reads it). Sam fixed two claims on /process (no 'skipped homework'/'pasted into Miro'; pause wording) and README 'sketch on paper' (it is a digital drawing). Checked: tsc, lint, build, /work/xyz 404, 1440 + 390 no sideways scroll. `metadataBase` set (sarpturker.vercel.app alias added). Production deploy still waits for Sarp's go.
 - 2026-12-03: `work-cable-map` fast-forwarded into `main` (ebe22ec; Structure B, six projects, case studies; copy still DRAFT until Sarp reads it); lint + build green. Kuhn's go-public docs read: Vercel is his "Path C". Finish list + Sarp's to-dos: `/root/university/digital-production/plan.md` → "Finish list". Build warning: `metadataBase` unset (set at go-live).
 - 2026-11-26: Sarp answered the OK list; Santoro screenshot, zoomed cluster pictures, DRAFT removed, cv-facts Skills added; work-cable-map merged (fast-forward) into main.

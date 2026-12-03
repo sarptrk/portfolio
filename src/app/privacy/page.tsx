@@ -1,5 +1,5 @@
-// DRAFT, NOT LEGAL ADVICE: the privacy notice was written by an AI agent and must be
-// checked before the site goes public. Copy lives in src/content/legal.ts.
+// The privacy notice was drafted by an AI agent and approved by Sarp on 2026-12-03 (not legal advice).
+// Copy lives in src/content/legal.ts.
 import type { Metadata } from "next";
 import { privacy } from "@/content/legal";
 import { metadataCopy } from "@/content/ui";
