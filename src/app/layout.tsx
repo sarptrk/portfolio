@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     description: metadataCopy.siteDescription,
     locale: "en",
   },
-  // Link previews use the big image card. The image is app/opengraph-image.png (Next adds the tags).
+  // Link previews use the big image card. The image is app/opengraph-image.jpg (Next adds the tags).
   twitter: { card: "summary_large_image" },
 };
 
