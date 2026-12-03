@@ -16,6 +16,7 @@ export const footer = {
   copyright: "© 2026 Sarp Türker",
   builtWith: "Built with Next.js and three.js",
   links: [
+    { label: "Process", href: "/process" },
     { label: "Impressum", href: "/impressum" },
     { label: "Privacy", href: "/privacy" },
   ],
@@ -63,6 +64,9 @@ export const metadataCopy = {
   aboutDescription: "How Sarp Türker went from his first Discord bots in 2017 to building AI agents.",
   contactTitle: "Contact",
   contactDescription: "How to reach Sarp Türker: email, GitHub and LinkedIn.",
+  processTitle: "Process",
+  processDescription:
+    "How Sarp Türker's portfolio was made with his AI agent Sam: the moodboard, the versions, who decided what, and how the 3D network works.",
   impressumTitle: "Impressum",
   impressumDescription: "Legal notice for this website.",
   privacyTitle: "Privacy",

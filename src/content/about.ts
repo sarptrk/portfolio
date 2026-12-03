@@ -27,6 +27,8 @@ export const aboutPage = {
   cvFile: "/sarp-turker-cv.pdf", // public/sarp-turker-cv.pdf: the approved CV without the phone number
   cvDownloadName: "Sarp-Turker-CV.pdf",
   cvNote: "PDF, one page",
+  // Quiet link at the bottom of /about to the making-of page.
+  processLink: "How this site was made",
 };
 
 export type TimelineEntry = {

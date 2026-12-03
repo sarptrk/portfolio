@@ -112,6 +112,14 @@ export default function AboutPage() {
             </ul>
           </section>
         </div>
+
+        {/* Making-of, kept quiet: one text link at the very bottom. */}
+        <p className="mt-20 text-[15px]">
+          <Link href="/process" className="text-link inline-flex items-center gap-2 text-muted hover:text-ink">
+            {aboutPage.processLink}
+            <span aria-hidden="true">→</span>
+          </Link>
+        </p>
       </div>
     </main>
   );
