@@ -2,6 +2,7 @@
 // Every claim traces to STATUS.md (Decisions, Log), README.md ("From moodboard to site",
 // "Process", "What I decided, and what the AI did") or docs/adr/0001-0003.
 // 2026-12-03: drafted by Sam from those sources; approved by Sarp 2026-12-03.
+// 2026-12-03, Sarp's yes: fallback line corrected (reduced motion keeps the 3D, holding still; only no-WebGL gets the SVG).
 
 import type { StaticImageData } from "next/image";
 import processSketch from "./media/process-sketch.webp";
@@ -143,7 +144,7 @@ export const processPage = {
       },
       {
         title: "A still fallback",
-        text: "Without WebGL, or with reduced motion on, the same network is drawn as a still SVG from the same data.",
+        text: "Without WebGL, the same network is drawn as a still SVG from the same data. With reduced motion on, the 3D holds still.",
       },
       {
         title: "Fewer modules on phones",
