@@ -1,6 +1,5 @@
-"use client";
-
 // The look of the network: materials for the modules and cables, plus the pulse's glow.
+// No "use client": only agent-network.tsx imports this, so it is already in the client bundle.
 import * as THREE from "three";
 
 export const ACCENT = new THREE.Color("#3d8bff");
