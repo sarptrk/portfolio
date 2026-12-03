@@ -21,6 +21,22 @@ const DRAW_LINE = 0.6; // where the tip of the cable sits, as a share of the scr
 const NODE_X = { phone: 7, desktop: 24 }; // the cable's x position inside the map, in px
 const SWING = 0.5; // how far right the cable swings between two cards (share of the free width)
 
+// A soft radial gradient in the project's colour, behind the card.
+const CARD_HALO =
+  "pointer-events-none absolute -inset-x-6 -inset-y-14 -z-10 bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--tone)_24%,transparent),transparent)] md:-inset-x-20 md:-inset-y-24";
+// The card surface: a grid with a faint wash of the project's colour from the top-right.
+const CARD_SHELL =
+  "grid overflow-hidden rounded-3xl border bg-surface bg-[radial-gradient(120%_90%_at_100%_0%,color-mix(in_oklab,var(--tone)_20%,transparent),transparent_65%)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]";
+// The current project's card: a lit edge and glow in its colour.
+const CARD_CURRENT =
+  "border-[color-mix(in_oklab,var(--tone)_45%,transparent)] shadow-[0_0_80px_-24px_color-mix(in_oklab,var(--tone)_55%,transparent)]";
+// The live dot beside the period: a small glow in the project's colour.
+const LIVE_DOT =
+  "mr-2.5 inline-block size-1.5 rounded-full bg-(--tone) align-middle shadow-[0_0_8px_2px_color-mix(in_oklab,var(--tone)_60%,transparent)]";
+// A radial gradient in the project's colour for cards without a screenshot.
+const CLUSTER_HALO =
+  "absolute inset-0 flex flex-col justify-center bg-[radial-gradient(120%_90%_at_50%_0%,color-mix(in_oklab,var(--tone)_26%,transparent),transparent)] p-5";
+
 type Sample = { y: number; length: number };
 
 // Builds the cable as one SVG path: straight down beside each card, an S-curve out and back in each gap.
@@ -226,27 +242,15 @@ function CableStop({ project, index }: { project: Project; index: number }) {
 
       <article aria-labelledby={`project-${project.slug}`} className="cable-card relative isolate">
         {/* A soft light in the project's colour behind the card. */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -inset-x-6 -inset-y-14 -z-10 bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--tone)_24%,transparent),transparent)] md:-inset-x-20 md:-inset-y-24"
-        />
+        <div aria-hidden="true" className={CARD_HALO} />
 
         {/* The project running right now (Sam) gets a lit edge in its colour instead of the plain one. */}
-        <div
-          className={`grid overflow-hidden rounded-3xl border bg-surface bg-[radial-gradient(120%_90%_at_100%_0%,color-mix(in_oklab,var(--tone)_20%,transparent),transparent_65%)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] ${
-            current
-              ? "border-[color-mix(in_oklab,var(--tone)_45%,transparent)] shadow-[0_0_80px_-24px_color-mix(in_oklab,var(--tone)_55%,transparent)]"
-              : "border-white/[0.08]"
-          }`}
-        >
+        <div className={`${CARD_SHELL} ${current ? CARD_CURRENT : "border-white/[0.08]"}`}>
           <div className="flex flex-col p-6 md:p-10">
             <p className="type-label text-(--tone)">
               {/* Live dot: this one is running right now. Static, the cable tip is the only motion here. */}
               {current && (
-                <span
-                  aria-hidden="true"
-                  className="mr-2.5 inline-block size-1.5 rounded-full bg-(--tone) align-middle shadow-[0_0_8px_2px_color-mix(in_oklab,var(--tone)_60%,transparent)]"
-                />
+                <span aria-hidden="true" className={LIVE_DOT} />
               )}
               {project.period} · {project.role}
             </p>
@@ -278,7 +282,7 @@ function CableStop({ project, index }: { project: Project; index: number }) {
                 />
               ) : (
                 // No screenshot (and none coming for some projects): the project's cluster drawing instead.
-                <div className="absolute inset-0 flex flex-col justify-center bg-[radial-gradient(120%_90%_at_50%_0%,color-mix(in_oklab,var(--tone)_26%,transparent),transparent)] p-5">
+                <div className={CLUSTER_HALO}>
                   <ClusterMark active={index} led={false} zoom className="mx-auto max-h-[80%] w-[72%]" />
                 </div>
               )}
