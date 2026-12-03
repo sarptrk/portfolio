@@ -82,7 +82,7 @@ npm run start   # serves the build locally
 1. **Moodboard** (22 Nov): 17 references, three adjectives, the accent colour.
 2. **v1** (22–23 Nov): every page, the 3D hero, legal pages, checked at 1440 px and 390 px.
 3. **My review of v1:** I liked the dark look and one page per project. I didn't like that the work section showed the same 3D network five times ("repetitive"), that everything was black, and that the pages felt thin.
-4. **My sketch** (23 Nov): I drew the cable map on paper: the about-page timeline merged with the project cards, joined by one cable.
+4. **My sketch** (23 Nov): I drew the cable map myself: the about-page timeline merged with the project cards, joined by one cable.
    ![My sketch of the cable map](docs/process/2026-11-23-sarp-sketch-work-cable-map.png)
 5. **v2** (26 Nov): the cable map, the lanes, real screenshots. The 3D now lives only in the hero.
 6. **v3** (26 Nov): me first, then the projects; the home page became a trailer and the depth moved to the subpages. Every project got a case study; Minecraft became its own project; projects without shareable screenshots got pictures drawn for them.

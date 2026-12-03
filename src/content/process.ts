@@ -1,7 +1,7 @@
 // Process page copy: how this site was made, for the course's process grade.
 // Every claim traces to STATUS.md (Decisions, Log), README.md ("From moodboard to site",
 // "Process", "What I decided, and what the AI did") or docs/adr/0001-0003.
-// 2026-12-03: first draft of the page.
+// 2026-12-03: drafted by Sam from those sources (DRAFT 2026-12-03 until Sarp reads /process).
 
 import type { StaticImageData } from "next/image";
 import processSketch from "./media/process-sketch.webp";
@@ -54,7 +54,7 @@ export const processPage = {
       {
         date: "22 Nov",
         title: "Moodboard",
-        text: "The moodboard was due on 11 Nov and skipped. Sam built it on 22 Nov; I pasted it into Miro. 17 cards, three adjectives, one accent.",
+        text: "17 cards, three adjectives, one accent. Sam laid out the board; the adjectives and the hero idea are mine.",
       },
       {
         date: "22–23 Nov",
@@ -139,7 +139,7 @@ export const processPage = {
       },
       {
         title: "Render on demand",
-        text: "Frames are drawn only while something moves, and the canvas pauses when the scene is still or off screen. Pixel ratio is capped at 1.5, or 1.25 on phones.",
+        text: "Frames are drawn only while something moves. Once you scroll past the hero, or switch tabs, it stops drawing completely. Pixel ratio is capped at 1.5, or 1.25 on phones.",
       },
       {
         title: "A still fallback",
