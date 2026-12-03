@@ -86,7 +86,7 @@ Digital Production, CIM M13, Prof. Marco Kuhn.
 
 - 2026-12-03, Sarp: the six case studies are okay (DRAFT marks removed in projects.ts).
 - 2026-12-03, Sarp: Impressum address = Köpenicker Str. 43, 10179 Berlin (no apartment number); in legal.ts.
-- 2026-12-03, Sarp: will buy the domain himself (sarpturker.de or sarptrk.com, both free on 2026-12-03); Sam connects it to Vercel after.
+- 2026-12-03, Sarp: no domain for now, the site goes live on a free `*.vercel.app` address (sarpturker.de and sarptrk.com were both free on 2026-12-03, for later). Current production domain Vercel assigned: portfolio-gules-eight-vbi88y0mbq.vercel.app; proposed nicer free alias: sarpturker.vercel.app (needs his OK).
 
 ## Open questions for Sarp
 - Research done 2026-11-22: /root/career/cv/project-dossier.md (cv-facts corrected from it). Moodboard done: /root/university/digital-production/moodboard/ (board.png, cards/, miro-pack.zip, sources.md); Sarp pastes into Miro.
