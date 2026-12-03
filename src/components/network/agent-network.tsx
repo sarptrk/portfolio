@@ -26,6 +26,10 @@ const PULSE_SPEED = 2.6; // world units per second along the cable
 const TRAIL_LENGTH = 0.18; // share of the cable the light streak covers
 const FLOOR_STRENGTH = 0.22; // how bright the pool of light on the floor is when the network is fully lit
 
+// Scratch vectors reused every frame: the render loop must not create new objects.
+const LOOK_AT = new THREE.Vector3();
+const PULSE_POINT = new THREE.Vector3();
+
 type Pulse = { cable: number; startedAt: number; duration: number };
 
 // Everything that changes from frame to frame lives in one plain object (kept in a ref),
@@ -128,11 +132,11 @@ export function AgentNetwork({ isPhone, reducedMotion }: AgentNetworkProps) {
     const framing = cameraFraming(quiet, isPhone);
     const visibleHeight = 2 * framing.distance * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const visibleWidth = visibleHeight * camera.aspect;
-    const lookAt = new THREE.Vector3(...framing.target);
-    if (isPhone) lookAt.y -= framing.offset * visibleHeight;
-    else lookAt.x -= framing.offset * visibleWidth;
-    camera.position.set(lookAt.x, lookAt.y + framing.distance * 0.14, lookAt.z + framing.distance);
-    camera.lookAt(lookAt);
+    LOOK_AT.set(...framing.target);
+    if (isPhone) LOOK_AT.y -= framing.offset * visibleHeight;
+    else LOOK_AT.x -= framing.offset * visibleWidth;
+    camera.position.set(LOOK_AT.x, LOOK_AT.y + framing.distance * 0.14, LOOK_AT.z + framing.distance);
+    camera.lookAt(LOOK_AT);
     if (state.scene.fog instanceof THREE.Fog) {
       state.scene.fog.near = framing.distance - 2.5;
       state.scene.fog.far = framing.distance + 7;
@@ -176,8 +180,11 @@ export function AgentNetwork({ isPhone, reducedMotion }: AgentNetworkProps) {
         s.nextPulseAt = now + PULSE_GAP;
       } else {
         const t = easeInOut(progress);
-        head.position.copy(curve.getPoint(t));
+        head.position.copy(curve.getPoint(t, PULSE_POINT));
         light.position.copy(head.position);
+        // Rebuilt each frame on purpose: the streak is the last slice of the curve, so its shape
+        // changes with the head. At 12 x 8 segments the cost is tiny, and rebuilding is simpler
+        // than reshaping a buffer in place while the pulse moves.
         trail.geometry.dispose();
         trail.geometry = makeTrailGeometry(curve, t);
       }
@@ -271,6 +278,7 @@ function makeTrailGeometry(curve: THREE.Curve<THREE.Vector3>, headT: number) {
   const tailT = Math.max(0, headT - TRAIL_LENGTH);
   const points: THREE.Vector3[] = [];
   for (let i = 0; i <= 8; i++) points.push(curve.getPoint(tailT + ((headT - tailT) * i) / 8));
-  if (headT - tailT < 0.001) points[8] = points[8].clone().add(new THREE.Vector3(0.0001, 0, 0));
+  // A zero-length streak has no direction; nudge its last point so the curve stays valid.
+  if (headT - tailT < 0.001) points[8].x += 0.0001;
   return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 12, 0.027, 8, false);
 }
