@@ -11,8 +11,19 @@
 // - Vercel facts checked 2026-12-03: address and DPF certification from vercel.com/legal/privacy-notice
 //   (effective 1 Jun 2026); 1 hour log retention on Hobby from vercel.com/docs/logs/runtime (updated 28 Aug 2026).
 
+import { contactForm } from "./contact";
+
 // A paragraph is either plain text or a visible placeholder for a missing fact.
 export type LegalParagraph = string | { placeholder: string };
+
+// Facts from web3forms.com/privacy (last updated 13 Jul 2026), checked 2026-12-03. DRAFT until Sarp reads it.
+const contactFormSection: LegalSection = {
+  heading: "Contact form",
+  paragraphs: [
+    "If you use the contact form, your name, email address and message are sent to me as an email through Web3Forms, a service of Web3Creative (India), which processes them on my behalf. Web3Forms runs on Amazon Web Services, Cloudflare and Hetzner, and uses the spam filters CleanTalk and Akismet, which may receive your IP address and email address.",
+    "Transfers outside the EU rely on the EU Standard Contractual Clauses in Web3Forms' data processing agreement. Web3Forms keeps submissions for at most three years. I use your message only to answer you; the legal basis is the same as for email (see above).",
+  ],
+};
 
 export type LegalSection = {
   heading: string;
@@ -90,6 +101,8 @@ export const privacy = {
         "If you write to me by email, I use your address and your message only to answer you. The legal basis is Art. 6 (1) (b) GDPR if your message is about a possible collaboration, and Art. 6 (1) (f) GDPR otherwise. I delete the emails when they are no longer needed.",
       ],
     },
+    // Shown only once the contact form sends through Web3Forms (contactForm.accessKey is set).
+    ...(contactForm.accessKey ? [contactFormSection] : []),
     {
       heading: "Links to other websites",
       paragraphs: [

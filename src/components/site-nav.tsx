@@ -2,7 +2,7 @@ import Link from "next/link";
 import { site } from "@/content/site";
 import { nav } from "@/content/ui";
 
-// Top navigation: name on the left, three links on the right.
+// Top navigation: name on the left, four links on the right.
 // It floats as a frosted layer so the page (and the 3D scene) scroll underneath.
 export function SiteNav() {
   return (
@@ -14,16 +14,17 @@ export function SiteNav() {
         <Link
           href="/"
           aria-label={nav.homeLabel}
-          className="pressable text-[15px] font-semibold tracking-[-0.01em]"
+          className="pressable whitespace-nowrap text-[15px] font-semibold tracking-[-0.01em]"
         >
           {site.name}
         </Link>
-        <ul className="flex items-center gap-1 sm:gap-2">
+        {/* Four links fit next to the name at 390 px only with tighter padding and type on phones. */}
+        <ul className="flex items-center sm:gap-2">
           {nav.links.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="nav-link pressable rounded-full px-3 py-2 text-[14px]"
+                className="nav-link pressable rounded-full px-2 py-2 text-[13px] sm:px-3 sm:text-[14px]"
               >
                 {link.label}
               </Link>

@@ -8,6 +8,7 @@ export const nav = {
   links: [
     { label: "Work", href: "/#work" },
     { label: "About", href: "/about" },
+    { label: "Process", href: "/process" }, // Sarp 2026-12-03: in the header too, not only the footer
     { label: "Contact", href: "/contact" },
   ],
 };

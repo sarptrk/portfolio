@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContactBlock } from "@/components/contact-block";
+import { ContactForm } from "@/components/contact-form";
 import { metadataCopy } from "@/content/ui";
 
 export const metadata: Metadata = {
@@ -18,6 +19,7 @@ export default function ContactPage() {
       />
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
         <ContactBlock headingLevel="h1" />
+        <ContactForm />
       </div>
     </main>
   );
