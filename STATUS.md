@@ -1,6 +1,6 @@
 # portfolio STATUS (read AGENTS.md first, then this)
 
-Last updated: 2026-11-26
+Last updated: 2026-12-03
 
 ## RESUME PROTOCOL
 1. Read `/root/AGENTS.md`, then `AGENTS.md` here (incl. the Next.js note), then this file top to bottom.
@@ -131,6 +131,7 @@ Build plan once he says go: hero polish + stage/colour/light sections + /process
 5. Production deploy only after Sarp's yes (remove the ignoreCommand guard in vercel.json). Submit on 15 Dec.
 
 ## Log
+- 2026-12-03: `work-cable-map` fast-forwarded into `main` (ebe22ec; Structure B, six projects, case studies; copy still DRAFT until Sarp reads it); lint + build green. Kuhn's go-public docs read: Vercel is his "Path C". Finish list + Sarp's to-dos: `/root/university/digital-production/plan.md` → "Finish list". Build warning: `metadataBase` unset (set at go-live).
 - 2026-11-26: Sarp answered the OK list; Santoro screenshot, zoomed cluster pictures, DRAFT removed, cv-facts Skills added; work-cable-map merged (fast-forward) into main.
 - 2026-11-26: home v2 steps 1-5 + review fixes on `work-cable-map` (8e9d360..6377d90), each pushed with a READY preview; lint + build passed every step; checked at 1440x900 and 390x844, with reduced motion and with WebGL off. Reviewer (GPT route) findings fixed except the two that need Sarp (draft copy, cv-facts Skills line).
 - 2026-11-26: Work section rebuilt as Sarp's cable map on branch `work-cable-map`; lint + build passed; checked at 1440 and 390 and with reduced motion.
