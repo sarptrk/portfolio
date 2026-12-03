@@ -70,18 +70,29 @@ export function AgentNetwork({ isPhone, reducedMotion }: AgentNetworkProps) {
 
   const invalidate = useThree((state) => state.invalidate);
 
-  // Follow the page: read the scroll value on every scroll and resize, then request a frame.
+  // Follow the page: read the scroll value and request a frame only when it changed.
+  // At quiet = 1 nothing in the scene moves, so scroll events must not wake the renderer.
   useEffect(() => {
-    function onScroll() {
-      if (live.current) live.current.quietTarget = readQuiet();
+    function readScroll() {
+      const s = live.current;
+      if (!s) return;
+      const nextQuiet = readQuiet();
+      if (nextQuiet === s.quietTarget) return; // same position: nothing to redraw
+      s.quietTarget = nextQuiet;
       invalidate();
     }
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    // A resize changes the camera framing even when the scroll value stays the same.
+    function onResize() {
+      readScroll();
+      invalidate();
+    }
+    readScroll();
+    invalidate(); // draw the first frame
+    window.addEventListener("scroll", readScroll, { passive: true });
+    window.addEventListener("resize", onResize);
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("scroll", readScroll);
+      window.removeEventListener("resize", onResize);
     };
   }, [invalidate]);
 
