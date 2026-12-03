@@ -17,14 +17,22 @@ import * as THREE from "three";
 import { buildNetwork } from "./network-layout";
 import { readQuiet } from "./scroll-targets";
 import { cameraFraming, networkGlow } from "./scene-motion";
-import { ACCENT, LED_IDLE, createGlowTexture, createNetworkMaterials, setNetworkGlow } from "./network-materials";
+import { ACCENT_COLOR, LED_IDLE, createGlowTexture, createNetworkMaterials, setNetworkGlow } from "./network-materials";
 import { AgentNode } from "./agent-node";
 import { PatchCable, makeCableCurve } from "./patch-cable";
 
 const PULSE_GAP = 3.2; // seconds of calm between two pulses
 const PULSE_SPEED = 2.6; // world units per second along the cable
+const PULSE_CABLE_STEP = 7; // step through the cable list; not +1, so pulses do not walk in order
 const TRAIL_LENGTH = 0.18; // share of the cable the light streak covers
 const FLOOR_STRENGTH = 0.22; // how bright the pool of light on the floor is when the network is fully lit
+const QUIET_SNAP = 0.0005; // stop easing when this close to the target
+const STILL_EPSILON = 0.001; // below this, a quiet/breathing value counts as zero
+const CAMERA_LIFT = 0.14; // camera height above the target, as a share of its distance
+
+// Scratch vectors reused every frame: the render loop must not create new objects.
+const LOOK_AT = new THREE.Vector3();
+const PULSE_POINT = new THREE.Vector3();
 
 type Pulse = { cable: number; startedAt: number; duration: number };
 
@@ -70,18 +78,35 @@ export function AgentNetwork({ isPhone, reducedMotion }: AgentNetworkProps) {
 
   const invalidate = useThree((state) => state.invalidate);
 
-  // Follow the page: read the scroll value on every scroll and resize, then request a frame.
+  // Follow the page: read the scroll value and request a frame only when it changed.
+  // Once quiet has settled at 1 nothing moves, so scroll events must not wake the renderer.
   useEffect(() => {
-    function onScroll() {
-      if (live.current) live.current.quietTarget = readQuiet();
+    function readScroll() {
+      const s = live.current;
+      if (!s) return;
+      const nextQuiet = readQuiet();
+      if (nextQuiet === s.quietTarget) return; // same position: nothing to redraw
+      s.quietTarget = nextQuiet;
       invalidate();
     }
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    // A resize changes the camera framing even when the scroll value stays the same.
+    function onResize() {
+      readScroll();
+      invalidate();
+    }
+    readScroll();
+    invalidate(); // draw the first frame
+    // A hidden tab gets no frames from the browser. On return, catch up on a resize or a scroll.
+    function onVisibilityChange() {
+      if (document.visibilityState === "visible") onResize();
+    }
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    window.addEventListener("scroll", readScroll, { passive: true });
+    window.addEventListener("resize", onResize);
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("scroll", readScroll);
+      window.removeEventListener("resize", onResize);
     };
   }, [invalidate]);
 
@@ -102,7 +127,7 @@ export function AgentNetwork({ isPhone, reducedMotion }: AgentNetworkProps) {
     // 1. Ease towards the scroll value. damp() is frame-rate independent and starts from the
     //    current value, so a new scroll simply redirects the motion. Reduced motion: jump straight there.
     const next = reducedMotion ? s.quietTarget : THREE.MathUtils.damp(s.quiet, s.quietTarget, 4.5, delta);
-    s.quiet = Math.abs(next - s.quietTarget) < 0.0005 ? s.quietTarget : next;
+    s.quiet = Math.abs(next - s.quietTarget) < QUIET_SNAP ? s.quietTarget : next;
     if (s.quiet !== s.quietTarget) stillMoving = true;
     const quiet = s.quiet;
 
@@ -111,11 +136,11 @@ export function AgentNetwork({ isPhone, reducedMotion }: AgentNetworkProps) {
     const framing = cameraFraming(quiet, isPhone);
     const visibleHeight = 2 * framing.distance * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const visibleWidth = visibleHeight * camera.aspect;
-    const lookAt = new THREE.Vector3(...framing.target);
-    if (isPhone) lookAt.y -= framing.offset * visibleHeight;
-    else lookAt.x -= framing.offset * visibleWidth;
-    camera.position.set(lookAt.x, lookAt.y + framing.distance * 0.14, lookAt.z + framing.distance);
-    camera.lookAt(lookAt);
+    LOOK_AT.set(...framing.target);
+    if (isPhone) LOOK_AT.y -= framing.offset * visibleHeight;
+    else LOOK_AT.x -= framing.offset * visibleWidth;
+    camera.position.set(LOOK_AT.x, LOOK_AT.y + framing.distance * CAMERA_LIFT, LOOK_AT.z + framing.distance);
+    camera.lookAt(LOOK_AT);
     if (state.scene.fog instanceof THREE.Fog) {
       state.scene.fog.near = framing.distance - 2.5;
       state.scene.fog.far = framing.distance + 7;
@@ -127,7 +152,7 @@ export function AgentNetwork({ isPhone, reducedMotion }: AgentNetworkProps) {
       groupRef.current.position.y = Math.sin((now * Math.PI * 2) / 9) * 0.07 * breathing;
       groupRef.current.rotation.y = Math.sin((now * Math.PI * 2) / 18) * 0.05 * breathing;
     }
-    if (breathing > 0.001) stillMoving = true;
+    if (breathing > STILL_EPSILON) stillMoving = true;
 
     // 4. Brightness. (three.js materials are meant to be changed in place every frame;
     //    that is how R3F animates without re-rendering React.)
@@ -137,10 +162,10 @@ export function AgentNetwork({ isPhone, reducedMotion }: AgentNetworkProps) {
 
     // 5. The light pulse: agents talk every few seconds, one cable at a time, in the hero only.
     if (s.ledFlash.length !== network.nodes.length) s.ledFlash = network.nodes.map(() => 0);
-    if (quiet > 0.001) s.pulse = null; // leaving the hero cancels it
-    const inHero = quiet < 0.001;
+    if (quiet > STILL_EPSILON) s.pulse = null; // leaving the hero cancels it
+    const inHero = quiet < STILL_EPSILON;
     if (!s.pulse && !reducedMotion && inHero && now >= s.nextPulseAt) {
-      const cable = (s.lastPulseCable + 7) % network.cables.length; // jump around, don't walk in order
+      const cable = (s.lastPulseCable + PULSE_CABLE_STEP) % network.cables.length;
       s.pulse = { cable, startedAt: now, duration: Math.max(0.9, curves[cable].getLength() / PULSE_SPEED) };
       s.ledFlash[network.cables[cable].from] = 1; // the sending agent lights up
       s.lastPulseCable = cable;
@@ -159,8 +184,11 @@ export function AgentNetwork({ isPhone, reducedMotion }: AgentNetworkProps) {
         s.nextPulseAt = now + PULSE_GAP;
       } else {
         const t = easeInOut(progress);
-        head.position.copy(curve.getPoint(t));
+        head.position.copy(curve.getPoint(t, PULSE_POINT));
         light.position.copy(head.position);
+        // Rebuilt each frame on purpose: the streak is the last slice of the curve, so its shape
+        // changes with the head. At 12 x 8 segments the cost is tiny, and rebuilding is simpler
+        // than reshaping a buffer in place while the pulse moves.
         trail.geometry.dispose();
         trail.geometry = makeTrailGeometry(curve, t);
       }
@@ -176,7 +204,7 @@ export function AgentNetwork({ isPhone, reducedMotion }: AgentNetworkProps) {
       s.ledFlash[i] *= Math.exp(-delta * 2.2);
       if (s.ledFlash[i] < 0.01) s.ledFlash[i] = 0;
       else stillMoving = true;
-      ledMaterials[i].color.copy(LED_IDLE).multiplyScalar(0.25 + glow * 0.75).lerp(ACCENT, s.ledFlash[i]);
+      ledMaterials[i].color.copy(LED_IDLE).multiplyScalar(0.25 + glow * 0.75).lerp(ACCENT_COLOR, s.ledFlash[i]);
     });
 
     // 6. Keep rendering only while something moves. In demand mode a still scene costs nothing.
@@ -203,7 +231,7 @@ export function AgentNetwork({ isPhone, reducedMotion }: AgentNetworkProps) {
         {/* The pulse: a bright streak inside the cable, a soft halo and a small light. */}
         <mesh ref={trailRef} visible={false}>
           <bufferGeometry />
-          <meshBasicMaterial color={ACCENT} toneMapped={false} transparent opacity={0.95} />
+          <meshBasicMaterial color={ACCENT_COLOR} toneMapped={false} transparent opacity={0.95} />
         </mesh>
         <group ref={pulseHeadRef} visible={false}>
           <mesh>
@@ -213,7 +241,7 @@ export function AgentNetwork({ isPhone, reducedMotion }: AgentNetworkProps) {
           <sprite scale={0.8}>
             <spriteMaterial
               map={glowTexture}
-              color={ACCENT}
+              color={ACCENT_COLOR}
               transparent
               depthWrite={false}
               blending={THREE.AdditiveBlending}
@@ -221,7 +249,7 @@ export function AgentNetwork({ isPhone, reducedMotion }: AgentNetworkProps) {
             />
           </sprite>
         </group>
-        <pointLight ref={pulseLightRef} color={ACCENT} intensity={0} distance={2.2} decay={2} />
+        <pointLight ref={pulseLightRef} color={ACCENT_COLOR} intensity={0} distance={2.2} decay={2} />
       </group>
 
       {/* The floor: a faint pool of light under the network, so it stands on something instead of
@@ -254,6 +282,7 @@ function makeTrailGeometry(curve: THREE.Curve<THREE.Vector3>, headT: number) {
   const tailT = Math.max(0, headT - TRAIL_LENGTH);
   const points: THREE.Vector3[] = [];
   for (let i = 0; i <= 8; i++) points.push(curve.getPoint(tailT + ((headT - tailT) * i) / 8));
-  if (headT - tailT < 0.001) points[8] = points[8].clone().add(new THREE.Vector3(0.0001, 0, 0));
+  // A zero-length streak has no direction; nudge its last point so the curve stays valid.
+  if (headT - tailT < 0.001) points[8].x += 0.0001;
   return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 12, 0.027, 8, false);
 }

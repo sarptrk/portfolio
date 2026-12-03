@@ -1,11 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
+      // Compile the imported CSS (and Tailwind's @import) with Tailwind's Turbopack loader.
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",

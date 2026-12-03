@@ -1,7 +1,6 @@
-"use client";
-
 // A patch cable: a rubber tube hanging between two modules, with a plug at each end.
 // The modules never move, so each cable is built once.
+// No "use client": only agent-network.tsx imports this, so it is already in the client bundle.
 import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { cablePoints, type Vec3 } from "./network-layout";

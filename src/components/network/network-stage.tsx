@@ -9,7 +9,9 @@
 // - The 3D scene is lazy-loaded in the browser only (next/dynamic with ssr: false).
 //   Its code is not even downloaded when WebGL is missing.
 // - Once the 3D scene exists, the canvas fades in (over the still picture, if that is showing).
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+// - The scene stops drawing by itself when nothing moves. agent-network.tsx wakes it while the
+//   page moves through the hero (quiet < 1) and on resize; a hidden tab gets no frames at all.
+import { useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import { NetworkFallback } from "./network-fallback";
 
@@ -25,6 +27,7 @@ function useMediaQuery(query: string) {
       return () => list.removeEventListener("change", onChange);
     },
     () => window.matchMedia(query).matches,
+    // Third argument: the server value, so the server render and the first browser render match.
     () => false,
   );
 }
@@ -49,6 +52,7 @@ function useWebGLSupport(): boolean | null {
   return useSyncExternalStore(
     () => () => {},
     hasWebGL,
+    // Third argument: the server value, so the server render and the first browser render match.
     () => null,
   );
 }
@@ -58,23 +62,11 @@ export function NetworkStage() {
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const isPhone = useMediaQuery("(max-width: 767px)");
   const [sceneReady, setSceneReady] = useState(false);
-  const [onScreen, setOnScreen] = useState(true);
   // The still picture waits (still-late) unless we know there will be no 3D: then it shows at once.
   const stillClass = supportsWebGL === false ? "" : "still-late";
-  const stageRef = useRef<HTMLDivElement>(null);
-
-  // Pause the 3D rendering while the stage is off screen (for example when the footer covers it).
-  // A hidden browser tab pauses by itself: the browser stops animation frames.
-  useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage) return;
-    const observer = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting));
-    observer.observe(stage);
-    return () => observer.disconnect();
-  }, []);
 
   return (
-    <div ref={stageRef} className="absolute inset-0">
+    <div className="absolute inset-0">
       {/* Still picture: desktop and phone versions, CSS shows the right one.
           On phones it stays in the top third, above the hero text. */}
       <div
@@ -101,7 +93,6 @@ export function NetworkStage() {
             key={isPhone ? "phone" : "desktop"}
             isPhone={isPhone}
             reducedMotion={reducedMotion}
-            paused={!onScreen}
             onReady={() => setSceneReady(true)}
           />
         </div>

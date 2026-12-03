@@ -1,6 +1,7 @@
 // The still picture of the network: shown while the 3D scene loads and when WebGL is missing.
 // Drawn from the same data as the 3D scene (network-layout.ts), flattened with a simple perspective.
 import { buildNetwork, cablePoints, type Vec3 } from "./network-layout";
+import { ACCENT } from "@/lib/accent";
 
 const CAMERA_DISTANCE = 13.5;
 const FOCAL = 9; // bigger = more zoomed in
@@ -28,8 +29,8 @@ export function NetworkFallback({ isPhone = false }: { isPhone?: boolean }) {
           <stop offset="1" stopColor="#1d1e22" />
         </linearGradient>
         <radialGradient id="fallback-glow">
-          <stop offset="0" stopColor="#3d8bff" stopOpacity="0.9" />
-          <stop offset="1" stopColor="#3d8bff" stopOpacity="0" />
+          <stop offset="0" stopColor={ACCENT} stopOpacity="0.9" />
+          <stop offset="1" stopColor={ACCENT} stopOpacity="0" />
         </radialGradient>
       </defs>
 
@@ -43,7 +44,7 @@ export function NetworkFallback({ isPhone = false }: { isPhone?: boolean }) {
               <path
                 d={path}
                 fill="none"
-                stroke="#3d8bff"
+                stroke={ACCENT}
                 strokeWidth={0.05}
                 strokeLinecap="round"
                 pathLength={1}

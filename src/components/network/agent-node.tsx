@@ -1,6 +1,5 @@
-"use client";
-
 // One agent: a small metal module with a glass top and a status LED.
+// No "use client": only agent-network.tsx imports this, so it is already in the client bundle.
 import * as THREE from "three";
 import { RoundedBox } from "@react-three/drei";
 import type { AgentNode as AgentNodeData } from "./network-layout";

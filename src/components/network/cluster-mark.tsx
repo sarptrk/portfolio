@@ -1,6 +1,7 @@
 // A small map of the project clusters with one of them lit: "you are here".
 // Drawn from the same network data as the 3D scene, laid out in a row.
 import { CLUSTER_COUNT, buildNetwork } from "./network-layout";
+import { ACCENT } from "@/lib/accent";
 
 const ROW_GAP = 2.4; // horizontal distance between clusters in the drawing
 
@@ -20,9 +21,9 @@ export function ClusterMark({ active, className, led = true, zoom = false }: Clu
     y: -node.ring[1] - node.ring[2] * 0.25,
   }));
 
-  // The whole row by default. Zoomed: a box around the lit cluster's own modules, with some room
-  // around them, so the neighbours only peek in at the edges.
   // The whole row: as wide as the clusters need, plus room for their rings at both ends.
+  // Zoomed: a box around the lit cluster's own modules, with some room around them, so the
+  // neighbours only peek in at the edges.
   const half = ((CLUSTER_COUNT - 1) / 2) * ROW_GAP + 1.4;
   let viewBox = `${-half} -1.1 ${half * 2} 2.2`;
   if (zoom) {
@@ -75,7 +76,7 @@ export function ClusterMark({ active, className, led = true, zoom = false }: Clu
           cx={points[active * (nodes.length / CLUSTER_COUNT)].x + 0.15}
           cy={points[active * (nodes.length / CLUSTER_COUNT)].y - 0.02}
           r={0.035}
-          fill="#3d8bff"
+          fill={ACCENT}
         />
       )}
     </svg>
