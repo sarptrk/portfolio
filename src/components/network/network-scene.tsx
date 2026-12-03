@@ -8,15 +8,15 @@ import { AgentNetwork } from "./agent-network";
 type NetworkSceneProps = {
   isPhone: boolean;
   reducedMotion: boolean;
-  paused: boolean; // true while the canvas is off screen
   onReady: () => void;
 };
 
-export default function NetworkScene({ isPhone, reducedMotion, paused, onReady }: NetworkSceneProps) {
+export default function NetworkScene({ isPhone, reducedMotion, onReady }: NetworkSceneProps) {
   return (
     <Canvas
-      // "demand": draw a frame only when something asks for one (scroll, motion, pulse).
-      frameloop={paused ? "never" : "demand"}
+      // "demand": draw a frame only when something asks for one (scroll, breathing, a pulse).
+      // Nothing asks while the scene is quiet, so it stops; a hidden tab gets no frames at all.
+      frameloop="demand"
       // Cap the pixel ratio: sharp enough, but a phone doesn't render 3x the pixels.
       dpr={[1, isPhone ? 1.25 : 1.5]}
       camera={{ fov: 30, near: 0.1, far: 80, position: [0, 0, 11] }}

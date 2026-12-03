@@ -88,9 +88,15 @@ export function AgentNetwork({ isPhone, reducedMotion }: AgentNetworkProps) {
     }
     readScroll();
     invalidate(); // draw the first frame
+    // A hidden tab gets no frames from the browser. On return, catch up on a resize or a scroll.
+    function onVisibilityChange() {
+      if (document.visibilityState === "visible") onResize();
+    }
+    document.addEventListener("visibilitychange", onVisibilityChange);
     window.addEventListener("scroll", readScroll, { passive: true });
     window.addEventListener("resize", onResize);
     return () => {
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       window.removeEventListener("scroll", readScroll);
       window.removeEventListener("resize", onResize);
     };
