@@ -8,7 +8,8 @@
 // Open points for Sarp (not shown on the page):
 // - § 5 DDG asks for a way to reach you quickly and directly. Email alone may not be
 //   enough; a contact form or a second channel is the usual answer. Decide before go-live.
-// - Check Vercel's current address, its legal basis for US transfers and its log retention.
+// - Vercel facts checked 2026-12-03: address and DPF certification from vercel.com/legal/privacy-notice
+//   (effective 1 Jun 2026); 1 hour log retention on Hobby from vercel.com/docs/logs/runtime (updated 28 Aug 2026).
 
 // A paragraph is either plain text or a visible placeholder for a missing fact.
 export type LegalParagraph = string | { placeholder: string };
@@ -67,8 +68,8 @@ export const privacy = {
       paragraphs: [
         "This website is a static site hosted by Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA.",
         "When you open a page, your browser sends technical data that the host processes to deliver the page and keep the service secure: your IP address, the date and time, the page requested, the referring page, and your browser and operating system. The legal basis is Art. 6 (1) (f) GDPR: my legitimate interest in running a secure, working website.",
-        "Vercel may process this data in the USA.",
-        { placeholder: "Legal basis for the US transfer and how long Vercel keeps the logs: checked and added before the site goes public." },
+        "Vercel may process this data in the USA. Vercel Inc. is certified under the EU-U.S. Data Privacy Framework, so the transfer is based on the European Commission's adequacy decision for that framework (Art. 45 GDPR).",
+        "The request logs I can see in my Vercel account are kept for one hour. Vercel itself deletes or anonymises log data once it no longer needs it to run and secure its service; it does not publish a fixed period.",
       ],
     },
     {

@@ -9,6 +9,7 @@ import "./globals.css";
 
 // Default metadata for every page. Pages set their own `title`, which the template wraps.
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: {
     default: metadataCopy.siteTitle,
     template: `%s · ${site.name}`,

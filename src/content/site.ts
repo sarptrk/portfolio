@@ -8,4 +8,6 @@ export const site = {
   focus: "Games, AI & automation",
   headline: "I build games, tools and AI agents.",
   intro: "Based in Berlin. Shipping my own projects since 2017.",
+  // The public address (free Vercel subdomain, Sarp 2026-12-03). Link previews build their image URL from it.
+  url: "https://sarpturker.vercel.app",
 };
