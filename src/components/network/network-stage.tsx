@@ -27,6 +27,7 @@ function useMediaQuery(query: string) {
       return () => list.removeEventListener("change", onChange);
     },
     () => window.matchMedia(query).matches,
+    // Third argument: the server value, so the server render and the first browser render match.
     () => false,
   );
 }
@@ -51,6 +52,7 @@ function useWebGLSupport(): boolean | null {
   return useSyncExternalStore(
     () => () => {},
     hasWebGL,
+    // Third argument: the server value, so the server render and the first browser render match.
     () => null,
   );
 }

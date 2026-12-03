@@ -24,7 +24,8 @@ export function BerlinTime({ place }: { place: string }) {
   const time = useSyncExternalStore(
     subscribe,
     () => clock.format(new Date()),
-    () => null, // on the server: no time
+    // Third argument: the server value, so the server render and the first browser render match.
+    () => null,
   );
 
   return (
