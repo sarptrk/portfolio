@@ -1,5 +1,5 @@
 // Pure maths for the network's two states, hero and quiet. No three.js objects in here, just numbers,
-// so each rule can be read (and tested) on its own. `quiet` goes from 0 (hero) to 1 (page moved on).
+// so each rule can be read on its own. `quiet` goes from 0 (hero) to 1 (page moved on).
 import type { Vec3 } from "./network-layout";
 
 function mix(a: number, b: number, t: number) {

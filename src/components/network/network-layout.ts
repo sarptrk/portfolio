@@ -1,6 +1,6 @@
 // The agent network as plain data: where every node sits and which nodes a cable joins.
-// Used by the 3D scene (network-scene.tsx) and by the static SVG fallback (network-fallback.tsx),
-// so both always show the same network. Units are three.js world units (roughly metres).
+// agent-network.tsx (3D), cluster-mark.tsx (the small maps) and network-fallback.tsx (static SVG)
+// all build from it, so they show the same network. Units are three.js world units (roughly metres).
 
 export type Vec3 = [number, number, number];
 

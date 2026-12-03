@@ -79,7 +79,7 @@ export function AgentNetwork({ isPhone, reducedMotion }: AgentNetworkProps) {
   const invalidate = useThree((state) => state.invalidate);
 
   // Follow the page: read the scroll value and request a frame only when it changed.
-  // At quiet = 1 nothing in the scene moves, so scroll events must not wake the renderer.
+  // Once quiet has settled at 1 nothing moves, so scroll events must not wake the renderer.
   useEffect(() => {
     function readScroll() {
       const s = live.current;

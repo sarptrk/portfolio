@@ -9,8 +9,8 @@
 // - The 3D scene is lazy-loaded in the browser only (next/dynamic with ssr: false).
 //   Its code is not even downloaded when WebGL is missing.
 // - Once the 3D scene exists, the canvas fades in (over the still picture, if that is showing).
-// - The scene stops drawing by itself when nothing moves. agent-network.tsx wakes it only while
-//   the page is in the hero (quiet < 1); a hidden tab gets no animation frames from the browser.
+// - The scene stops drawing by itself when nothing moves. agent-network.tsx wakes it while the
+//   page moves through the hero (quiet < 1) and on resize; a hidden tab gets no frames at all.
 import { useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import { NetworkFallback } from "./network-fallback";
