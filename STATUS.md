@@ -135,6 +135,7 @@ Build plan once he says go: hero polish + stage/colour/light sections + /process
 5. Production deploy only after Sarp's yes (remove the ignoreCommand guard in vercel.json). Submit on 15 Dec.
 
 ## Log
+- 2026-12-03: the production guard also lived in the Vercel project settings (Ignored Build Step); cleared via the Vercel MCP, so `main` now builds production.
 - 2026-12-03, Sarp: "go" for production. `vercel.json` (the ignoreCommand guard that skipped production builds) removed; `main` now deploys to https://sarpturker.vercel.app.
 - 2026-12-03, Sarp: the mailto contact form + email is enough for a personal portfolio (§ 5 DDG second channel: his call, not a company site). Web3Forms path removed so there is less code to explain.
 - 2026-12-03: Process added to the header nav (Sarp); nav tightened on phones so four links fit at 360 px. Contact form on /contact (Sarp: "contact form without backend"): mailto mode now; setting `contactForm.accessKey` (Web3Forms, needs Sarp to sign up) switches it to real delivery and adds the "Contact form" privacy section. Reason: § 5 DDG wants a second quick channel besides email; a mailto form is still email.
