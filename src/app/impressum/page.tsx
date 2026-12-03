@@ -1,5 +1,5 @@
-// DRAFT, NOT LEGAL ADVICE: the Impressum text was written by an AI agent and is live;
-// Sarp still has to read it. Copy lives in src/content/legal.ts.
+// The Impressum text was drafted by an AI agent and approved by Sarp (confirmed 2026-12-03; not legal advice).
+// Copy lives in src/content/legal.ts.
 import type { Metadata } from "next";
 import { impressum } from "@/content/legal";
 import { metadataCopy } from "@/content/ui";

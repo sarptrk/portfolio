@@ -135,6 +135,7 @@ Build plan once he says go: hero polish + stage/colour/light sections + /process
 5. Production deploy only after Sarp's yes (remove the ignoreCommand guard in vercel.json). Submit on 15 Dec.
 
 ## Log
+- 2026-12-03: Sarp confirmed /process and /impressum are approved (DRAFT markers removed) and said yes to the privacy intro "no contact form that sends data to a server" (the /contact form is mailto only). Deck dropped: the presentation runs on the live site, /process covers the process minute.
 - 2026-12-03: stale comments fixed (work-section, layout OG file name, impressum "before public") and STATUS State lines 22-23 brought up to date, found by the walkthrough audit. Comment-only, lint + build green.
 - 2026-12-03: the production guard also lived in the Vercel project settings (Ignored Build Step); cleared via the Vercel MCP, so `main` now builds production.
 - 2026-12-03, Sarp: "go" for production. `vercel.json` (the ignoreCommand guard that skipped production builds) removed; `main` now deploys to https://sarpturker.vercel.app.

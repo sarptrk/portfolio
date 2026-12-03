@@ -1,7 +1,7 @@
 // Process page copy: how this site was made, for the course's process grade.
 // Every claim traces to STATUS.md (Decisions, Log), README.md ("From moodboard to site",
 // "Process", "What I decided, and what the AI did") or docs/adr/0001-0003.
-// 2026-12-03: drafted by Sam from those sources (DRAFT 2026-12-03 until Sarp reads /process).
+// 2026-12-03: drafted by Sam from those sources; approved by Sarp 2026-12-03.
 
 import type { StaticImageData } from "next/image";
 import processSketch from "./media/process-sketch.webp";

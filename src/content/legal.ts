@@ -1,8 +1,9 @@
 // APPROVED 2026-11-23: Sarp handed the wording to Sam ("you can make them"). Facts still trace to cv-facts.md.
 // Legal copy for /impressum and /privacy.
-// DRAFT, NOT LEGAL ADVICE: written by an AI agent from the usual German structure
+// NOT LEGAL ADVICE: written by an AI agent from the usual German structure
 // (Impressum per § 5 DDG and § 18 (2) MStV; privacy notice per Art. 13 GDPR).
-// Privacy notice: read and approved by Sarp 2026-12-03 (not a lawyer's review). Impressum: still to be read.
+// Privacy notice and Impressum: read and approved by Sarp (confirmed 2026-12-03; not a lawyer's review).
+// 2026-12-03, Sarp's yes: privacy intro now says "no contact form that sends data to a server" (the /contact form is mailto only).
 // Name and email: /root/career/cv/cv-facts.md. Postal address: given by Sarp in chat 2026-12-03 (no apartment number, his choice).
 //
 // Open points for Sarp (not shown on the page):
@@ -54,7 +55,7 @@ export const privacy = {
   label: "Privacy",
   heading: "Privacy notice",
   intro:
-    "This is a small personal website. It has no user accounts, no contact form, no cookies and no analytics. This notice explains the little personal data that is processed anyway.",
+    "This is a small personal website. It has no user accounts, no contact form that sends data to a server, no cookies and no analytics. This notice explains the little personal data that is processed anyway.",
   sections: [
     {
       heading: "Who is responsible",
