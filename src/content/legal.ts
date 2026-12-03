@@ -3,7 +3,7 @@
 // DRAFT, NOT LEGAL ADVICE: written by an AI agent from the usual German structure
 // (Impressum per § 5 DDG and § 18 (2) MStV; privacy notice per Art. 13 GDPR).
 // Have it checked before the site goes public.
-// Name and email: /root/career/cv/cv-facts.md. The postal address is still missing.
+// Name and email: /root/career/cv/cv-facts.md. Postal address: given by Sarp in chat 2026-12-03 (no apartment number, his choice).
 //
 // Open points for Sarp (not shown on the page):
 // - § 5 DDG asks for a way to reach you quickly and directly. Email alone may not be
@@ -26,7 +26,9 @@ export const impressum = {
       heading: "Information according to § 5 DDG",
       paragraphs: [
         "Sarp Türker",
-        { placeholder: "Postal address: street, number, postcode and city are added before the site goes public." },
+        "Köpenicker Str. 43",
+        "10179 Berlin",
+        "Germany",
       ],
     },
     {
@@ -56,7 +58,7 @@ export const privacy = {
       heading: "Who is responsible",
       paragraphs: [
         "Sarp Türker",
-        { placeholder: "Postal address: added before the site goes public." },
+        "Köpenicker Str. 43, 10179 Berlin, Germany",
         "Email: sarp.turker@hotmail.com",
       ],
     },

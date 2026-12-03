@@ -84,6 +84,10 @@ Digital Production, CIM M13, Prof. Marco Kuhn.
 - 2026-11-26, Sam: project pages show the real screenshot when there is one (Derimak, Santoro). No placeholders anymore: Auahi will never have screenshots (Sarp), so cards without one show a zoomed drawing of the project's own cluster (`ClusterMark zoom`).
 - 2026-11-26, Sam (Sarp: "decide something else"): the light pool replaces the reflective floor for good.
 
+- 2026-12-03, Sarp: the six case studies are okay (DRAFT marks removed in projects.ts).
+- 2026-12-03, Sarp: Impressum address = Köpenicker Str. 43, 10179 Berlin (no apartment number); in legal.ts.
+- 2026-12-03, Sarp: will buy the domain himself (sarpturker.de or sarptrk.com, both free on 2026-12-03); Sam connects it to Vercel after.
+
 ## Open questions for Sarp
 - Research done 2026-11-22: /root/career/cv/project-dossier.md (cv-facts corrected from it). Moodboard done: /root/university/digital-production/moodboard/ (board.png, cards/, miro-pack.zip, sources.md); Sarp pastes into Miro.
 - Project + hero copy APPROVED by Sarp 2026-11-22 (src/content/projects.ts + site.ts). Auahi/Santoro/Minecraft conflicts resolved by Sarp (see cv-facts.md).

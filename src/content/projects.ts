@@ -4,11 +4,12 @@
 // Change wording only with his OK. 2026-11-26: Origins dated by year instead of age (his note: "since 13" read unprofessional).
 // Order = the order things happened (oldest first), so the cable on the home page tells the story from 2017 to now.
 // 2026-11-26 (Sarp chose "B": the home page is the trailer, the project page the depth): the card shows tagline + outcome,
-// the project page shows the case study (or the summary until a project has one). Every `outcome` and the Santoro
-// `caseStudy` are DRAFTS taken from the approved summaries, cv-facts and project-dossier.md: Sarp reviews them.
+// the project page shows the case study (or the summary until a project has one). Outcomes and case studies were
+// drafted from the approved summaries, cv-facts and project-dossier.md.
 // 2026-11-26 (Sarp: "do it for the others and add more projects, Minecraft etc."): Origins split into the Discord bots
 // and its own Minecraft project; every project now has a case study and a picture. The pictures for Minecraft, Auahi
-// and Sam are diagrams/charts drawn for the site (no screenshots of chats, people or private servers). All DRAFT.
+// and Sam are diagrams/charts drawn for the site (no screenshots of chats, people or private servers).
+// APPROVED 2026-12-03: Sarp read the case studies and said they are okay.
 
 import type { StaticImageData } from "next/image";
 import auahiMembers from "./media/auahi-members.webp";
