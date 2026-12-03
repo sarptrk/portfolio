@@ -58,6 +58,68 @@ function lengthAtY(samples: Sample[], y: number) {
   return a.length + (b.length - a.length) * t;
 }
 
+// The card boxes and the node centres, in pixels from the map's top edge.
+function measureStops(stops: HTMLElement[], mapTop: number) {
+  const cards = stops.map((stop) => {
+    const rect = stop.getBoundingClientRect();
+    return { top: rect.top - mapTop, bottom: rect.bottom - mapTop };
+  });
+  const nodeYs = stops.map((stop) => {
+    const node = stop.querySelector<HTMLElement>("[data-cable-node]");
+    const rect = (node ?? stop).getBoundingClientRect();
+    return rect.top + rect.height / 2 - mapTop;
+  });
+  return { cards, nodeYs };
+}
+
+// Sizes the SVG, draws the path into both layers, and returns its total length.
+function drawCable(
+  svg: SVGSVGElement,
+  route: SVGPathElement,
+  lit: SVGPathElement,
+  x: number,
+  nodeYs: number[],
+  cards: { top: number; bottom: number }[],
+  width: number,
+  height: number,
+) {
+  svg.setAttribute("width", String(width));
+  svg.setAttribute("height", String(height));
+  const d = buildPath(x, nodeYs, cards, width);
+  route.setAttribute("d", d);
+  lit.setAttribute("d", d);
+  return lit.getTotalLength();
+}
+
+// Samples the path every few pixels, so a screen height can be turned into a cable length.
+function sampleCable(lit: SVGPathElement, total: number) {
+  const samples: Sample[] = [];
+  for (let length = 0; length <= total; length += 4) {
+    samples.push({ y: lit.getPointAtLength(length).y, length });
+  }
+  samples.push({ y: lit.getPointAtLength(total).y, length: total });
+  return samples;
+}
+
+// Lights the cable down to `length` and moves the blue tip to its end.
+function drawTip(lit: SVGPathElement, tip: SVGGElement, total: number, length: number, still: boolean) {
+  lit.style.strokeDashoffset = `${total - length}`;
+  const point = lit.getPointAtLength(length);
+  tip.setAttribute("transform", `translate(${point.x} ${point.y})`);
+  tip.style.opacity = !still && length > 0 && length < total ? "1" : "0";
+}
+
+// Marks every project the cable has reached; the last one is the current project.
+function markReached(stops: HTMLElement[], nodeYs: number[], lineY: number, still: boolean) {
+  let current = -1;
+  stops.forEach((stop, i) => {
+    const reached = still || nodeYs[i] <= lineY;
+    stop.toggleAttribute("data-reached", reached);
+    if (reached) current = i;
+  });
+  stops.forEach((stop, i) => stop.toggleAttribute("data-current", i === current));
+}
+
 type Props = { projects: Project[] };
 
 export function CableMap({ projects }: Props) {
@@ -82,39 +144,7 @@ export function CableMap({ projects }: Props) {
     let nodeYs: number[] = [];
     let frame = 0;
 
-    // Measure the cards, draw the path, and sample it every few pixels. Runs again on every resize.
-    const measure = () => {
-      const box = map.getBoundingClientRect();
-      const isPhone = !window.matchMedia("(min-width: 48rem)").matches; // the same switch as Tailwind's md:
-      const x = isPhone ? NODE_X.phone : NODE_X.desktop;
-      const cards = stops.map((stop) => {
-        const rect = stop.getBoundingClientRect();
-        return { top: rect.top - box.top, bottom: rect.bottom - box.top };
-      });
-      nodeYs = stops.map((stop) => {
-        const node = stop.querySelector<HTMLElement>("[data-cable-node]");
-        const rect = (node ?? stop).getBoundingClientRect();
-        return rect.top + rect.height / 2 - box.top;
-      });
-
-      svg.setAttribute("width", String(box.width));
-      svg.setAttribute("height", String(box.height));
-      const d = buildPath(x, nodeYs, cards, box.width);
-      route.setAttribute("d", d);
-      lit.setAttribute("d", d);
-
-      total = lit.getTotalLength();
-      lit.style.strokeDasharray = `${total}`;
-      samples = [];
-      for (let length = 0; length <= total; length += 4) {
-        samples.push({ y: lit.getPointAtLength(length).y, length });
-      }
-      samples.push({ y: lit.getPointAtLength(total).y, length: total });
-      map.setAttribute("data-cable-armed", "");
-      update();
-    };
-
-    // Light the cable down to the draw line and mark which projects it has reached.
+    // Applies the current scroll position: lights the cable and marks the reached projects.
     const update = () => {
       frame = 0;
       if (samples.length === 0) return;
@@ -122,21 +152,26 @@ export function CableMap({ projects }: Props) {
       const lineY = window.innerHeight * DRAW_LINE - box.top;
       const still = reducedMotion.matches;
       const length = still ? total : lengthAtY(samples, lineY);
-
-      lit.style.strokeDashoffset = `${total - length}`;
-      const point = lit.getPointAtLength(length);
-      tip.setAttribute("transform", `translate(${point.x} ${point.y})`);
-      tip.style.opacity = !still && length > 0 && length < total ? "1" : "0";
-
-      let current = -1;
-      stops.forEach((stop, i) => {
-        const reached = still || nodeYs[i] <= lineY;
-        stop.toggleAttribute("data-reached", reached);
-        if (reached) current = i;
-      });
-      stops.forEach((stop, i) => stop.toggleAttribute("data-current", i === current));
+      drawTip(lit, tip, total, length, still);
+      markReached(stops, nodeYs, lineY, still);
     };
 
+    // Measures the cards, redraws the path, samples it, then updates once. Runs again on every resize.
+    const measure = () => {
+      const box = map.getBoundingClientRect();
+      const isPhone = !window.matchMedia("(min-width: 48rem)").matches; // the same switch as Tailwind's md:
+      const x = isPhone ? NODE_X.phone : NODE_X.desktop;
+      const measured = measureStops(stops, box.top);
+      nodeYs = measured.nodeYs;
+
+      total = drawCable(svg, route, lit, x, measured.nodeYs, measured.cards, box.width, box.height);
+      lit.style.strokeDasharray = `${total}`;
+      samples = sampleCable(lit, total);
+      map.setAttribute("data-cable-armed", "");
+      update();
+    };
+
+    // Coalesces scroll events into at most one update per animation frame.
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
