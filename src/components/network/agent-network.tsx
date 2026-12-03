@@ -23,8 +23,12 @@ import { PatchCable, makeCableCurve } from "./patch-cable";
 
 const PULSE_GAP = 3.2; // seconds of calm between two pulses
 const PULSE_SPEED = 2.6; // world units per second along the cable
+const PULSE_CABLE_STEP = 7; // step through the cable list; not +1, so pulses do not walk in order
 const TRAIL_LENGTH = 0.18; // share of the cable the light streak covers
 const FLOOR_STRENGTH = 0.22; // how bright the pool of light on the floor is when the network is fully lit
+const QUIET_SNAP = 0.0005; // stop easing when this close to the target
+const STILL_EPSILON = 0.001; // below this, a quiet/breathing value counts as zero
+const CAMERA_LIFT = 0.14; // camera height above the target, as a share of its distance
 
 // Scratch vectors reused every frame: the render loop must not create new objects.
 const LOOK_AT = new THREE.Vector3();
@@ -123,7 +127,7 @@ export function AgentNetwork({ isPhone, reducedMotion }: AgentNetworkProps) {
     // 1. Ease towards the scroll value. damp() is frame-rate independent and starts from the
     //    current value, so a new scroll simply redirects the motion. Reduced motion: jump straight there.
     const next = reducedMotion ? s.quietTarget : THREE.MathUtils.damp(s.quiet, s.quietTarget, 4.5, delta);
-    s.quiet = Math.abs(next - s.quietTarget) < 0.0005 ? s.quietTarget : next;
+    s.quiet = Math.abs(next - s.quietTarget) < QUIET_SNAP ? s.quietTarget : next;
     if (s.quiet !== s.quietTarget) stillMoving = true;
     const quiet = s.quiet;
 
@@ -135,7 +139,7 @@ export function AgentNetwork({ isPhone, reducedMotion }: AgentNetworkProps) {
     LOOK_AT.set(...framing.target);
     if (isPhone) LOOK_AT.y -= framing.offset * visibleHeight;
     else LOOK_AT.x -= framing.offset * visibleWidth;
-    camera.position.set(LOOK_AT.x, LOOK_AT.y + framing.distance * 0.14, LOOK_AT.z + framing.distance);
+    camera.position.set(LOOK_AT.x, LOOK_AT.y + framing.distance * CAMERA_LIFT, LOOK_AT.z + framing.distance);
     camera.lookAt(LOOK_AT);
     if (state.scene.fog instanceof THREE.Fog) {
       state.scene.fog.near = framing.distance - 2.5;
@@ -148,7 +152,7 @@ export function AgentNetwork({ isPhone, reducedMotion }: AgentNetworkProps) {
       groupRef.current.position.y = Math.sin((now * Math.PI * 2) / 9) * 0.07 * breathing;
       groupRef.current.rotation.y = Math.sin((now * Math.PI * 2) / 18) * 0.05 * breathing;
     }
-    if (breathing > 0.001) stillMoving = true;
+    if (breathing > STILL_EPSILON) stillMoving = true;
 
     // 4. Brightness. (three.js materials are meant to be changed in place every frame;
     //    that is how R3F animates without re-rendering React.)
@@ -158,10 +162,10 @@ export function AgentNetwork({ isPhone, reducedMotion }: AgentNetworkProps) {
 
     // 5. The light pulse: agents talk every few seconds, one cable at a time, in the hero only.
     if (s.ledFlash.length !== network.nodes.length) s.ledFlash = network.nodes.map(() => 0);
-    if (quiet > 0.001) s.pulse = null; // leaving the hero cancels it
-    const inHero = quiet < 0.001;
+    if (quiet > STILL_EPSILON) s.pulse = null; // leaving the hero cancels it
+    const inHero = quiet < STILL_EPSILON;
     if (!s.pulse && !reducedMotion && inHero && now >= s.nextPulseAt) {
-      const cable = (s.lastPulseCable + 7) % network.cables.length; // jump around, don't walk in order
+      const cable = (s.lastPulseCable + PULSE_CABLE_STEP) % network.cables.length;
       s.pulse = { cable, startedAt: now, duration: Math.max(0.9, curves[cable].getLength() / PULSE_SPEED) };
       s.ledFlash[network.cables[cable].from] = 1; // the sending agent lights up
       s.lastPulseCable = cable;
