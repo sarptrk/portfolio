@@ -9,7 +9,7 @@ Last updated: 2026-12-08
 
 ## The assignment (full brief: `/root/university/digital-production/brief.md`)
 Digital Production, CIM M13, Prof. Marco Kuhn.
-- **Hand-in (Kuhn on Teams, 2026-12-08): email marco.kuhn@srh-hochschulen.de by Tue 15 Dec 23:59, subject "M13 Portfolio – [First name Last name]":** (1) source code as a ZIP of the project folder / GitHub repo; (2) short documentation, max. 1 page, PDF: concept and target audience, the Miro moodboard link, the tools used incl. AI tools and what for, one paragraph on the process (first idea and moodboard to finished site), a few notes on what he learned. Course-side details: `/root/university/digital-production/plan.md`.
+- **Hand-in (Kuhn on Teams, 2026-12-08): email marco.kuhn@srh-hochschulen.de by Tue 15 Dec 23:59, subject "M13 Portfolio – [First name Last name]":** (1) source code as a ZIP of the project folder / GitHub repo; (2) short documentation, max. 1 page, PDF: concept and target audience, the Miro moodboard link (Kuhn OK'd the PNG in the ZIP instead, Sarp 2026-12-08), the tools used incl. AI tools and what for, one paragraph on the process (first idea and moodboard to finished site), a few notes on what he learned. Course-side details: `/root/university/digital-production/plan.md`.
 - **Present: Wed 16 Dec, 5 min with live demo** (1 min story, 3 min demo, 1 min process & AI; 30-s backup screen recording).
 - Mentoring with individual feedback: 25 Nov, 2 Dec.
 - Graded on: technical (desktop + phone), usability, complexity & scope (pages, features, interactions), aesthetics that match his moodboard, demo + README.
@@ -91,6 +91,7 @@ Digital Production, CIM M13, Prof. Marco Kuhn.
 - 2026-12-08, Sarp: the cable order stays as it is (by when each project ended, so Santoro 2024–2026 follows Auahi 2025). The "oldest first" comment in `projects.ts:5` and the GLOSSARY were reworded instead of moving Santoro, so the walkthrough guide's line numbers stay put.
 - 2026-12-08, Sarp: the process shots and a copy of the moodboard live in the repo (`docs/process/`, `docs/moodboard/` = `board.png` + `sources.md`) so the hand-in ZIP carries them. They are third-party references for a private course board: review `docs/moodboard/` before the repo is ever made public.
 - 2026-12-08, Sarp: no deck (presentation = live site + /process) and no custom domain; both Kanban cards closed.
+- 2026-12-08, Sarp: no Miro. Kuhn accepts the moodboard as a PNG in the ZIP (`docs/moodboard/board.png`, same file as `miro-pack.zip`'s board). README TODO removed, Miro card closed. The 1-page PDF's "What I learned" is worded in Sarp's voice at his request.
 
 ## Open questions for Sarp
 - Research done 2026-11-22: /root/career/cv/project-dossier.md (cv-facts corrected from it). Moodboard done: /root/university/digital-production/moodboard/ (board.png, cards/, miro-pack.zip, sources.md); Sarp pastes into Miro.
@@ -101,7 +102,7 @@ Digital Production, CIM M13, Prof. Marco Kuhn.
 
 ## Next steps
 ### RESUME HERE (written 2026-12-08)
-Site live and approved; code unchanged since `2cb34da` apart from comments. Course finish list (Sam + Sarp) is in `/root/university/digital-production/plan.md` → "Finish list". Open: Miro link from Sarp (README `[TODO]` + the 1-page PDF), the 1-page PDF (`/root/university/digital-production/handin/`), walkthrough 9–10 Dec, full check on a real phone, fresh-eyes review, freeze 13 Dec (backup recording, README final: flip the "I go through every file" line once the walkthrough is done), ZIP + email by 15 Dec 23:59. Left on purpose until after the walkthrough: unused `--color-line` token in `globals.css` (removing it shifts the guide's `globals.css` line refs) and the stale `docs/plan-home-v2.md` body (historical plan).
+Site live and approved; code unchanged since `2cb34da` apart from comments. Course finish list (Sam + Sarp) is in `/root/university/digital-production/plan.md` → "Finish list". Open: the 1-page PDF (`/root/university/digital-production/handin/`; only the walkthrough line is still a TODO), walkthrough 9–10 Dec, full check on a real phone, fresh-eyes review, freeze 13 Dec (backup recording, README final: flip the "I go through every file" line once the walkthrough is done), ZIP + email by 15 Dec 23:59. Left on purpose until after the walkthrough: unused `--color-line` token in `globals.css` (removing it shifts the guide's `globals.css` line refs) and the stale `docs/plan-home-v2.md` body (historical plan).
 
 ### Older resume note (written 2026-11-26, home v2 merged to main)
 Home v2 steps 1-5 of `docs/plan-home-v2.md` are built, one commit per step, each with a READY Vercel preview, plus a review-fix commit (reviewer subagent, GPT route). Sarp answered the OK list on 2026-11-26 and said yes to the merge: `work-cable-map` is fast-forwarded into `main` (production builds stay cancelled by vercel.json; the live preview is still `main:preview`, not pushed by Sam).

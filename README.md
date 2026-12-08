@@ -3,7 +3,7 @@
 **I build games, tools and AI agents.** This is my portfolio site: who I am, six projects from 2017 to now, and how to reach me.
 
 - Live: https://sarpturker.vercel.app
-- Moodboard: [TODO: Miro link]. A copy of the board is in this repo: `docs/moodboard/board.png` (17 cards), with every source and licence in `docs/moodboard/sources.md`.
+- Moodboard: `docs/moodboard/board.png` (17 cards). Prof. Kuhn said a PNG is fine instead of a Miro link. Every source and licence is in `docs/moodboard/sources.md`.
 - Course: Digital Production (CIM M13), Prof. Marco Kuhn, SRH Berlin, winter term 2026/27
 
 ## Concept and audience
