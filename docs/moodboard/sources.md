@@ -2,6 +2,8 @@
 
 Sarp Türker · Digital Production (SRH Berlin, WiSe 2026/27) · moodboard v1 · built 2026-11-22
 
+This repo keeps only this list. The board image (`board.png`) goes to Prof. Kuhn in the hand-in ZIP and is not published here, because 11 of its cards are screenshots of other people's sites. The files listed under "Files" live in Sarp's course folder.
+
 **Adjectives:** alive · precise · cinematic
 
 **Accent decision (2026-11-22):** Sarp chose **A, signal blue `#3D8BFF`**. B signal orange `#FF6B2C` and C phosphor green `#5CFF8A` stay on the colour card, dimmed, as "considered". Blue is the board's only accent (section and label marks); on the site it appears only as light on cables and in small labels, never as fills.

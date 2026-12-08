@@ -2,14 +2,15 @@
 
 Read `STATUS.md` (state, decisions, next step) before acting. Workspace-wide rules load from SOUL.md.
 
-**Autonomy: 3.** Edit, test, commit and push to the private repo `github.com/sarptrk/portfolio` without asking.
-**Still needs Sarp's yes:** the first Vercel production deploy, buying or connecting a domain, making the repo public, and anything that costs money (paid plans, fonts, 3D models, assets).
+**Autonomy: 3.** Edit, test, commit and push to the repo `github.com/sarptrk/portfolio` (public since 2026-12-08) without asking.
+**Still needs Sarp's yes:** buying or connecting a domain, and anything that costs money (paid plans, fonts, 3D models, assets).
 **Fail closed:** if `STATUS.md` disagrees with git, the repo or the live site, change nothing and ask.
 
 ## Stack
 Next.js 16 (App Router, `src/`, TypeScript), React 19, Tailwind 4, three.js via `@react-three/fiber` + `drei`. Static site, no backend, hosted on Vercel.
 
 ## Rules
+- The repo is public: everything committed, including history, is visible to anyone. No secrets, no other people's contact details, no third-party images beyond what the live site already shows.
 - Every claim about Sarp (roles, dates, numbers, links) traces to `/root/career/cv/cv-facts.md` or something he said in chat. Never invent clients, metrics or links.
 - All site text lives in `src/content/`. Components hold no copy.
 - The 3D layer is client-only, lazy-loaded, has a static fallback, and respects `prefers-reduced-motion`. Text stays readable and the page usable without WebGL.

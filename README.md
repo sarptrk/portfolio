@@ -3,7 +3,7 @@
 **I build games, tools and AI agents.** This is my portfolio site: who I am, six projects from 2017 to now, and how to reach me.
 
 - Live: https://sarpturker.vercel.app
-- Moodboard: `docs/moodboard/board.png` (17 cards). Prof. Kuhn said a PNG is fine instead of a Miro link. Every source and licence is in `docs/moodboard/sources.md`.
+- Moodboard: in my hand-in ZIP as `moodboard.png` (17 cards). Prof. Kuhn said a PNG is fine instead of a Miro link. It's not in this repo because 11 of the cards are screenshots of other people's sites. Every source and licence is listed in `docs/moodboard/sources.md`.
 - Course: Digital Production (CIM M13), Prof. Marco Kuhn, SRH Berlin, winter term 2026/27
 
 ## Concept and audience
@@ -176,7 +176,7 @@ The course rule is "designed by you, built with AI, understood line by line". Th
 
 - Impressum and privacy policy: `/impressum`, `/privacy` (footer of every page).
 - Fonts: Geist and Geist Mono by Vercel, SIL Open Font License 1.1, self-hosted.
-- Images: my own portrait; screenshots of my own projects (Derimak, my family's company, cropped so no company phone or email shows; Santoro, my own platform, run locally on its demo data); diagrams and charts drawn for this site. Moodboard references are used only on the private moodboard.
+- Images: my own portrait; screenshots of my own projects (Derimak, my family's company, cropped so no company phone or email shows; Santoro, my own platform, run locally on its demo data); diagrams and charts drawn for this site. Moodboard references are used only on the moodboard, which is not in this repo.
 - Code libraries: Next.js, React, three.js, @react-three/fiber, drei (MIT licence).
 
 ## Repo map
@@ -187,7 +187,7 @@ src/components/   UI; network/ = the 3D hero, home/ = home sections
 src/content/      every word on the site, plus project images
 docs/adr/         short records of the big design decisions
 docs/process/     my sketch and process shots
-docs/moodboard/   a copy of the moodboard and its sources
+docs/moodboard/   the moodboard's sources (the board itself is in the hand-in ZIP)
 docs/audits/      the docs-vs-code audit
 STATUS.md         dated decision log and state
 AGENTS.md         rules for the AI agent working in this repo
