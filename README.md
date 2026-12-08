@@ -159,6 +159,7 @@ The course rule is "designed by you, built with AI, understood line by line". Th
 | Sam, my own agent (Hermes Agent by Nous Research, Anthropic Claude Opus and Sonnet for the build) | most of the code: the routes in `src/app/`, the 3D hero in `src/components/network/`, the cable map, the build and the browser checks |
 | DeepSeek models | part of the code, and second opinions on diffs |
 | OpenAI GPT through Codex, and DeepSeek again | code and design reviews in November |
+| SubQ Savant (a long-context model) | read-only audits: the code walkthrough guide against the code (3 Dec) and these docs against the code (7 Dec, `docs/audits/`) |
 | Self-hosted Honcho | Sam's memory, running on my own server |
 
 **The AI did:** wrote most of the code, ran `npm run lint`, `npm run build` and the browser checks at 1440 px and 390 px, drafted the interface copy, laid out the moodboard, drew the pictures that are not screenshots, and wrote the first draft of this README.
@@ -185,7 +186,9 @@ src/app/          routes (one folder per page)
 src/components/   UI; network/ = the 3D hero, home/ = home sections
 src/content/      every word on the site, plus project images
 docs/adr/         short records of the big design decisions
-docs/process/     my sketch and process material
+docs/process/     my sketch and process shots
+docs/moodboard/   a copy of the moodboard and its sources
+docs/audits/      the docs-vs-code audit
 STATUS.md         dated decision log and state
 AGENTS.md         rules for the AI agent working in this repo
 ```
