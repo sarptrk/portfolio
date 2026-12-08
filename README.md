@@ -12,7 +12,7 @@
 
 **What they should think after one minute:** this person has been building real things since 2017, and he builds with AI the way a lead works with a team.
 
-**The idea:** the first screen is a living network of agents. Small modules are joined by cables, and every few seconds a pulse of light runs along one cable: two agents talking. That is literally what my newest project does, and it turns the headline into a picture. Further down, one cable runs down the page and connects my projects in the order they happened, so the site tells my story from my first Discord bot to the AI agent that runs on my server.
+**The idea:** the first screen is a living network of agents. Small modules are joined by cables, and every few seconds a pulse of light runs along one cable: two agents talking. That is literally what my newest project does, and it turns the headline into a picture. Further down, one cable runs down the page and connects my projects from 2017 to now, so the site tells my story from my first Discord bot to the AI agent that runs on my server.
 
 **Three adjectives from the moodboard:** alive · precise · cinematic.
 
