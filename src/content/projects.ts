@@ -2,7 +2,7 @@
 // (details and sources: /root/career/cv/project-dossier.md).
 // APPROVED by Sarp 2026-11-22. Santoro corrected 2026-11-23 from his own answer (30% hand-written, 70% Claude Code under his direction).
 // Change wording only with his OK. 2026-11-26: Origins dated by year instead of age (his note: "since 13" read unprofessional).
-// Order = the order things happened (oldest first), so the cable on the home page tells the story from 2017 to now.
+// Order = by when each project ended (oldest first), so the cable tells the story from 2017 to now; Santoro (2024 – 2026) sits after Auahi (2025) because it ran longer.
 // 2026-11-26 (Sarp chose "B": the home page is the trailer, the project page the depth): the card shows tagline + outcome,
 // the project page shows the case study (or the summary until a project has one). Outcomes and case studies were
 // drafted from the approved summaries, cv-facts and project-dossier.md.

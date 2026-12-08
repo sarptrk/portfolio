@@ -1,0 +1,134 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  /* Home v2 wireframe (plan of 2026-11-26). The page blocks use the site's own colours; labels use the chat theme. */
+  .wrap { display: grid; gap: 10px; max-width: 760px; }
+  .row { display: grid; grid-template-columns: 92px 1fr; gap: 14px; align-items: start; }
+  .tag { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-foreground); padding-top: 10px; line-height: 1.35; }
+  .tag b { display: block; color: var(--foreground); font-size: 12px; letter-spacing: .02em; text-transform: none; margin-bottom: 2px; }
+  .new { color: var(--accent); }
+  .blk { border-radius: 14px; padding: 18px 20px; position: relative; overflow: hidden; font-family: inherit; }
+  .dark { background: #0b0b0c; color: #f5f5f7; border: 1px solid rgb(255 255 255 / .08); }
+  .light { background: #f5f5f7; color: #1d1d1f; border: 1px solid rgb(0 0 0 / .06); }
+  .lbl { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; opacity: .55; }
+  .h1 { font-size: clamp(18px, 3.2vw, 26px); font-weight: 600; letter-spacing: -.02em; margin: 6px 0 4px; max-width: 60%; }
+  .blue { color: #3d8bff; }
+  .p { font-size: 12px; opacity: .6; }
+  .btns { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
+  .btn { font-size: 11px; padding: 6px 12px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .2); }
+  .btn.fill { background: #f5f5f7; color: #0b0b0c; border-color: #f5f5f7; }
+  .time { font-size: 11px; opacity: .55; margin-left: 6px; }
+  .net { position: absolute; right: 0; top: 0; width: 42%; height: 100%; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+  .card { background: #161618; border: 1px solid rgb(255 255 255 / .07); border-radius: 10px; padding: 10px; }
+  .card h4 { margin: 0 0 4px; font-size: 13px; font-weight: 600; }
+  .card p { margin: 0 0 8px; font-size: 10.5px; opacity: .6; line-height: 1.35; }
+  .chip { display: inline-flex; align-items: center; gap: 4px; font-size: 9.5px; padding: 2px 7px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .12); margin: 0 3px 3px 0; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+  .map { margin-top: 10px; padding-left: 30px; }
+  .stop { display: grid; grid-template-columns: 1fr 1.1fr; gap: 8px; border-radius: 10px; padding: 8px; border: 1px solid rgb(255 255 255 / .07); background: #161618; position: relative; }
+  .stop::before { content: ""; position: absolute; left: -22px; top: -12px; bottom: -1px; width: 1.5px; background: rgb(245 245 247 / .45); }
+  .stop .node { position: absolute; left: -26.5px; top: 14px; width: 10px; height: 10px; border-radius: 50%; }
+  .swing { display: block; height: 34px; margin-left: -22px; width: calc(100% + 22px); }
+  .stop .shot { border-radius: 6px; min-height: 46px; }
+  .stop h4 { margin: 2px 0; font-size: 12px; }
+  .stop .p { font-size: 10px; }
+  .stop.sam { background: #f5f5f7; color: #1d1d1f; }
+  .kit { font-size: 10.5px; }
+  .kit b { display: block; font-size: 10px; opacity: .55; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; font-weight: 500; }
+  .about { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; }
+  .face { width: 64px; height: 80px; border-radius: 10px; background: linear-gradient(#cfcfd4, #9a9aa0); }
+  .btnl { font-size: 11px; padding: 6px 12px; border-radius: 999px; border: 1px solid rgb(0 0 0 / .18); display: inline-block; margin-top: 8px; }
+  @media (max-width: 560px) {
+    .row { grid-template-columns: 1fr; gap: 4px; }
+    .tag { padding-top: 0; }
+    .grid3, .grid4 { grid-template-columns: 1fr 1fr; }
+    .h1 { max-width: 100%; }
+    .net { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="row">
+    <div class="tag"><b>1 · Hero</b><span class="new">+ buttons, time</span><br>+ polish</div>
+    <div class="blk dark">
+      <svg class="net" viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g stroke="rgb(255 255 255 / .18)" stroke-width=".8" fill="none">
+          <path d="M40 30 L90 55 L150 25 M90 55 L120 95 L175 80 M150 25 L175 80 M60 90 L90 55"/>
+        </g>
+        <path d="M90 55 L120 95" stroke="#3d8bff" stroke-width="1.6"/>
+        <g fill="#f5f5f7"><circle cx="40" cy="30" r="2.2"/><circle cx="90" cy="55" r="3"/><circle cx="150" cy="25" r="2.2"/><circle cx="120" cy="95" r="2.5"/><circle cx="175" cy="80" r="2.2"/><circle cx="60" cy="90" r="2"/></g>
+      </svg>
+      <div class="lbl">Developer &amp; creative technologist · Games, AI &amp; automation</div>
+      <div class="h1">I build games, tools and AI <span class="blue">agents.</span></div>
+      <div class="p">Self-taught since 13, starting with Discord bots.</div>
+      <div class="btns"><span class="btn fill">See my work ↓</span><span class="btn">Get in touch</span><span class="time">Berlin · 14:32</span></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="tag"><b>2 · Lanes</b><span class="new">new</span><br>the headline, unpacked</div>
+    <div class="blk dark">
+      <div class="grid3">
+        <div class="card"><h4>Games</h4><p>Roblox games and a Minecraft network: code, economy and live events.</p>
+          <span class="chip"><i class="dot" style="background:#e0a24a"></i>Origins</span><span class="chip"><i class="dot" style="background:#66b48a"></i>Auahi</span><span class="chip"><i class="dot" style="background:#e8705a"></i>Santoro</span></div>
+        <div class="card"><h4>Tools</h4><p>Discord bots, a staff platform for a Roblox game, my family company's website.</p>
+          <span class="chip"><i class="dot" style="background:#e0a24a"></i>Origins</span><span class="chip"><i class="dot" style="background:#e8705a"></i>Santoro</span><span class="chip"><i class="dot" style="background:#c4946a"></i>Derimak</span></div>
+        <div class="card"><h4>AI agents</h4><p>Agents that do real work. Mine runs around the clock on my own server.</p>
+          <span class="chip"><i class="dot" style="background:#f5f5f7"></i>Sam</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="tag"><b>3 · Work</b>cable map<br>built · gaps tighter</div>
+    <div class="blk dark">
+      <div class="lbl">Work</div>
+      <div class="map">
+        <div class="stop"><i class="node" style="background:#e0a24a;box-shadow:0 0 8px #e0a24a88"></i><div><div class="lbl" style="color:#e0a24a;opacity:1">2017 – 2022</div><h4>Origins</h4><div class="p">Discord bots, then a Minecraft network.</div></div><div class="shot" style="background:radial-gradient(circle at 50% 0,#e0a24a44,#0b0b0c)"></div></div>
+        <div style="position:relative"><i aria-hidden="true" style="position:absolute;left:calc(50% - 15px);top:13px;width:8px;height:8px;border-radius:50%;background:#3d8bff;box-shadow:0 0 8px 2px #3d8bff66"></i><svg class="swing" viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0.75 0 C0.75 12 200 8 200 17 C200 26 0.75 22 0.75 34" fill="none" stroke="rgb(245 245 247 / .45)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg></div>
+        <div class="stop"><i class="node" style="background:#66b48a"></i><div><div class="lbl" style="color:#66b48a;opacity:1">Jan – Aug 2025</div><h4>Auahi</h4><div class="p">Bought a Roblox game, revamped it, sold it.</div></div><div class="shot" style="background:radial-gradient(circle at 50% 0,#66b48a44,#0b0b0c)"></div></div>
+        <div class="p" style="text-align:center;margin-top:12px">… Santoro · Derimak · Sam (light card)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="tag"><b>4 · Toolkit</b><span class="new">new</span><br>text chips, no logos</div>
+    <div class="blk dark">
+      <div class="grid4 kit">
+        <div><b>AI</b>LLM agents · multi-model workflows · local LLMs · automation</div>
+        <div><b>Development</b>TypeScript · React · Next.js · Node.js · MongoDB · Docker · Linux</div>
+        <div><b>Games</b>Roblox Studio · Lua/Luau · game economy · live events</div>
+        <div><b>Product</b>Product ownership · roadmapping · Figma</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="tag"><b>5 · About</b><span class="new">goes light</span><br>portrait</div>
+    <div class="blk light about">
+      <div class="face" aria-hidden="true"></div>
+      <div><div style="font-weight:600;font-size:15px">From Discord bots to AI agents.</div>
+        <div class="p" style="opacity:.7">I taught myself to code at 13 … I study Creative Industries Management at SRH Berlin.</div>
+        <div class="p" style="opacity:.7;margin-top:4px">Turkish · English C1 · German B1</div>
+        <span class="btnl">More about me →</span></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="tag"><b>6 · Contact</b><span class="new">goes light</span></div>
+    <div class="blk light">
+      <div style="font-weight:600;font-size:15px">Say hello.</div>
+      <div class="p" style="opacity:.7">Email · GitHub · LinkedIn</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -23,11 +23,11 @@ _Avoid_: skills grid (a project's own list of tools is its **stack**)
 ## Visual language
 
 **Hero network**:
-The 3D network of nodes and cables on the first screen. It appears only there.
+The 3D network of nodes and cables on the first screen. It stays mounted behind the home page but settles, dims and is covered once you scroll past the hero (ADR 0003).
 _Avoid_: scene, background
 
 **Cable map**:
-The work section: one cable running down the page that connects the projects in the order they happened.
+The work section: one cable running down the page that connects the projects in order of when each one ended, oldest first.
 _Avoid_: timeline, chapters, stage
 
 **Stop**:
@@ -39,7 +39,7 @@ The dated list of Sarp's path on the About page: a straight line with a node per
 _Avoid_: cable map, history
 
 **Tone**:
-A project's own muted colour (Origins amber, Auahi green, Santoro tomato, Derimak tan, Sam lavender #a394f0). Never blue.
+A project's own muted colour (Origins amber, Minecraft olive, Auahi green, Santoro tomato, Derimak tan, Sam lavender #a394f0). Never blue.
 _Avoid_: theme, brand colour
 
 **Signal blue**:

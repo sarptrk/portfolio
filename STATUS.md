@@ -1,6 +1,6 @@
 # portfolio STATUS (read AGENTS.md first, then this)
 
-Last updated: 2026-12-03
+Last updated: 2026-12-08
 
 ## RESUME PROTOCOL
 1. Read `AGENTS.md` here (incl. the Next.js note), then this file top to bottom.
@@ -9,7 +9,8 @@ Last updated: 2026-12-03
 
 ## The assignment (full brief: `/root/university/digital-production/brief.md`)
 Digital Production, CIM M13, Prof. Marco Kuhn.
-- **Deadline: submit repo link or zip + URL on the evening of 15 Dec; 5-min presentation with live demo on 16 Dec** (1 min story, 3 min demo, 1 min process & AI; 30-s backup screen recording).
+- **Hand-in (Kuhn on Teams, 2026-12-08): email marco.kuhn@srh-hochschulen.de by Tue 15 Dec 23:59, subject "M13 Portfolio – [First name Last name]":** (1) source code as a ZIP of the project folder / GitHub repo; (2) short documentation, max. 1 page, PDF: concept and target audience, the Miro moodboard link, the tools used incl. AI tools and what for, one paragraph on the process (first idea and moodboard to finished site), a few notes on what he learned. Course-side details: `/root/university/digital-production/plan.md`.
+- **Present: Wed 16 Dec, 5 min with live demo** (1 min story, 3 min demo, 1 min process & AI; 30-s backup screen recording).
 - Mentoring with individual feedback: 25 Nov, 2 Dec.
 - Graded on: technical (desktop + phone), usability, complexity & scope (pages, features, interactions), aesthetics that match his moodboard, demo + README.
 - The README is graded: concept & audience, site structure, where AI helped and what Sarp decided himself, plus an AI declaration.
@@ -30,8 +31,8 @@ Digital Production, CIM M13, Prof. Marco Kuhn.
 - Six projects + case studies for all, 2026-11-26 (Sarp: "santoro case looks nice, do it for the others, add more projects, Minecraft etc."; "add a case study for Sam too, something to fill the image, nothing private"): Origins = Discord bots only (2017–2019); new `minecraft` project (2019–2022, name/Discord size/peak not published); every project has `caseStudy` + a picture. New pictures drawn for the site (sources in scratch `visuals/*.html`, rendered at 2400x1500): Minecraft network diagram, Auahi member chart (Wayback numbers), Sam wiring diagram + memory bake-off table; Derimak gets an old-theme "before" shot (audit screenshot, no contact data). `CLUSTER_COUNT` 5 → 6 (hero network + cluster marks, viewBox now computed). Observed Sam facts added to cv-facts. All new copy DRAFT. Home 6,887 px at 1440, 8,195 at 390. V6/Voriana stay as one /about timeline line (no material for a case study).
 - Dependencies (pinned exactly): three 0.187.0, @react-three/fiber 9.8.2, @react-three/drei 10.7.9, geist 1.9.2, @types/three 0.187.0 (dev).
 - Checks passed 2026-11-23: `npm run lint`, `npm run build`; browser at 1440×900 and 390×844 (all pages, home states, reduced motion, no-WebGL fallback). Captures: `/root/.hermes/cache/scratch/portfolio-v1/` (scratch, pruned after 24h idle).
-- Draft copy waiting for Sarp's approval: `src/content/ui.ts`, `about.ts`, `contact.ts`, `legal.ts`. Impressum/privacy postal address is a visible placeholder.
-- Private repo: github.com/sarptrk/portfolio. Vercel project `portfolio` in team sarps-projects00 (Hobby), Git-linked, previews only (see Decisions 2026-11-23). No production deploy. No domain.
+- All site copy is approved by Sarp (last: /process and /impressum, 2026-12-03). Impressum and privacy carry his real postal address (`legal.ts`).
+- Private repo: github.com/sarptrk/portfolio. Vercel project `portfolio` in team sarps-projects00 (Hobby), Git-linked. `main` deploys production to https://sarpturker.vercel.app (live since 2026-12-03; guard removed, see Log). No custom domain (Sarp, 2026-12-03).
 - The old base (2026-11-12, wireframe hero + placeholder sections) is archived as a git bundle: `/root/archive/2026-11-22-portfolio-old-base.bundle` (`git clone` it to look).
 
 ## Decisions
@@ -86,17 +87,23 @@ Digital Production, CIM M13, Prof. Marco Kuhn.
 
 - 2026-12-03, Sarp: the six case studies are okay (DRAFT marks removed in projects.ts).
 - 2026-12-03, Sarp: Impressum address = Köpenicker Str. 43, 10179 Berlin (no apartment number); in legal.ts.
-- 2026-12-03, Sarp: no domain for now, the site goes live on a free `*.vercel.app` address (sarpturker.de and sarptrk.com were both free on 2026-12-03, for later). Current production domain Vercel assigned: portfolio-gules-eight-vbi88y0mbq.vercel.app; proposed nicer free alias: sarpturker.vercel.app (needs his OK).
+- 2026-12-03, Sarp: no domain for now, the site goes live on a free `*.vercel.app` address (sarpturker.de and sarptrk.com were both free on 2026-12-03, for later). Current production domain Vercel assigned: portfolio-gules-eight-vbi88y0mbq.vercel.app; proposed nicer free alias: sarpturker.vercel.app (OK'd by Sarp and live since 2026-12-03).
+- 2026-12-08, Sarp: the cable order stays as it is (by when each project ended, so Santoro 2024–2026 follows Auahi 2025). The "oldest first" comment in `projects.ts:5` and the GLOSSARY were reworded instead of moving Santoro, so the walkthrough guide's line numbers stay put.
+- 2026-12-08, Sarp: the process shots and a copy of the moodboard live in the repo (`docs/process/`, `docs/moodboard/` = `board.png` + `sources.md`) so the hand-in ZIP carries them. They are third-party references for a private course board: review `docs/moodboard/` before the repo is ever made public.
+- 2026-12-08, Sarp: no deck (presentation = live site + /process) and no custom domain; both Kanban cards closed.
 
 ## Open questions for Sarp
 - Research done 2026-11-22: /root/career/cv/project-dossier.md (cv-facts corrected from it). Moodboard done: /root/university/digital-production/moodboard/ (board.png, cards/, miro-pack.zip, sources.md); Sarp pastes into Miro.
 - Project + hero copy APPROVED by Sarp 2026-11-22 (src/content/projects.ts + site.ts). Auahi/Santoro/Minecraft conflicts resolved by Sarp (see cv-facts.md).
 - Still open (2026-11-22): Derimak family OK before going public (Sarp: "I think so"); ~5k Minecraft Discord stays off the site unless provable.
 - Domain: sarpturker.com is taken until 2029. Free on 2026-11-10: sarpturker.de, .dev, .design, .net, .co, .me, .io. Buying needs his yes. Optional for the course.
-- Submission: repo link (the prof needs access: add him as collaborator = Sarp's yes) or a zip.
+- Submission: answered 2026-12-08 by Kuhn's Teams message: a ZIP of the project folder (no collaborator invite needed) plus a 1-page PDF, by email.
 
 ## Next steps
-### RESUME HERE (written 2026-11-26, home v2 merged to main)
+### RESUME HERE (written 2026-12-08)
+Site live and approved; code unchanged since `2cb34da` apart from comments. Course finish list (Sam + Sarp) is in `/root/university/digital-production/plan.md` → "Finish list". Open: Miro link from Sarp (README `[TODO]` + the 1-page PDF), the 1-page PDF (`/root/university/digital-production/handin/`), walkthrough 9–10 Dec, full check on a real phone, fresh-eyes review, freeze 13 Dec (backup recording, README final: flip the "I go through every file" line once the walkthrough is done), ZIP + email by 15 Dec 23:59. Left on purpose until after the walkthrough: unused `--color-line` token in `globals.css` (removing it shifts the guide's `globals.css` line refs) and the stale `docs/plan-home-v2.md` body (historical plan).
+
+### Older resume note (written 2026-11-26, home v2 merged to main)
 Home v2 steps 1-5 of `docs/plan-home-v2.md` are built, one commit per step, each with a READY Vercel preview, plus a review-fix commit (reviewer subagent, GPT route). Sarp answered the OK list on 2026-11-26 and said yes to the merge: `work-cable-map` is fast-forwarded into `main` (production builds stay cancelled by vercel.json; the live preview is still `main:preview`, not pushed by Sam).
 Sarp's answers 2026-11-26: (1) copy OK as is, including "Agents that do real work": DRAFT header removed from home.ts; (2) merge: yes; (3) Santoro screenshot taken by Sam from the public santororoblox.com hero (no cookie click, banner hidden for the shot); Auahi: no screenshots will come, so cards without a screenshot show a zoomed drawing of the project's own cluster and the dashed "Screenshot coming" placeholders are gone; (4) Impressum address: not now; (5) floor: Sam decides, the light pool stays; (6) Skills section added to /root/career/cv/cv-facts.md from CV v7.
 Commits: 8e9d360 (1: quiet-only scene), 1e35fe6 (2: hero buttons, Berlin time, polish), b75b619 (3: Lanes), 34e8a0a (4: light about + contact), eb0eb37 (5: tighter cable map), 6377d90 (review fixes).
@@ -135,13 +142,14 @@ Build plan once he says go: hero polish + stage/colour/light sections + /process
 5. Production deploy only after Sarp's yes (remove the ignoreCommand guard in vercel.json). Submit on 15 Dec.
 
 ## Log
+- 2026-12-08: docs truth pass from `docs/audits/2026-12-07-claims-vs-built.md`: STATUS State/Decisions, README (/contact form, project-page network map, reduced motion = 3D holds still, reduced transparency, moodboard + process paths), GLOSSARY (cable order, Minecraft olive, hero network wording), `projects.ts:5` comment. Process shots + moodboard copied into `docs/`. Kuhn's hand-in rules filed (State + plan.md). No rendered change.
 - 2026-12-03: /process "A still fallback" corrected with Sarp's yes: reduced motion keeps the 3D holding still; only no-WebGL gets the SVG (network-stage.tsx).
 - 2026-12-03: Sarp confirmed /process and /impressum are approved (DRAFT markers removed) and said yes to the privacy intro "no contact form that sends data to a server" (the /contact form is mailto only). Deck dropped: the presentation runs on the live site, /process covers the process minute.
 - 2026-12-03: stale comments fixed (work-section, layout OG file name, impressum "before public") and STATUS State lines 22-23 brought up to date, found by the walkthrough audit. Comment-only, lint + build green.
 - 2026-12-03: the production guard also lived in the Vercel project settings (Ignored Build Step); cleared via the Vercel MCP, so `main` now builds production.
 - 2026-12-03, Sarp: "go" for production. `vercel.json` (the ignoreCommand guard that skipped production builds) removed; `main` now deploys to https://sarpturker.vercel.app.
 - 2026-12-03, Sarp: the mailto contact form + email is enough for a personal portfolio (§ 5 DDG second channel: his call, not a company site). Web3Forms path removed so there is less code to explain.
-- 2026-12-03: Process added to the header nav (Sarp); nav tightened on phones so four links fit at 360 px. Contact form on /contact (Sarp: "contact form without backend"): mailto mode now; setting `contactForm.accessKey` (Web3Forms, needs Sarp to sign up) switches it to real delivery and adds the "Contact form" privacy section. Reason: § 5 DDG wants a second quick channel besides email; a mailto form is still email.
+- 2026-12-03: Process added to the header nav (Sarp); nav tightened on phones so four links fit at 360 px. Contact form on /contact (Sarp: "contact form without backend"): mailto mode now; setting `contactForm.accessKey` (Web3Forms, needs Sarp to sign up) switches it to real delivery and adds the "Contact form" privacy section. Reason: § 5 DDG wants a second quick channel besides email; a mailto form is still email. (Superseded the same day: Web3Forms path removed, mailto only; see the entry above.)
 - 2026-12-03: Sarp checked /privacy: approved. Notice date set to 3 Dec 2026. Impressum not yet read.
 - 2026-12-03: merged `cleanup` (§7 walkthrough spots: real 3D pause past the hero / hidden tab, named constants, one ACCENT constant in src/lib/accent.ts, cable-map effect split, `cacheComponents`/`partialPrefetching` removed so every route is fully static; side effect: the home 3D remounts on back-navigation) and `process-page` (/process, linked from footer + /about; copy DRAFT until Sarp reads it). Sam fixed two claims on /process (no 'skipped homework'/'pasted into Miro'; pause wording) and README 'sketch on paper' (it is a digital drawing). Checked: tsc, lint, build, /work/xyz 404, 1440 + 390 no sideways scroll. `metadataBase` set (sarpturker.vercel.app alias added). Production deploy still waits for Sarp's go.
 - 2026-12-03: `work-cable-map` fast-forwarded into `main` (ebe22ec; Structure B, six projects, case studies; copy still DRAFT until Sarp reads it); lint + build green. Kuhn's go-public docs read: Vercel is his "Path C". Finish list + Sarp's to-dos: `/root/university/digital-production/plan.md` → "Finish list". Build warning: `metadataBase` unset (set at go-live).

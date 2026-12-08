@@ -3,7 +3,7 @@
 **I build games, tools and AI agents.** This is my portfolio site: who I am, six projects from 2017 to now, and how to reach me.
 
 - Live: https://sarpturker.vercel.app
-- Moodboard: [TODO: Miro link]
+- Moodboard: [TODO: Miro link]. A copy of the board is in this repo: `docs/moodboard/board.png` (17 cards), with every source and licence in `docs/moodboard/sources.md`.
 - Course: Digital Production (CIM M13), Prof. Marco Kuhn, SRH Berlin, winter term 2026/27
 
 ## Concept and audience
@@ -37,7 +37,7 @@ The home page is the trailer; the subpages hold the depth. Every fact lives in o
 | `/` | Hero (3D network, headline, two buttons, Berlin local time) → **About** teaser (short text, portrait, CV download) → **What I build** (Games, Tools, AI agents, each linking to its projects) → **Work** (the cable map: six project cards on one cable, each with a tagline and one outcome line) → **Contact** |
 | `/work/[slug]` | One page per project (Origins, Minecraft network, Auahi, Santoro, Derimak, Sam): a case study (context → what I built → result), role, period, stack, an honest "who did what", a screenshot or a picture drawn for the page, a gallery where there is one, outbound links, previous/next |
 | `/about` | Portrait, intro, the origin timeline (2017 → now), toolkit, education, languages, CV download |
-| `/contact` | Email, GitHub, LinkedIn |
+| `/contact` | Email, GitHub, LinkedIn, and a contact form that opens your own mail app with the message filled in (mailto, nothing is sent to a server) |
 | `/process` | How this site was made: moodboard adjectives and colour, my sketch, v1 → v2, the dated decisions, how the 3D works |
 | `/impressum`, `/privacy` | Legal pages, linked in the footer of every page |
 | 404 | An unplugged patch cable with the last bit of blue light |
@@ -51,11 +51,14 @@ The home page is the trailer; the subpages hold the depth. Every fact lives in o
 - Live Berlin time in the hero
 - Previous/next between project pages (wraps around)
 - CV download (PDF, no phone number)
+- Contact form without a backend: name, email and message become a prefilled email in your own mail app
+- A small map of the network at the top of each project page, with that project's cluster lit
 - Keyboard: skip link, visible focus rings on everything you can click
 
 **Works for everyone**
 - **Phone:** own layout at 390 px. The network moves to the top with fewer modules; the cable runs down the left edge
-- **Reduced motion** (system setting): the 3D shows a still picture, the cable is drawn in full, nothing animates
+- **Reduced motion** (system setting): the 3D holds still (no pulses, no breathing), the cable is drawn in full, nothing animates
+- **Reduced transparency** (system setting): the frosted header turns solid
 - **No WebGL:** a still SVG drawing of the same network, built from the same data. All text works without the 3D
 - **Battery:** the 3D only draws a new frame when something moves, and stops once you scroll past the hero or switch tabs
 
@@ -88,7 +91,25 @@ npm run start   # serves the build locally
 6. **v3** (26 Nov): me first, then the projects; the home page became a trailer and the depth moved to the subpages. Every project got a case study; Minecraft became its own project; projects without shareable screenshots got pictures drawn for them.
 7. **Going public** (3 Dec): the course's guide to publishing read and checked against the site; Impressum and privacy completed; live on a free Vercel address.
 
-Every design decision is logged with a date in `STATUS.md`; the bigger ones have their own short record in `docs/adr/`.
+Every design decision is logged with a date in `STATUS.md`; the bigger ones have their own short record in `docs/adr/`. The `/process` page on the site tells the same story to a visitor.
+
+## Process shots
+
+All of them are in this repo under `docs/process/`.
+
+| File | What it is |
+|---|---|
+| `2026-11-23-sarp-sketch-work-cable-map.png` | my sketch: the origin timeline merged with the project cards, joined by one cable |
+| `2026-11-23-v1-hero-desktop.png` | v1 hero at 1440 px |
+| `2026-11-23-v1-hero-phone.png` | the same hero at 390 px |
+| `2026-11-23-v1-work-sam-desktop.png` | v1 work section: one chapter per project, the Sam chapter |
+| `2026-11-23-v1-work-chapter-sam.png` | the same chapter in a wide capture, text and network side by side |
+| `2026-11-23-v1-project-santoro-phone.png` | a v1 project page on a phone |
+| `2026-11-23-v1-about-origin-timeline.png` | v1 `/about`: the origin timeline as one vertical cable |
+| `2026-11-26-home-v2-wireframe.html` | the v2 wireframe: every block of the home page in order |
+| `2026-11-26-v2-hero-pulse-desktop.png` | v2 hero, with a pulse running along a cable |
+| `2026-11-26-v2-cable-map-phone.png` | v2 cable map on a phone: one column, cable down the left edge |
+| `2026-11-26-v2-cable-map-santoro-desktop.png` | v2 cable map at the Santoro card, desktop |
 
 ## What I decided, and what the AI did
 
@@ -131,7 +152,24 @@ I worked with **Sam**, my own AI agent (Hermes Agent, running Claude models by A
 
 ## AI declaration
 
-I built this site in November and December 2026 with my AI agent Sam (Hermes Agent by Nous Research, running Anthropic's Claude Opus and Sonnet models; some code by DeepSeek models under Sam's review), plus code reviews by an OpenAI GPT model through Codex and by DeepSeek. AI wrote most of the code and drafted the interface copy, the moodboard layout and this README's first draft. I made the concept, the design decisions listed above, the layout of the work section (my sketch) and approved every text. I reviewed and tested every change on desktop and phone, and I can explain the code [TODO: true once the walkthrough is done]. All facts about me come from my CV notes.
+The course rule is "designed by you, built with AI, understood line by line". This is the split, in the shape the course guide asks for: which tool, what for, where.
+
+| Tool | Used for, and where |
+|---|---|
+| Sam, my own agent (Hermes Agent by Nous Research, Anthropic Claude Opus and Sonnet for the build) | most of the code: the routes in `src/app/`, the 3D hero in `src/components/network/`, the cable map, the build and the browser checks |
+| DeepSeek models | part of the code, and second opinions on diffs |
+| OpenAI GPT through Codex, and DeepSeek again | code and design reviews in November |
+| Self-hosted Honcho | Sam's memory, running on my own server |
+
+**The AI did:** wrote most of the code, ran `npm run lint`, `npm run build` and the browser checks at 1440 px and 390 px, drafted the interface copy, laid out the moodboard, drew the pictures that are not screenshots, and wrote the first draft of this README.
+
+**I did:** the concept, the design decisions listed in the section above, the sketch of the work section, the accept, change and reject calls in that table, and the final approval of every text on the site.
+
+**No image generator was used.** The hero network is code (three.js). The project pictures that are not screenshots are HTML and CSS rendered to image files. The screenshots are real screens of my own projects. The portrait is my photo.
+
+**The record:** every step is one commit in the repo history, the decisions with their dates are in `STATUS.md`, and the walkthrough notes are in the course folder.
+
+**What I checked:** Sam ran `lint` and `build` on every change and checked the site in a browser at 1440 px and 390 px, with reduced motion and with WebGL off. I looked at each version and said what changed: v1 on 23 Nov, v2 on 26 Nov, the texts and pages on 3 Dec. All facts about me come from my CV notes. I go through every file with Sam on 9 and 10 December, using the walkthrough notes in the course folder, before I hand this in.
 
 ## Legal and credits
 
