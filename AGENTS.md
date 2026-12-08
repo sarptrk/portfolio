@@ -1,6 +1,6 @@
 # portfolio: Sarp's personal portfolio site
 
-Workspace rules (approvals, language, check-ins, Kanban) live in `/root/AGENTS.md`. A chat started in this folder does not load that file on its own, so read it first. Then read `STATUS.md` (state, decisions, next step).
+Read `STATUS.md` (state, decisions, next step) before acting. Workspace-wide rules load from SOUL.md.
 
 **Autonomy: 3.** Edit, test, commit and push to the private repo `github.com/sarptrk/portfolio` without asking.
 **Still needs Sarp's yes:** the first Vercel production deploy, buying or connecting a domain, making the repo public, and anything that costs money (paid plans, fonts, 3D models, assets).

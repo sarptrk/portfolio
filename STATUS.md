@@ -3,7 +3,7 @@
 Last updated: 2026-12-03
 
 ## RESUME PROTOCOL
-1. Read `/root/AGENTS.md`, then `AGENTS.md` here (incl. the Next.js note), then this file top to bottom.
+1. Read `AGENTS.md` here (incl. the Next.js note), then this file top to bottom.
 2. Check "State" against reality: `git status`, `git log`, `gh repo view sarptrk/portfolio`. On a mismatch, stop and ask.
 3. Continue at "Next steps". Nothing under "Open questions" is decided.
 
